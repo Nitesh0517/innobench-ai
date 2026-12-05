@@ -1,0 +1,18 @@
+{
+  "applies_cleanly_to_baseline": true,
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "generation_mode": "manually_authored_fixture",
+  "is_ai_generated": false,
+  "lines_added": 40,
+  "lines_removed": 0,
+  "model_name": "click-8.5.1-manual-reference-v1",
+  "modified_files": [
+    "src/click/testing.py"
+  ],
+  "patch_bytes": 3323,
+  "patch_file": "solution.patch",
+  "patch_sha256": "f1b5cc22ef4bc029ceedfd78fa6b8c774509b0fa2564c66a6bdf72d707e14711",
+  "provider_name": "manual_fixture",
+  "repository_name": "pallets/click",
+  "task_id": "click_runner_result_telemetry"
+}

@@ -1,0 +1,122 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "generation_mode": "deterministic_template",
+  "is_ai_generated": false,
+  "requirement_analysis": {
+    "acceptance_criteria": [
+      "Calling cmd.format_schema(ctx, format='json') returns valid JSON describing the full command hierarchy.",
+      "Calling cmd.format_schema(ctx, format='markdown') produces structured Markdown headings and parameter tables.",
+      "Hidden parameters/commands respect hidden flags unless explicitly requested or marked consistently.",
+      "Sentinel.UNSET and callable defaults serialize cleanly without TypeError."
+    ],
+    "acceptance_criteria_mappings": [
+      {
+        "criterion": "Calling cmd.format_schema(ctx, format='json') returns valid JSON describing the full command hierarchy.",
+        "mapped_test_ids": [
+          "test_schema_export_json_happy_path"
+        ]
+      },
+      {
+        "criterion": "Calling cmd.format_schema(ctx, format='markdown') produces structured Markdown headings and parameter tables.",
+        "mapped_test_ids": [
+          "test_schema_export_markdown_nested_groups"
+        ]
+      },
+      {
+        "criterion": "Hidden parameters/commands respect hidden flags unless explicitly requested or marked consistently.",
+        "mapped_test_ids": [
+          "test_schema_export_hidden_filtering_and_include_hidden"
+        ]
+      },
+      {
+        "criterion": "Sentinel.UNSET and callable defaults serialize cleanly without TypeError.",
+        "mapped_test_ids": [
+          "test_schema_export_edge_cases_unset_callable_empty_cmd"
+        ]
+      }
+    ],
+    "backward_compatibility_requirements": [
+      "Output must be byte-for-byte deterministic across runs for identical command trees.",
+      "Preserve existing Command.format_help() and HelpFormatter plain-text output unchanged."
+    ],
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "edge_cases": [
+      "Commands containing Sentinel.UNSET defaults or dynamic callable defaults.",
+      "Deeply nested Group -> Group -> Command trees and CommandCollection instances.",
+      "Unsupported format parameter such as 'yaml' raising ValueError.",
+      "Empty command with zero parameters."
+    ],
+    "expected_behavior": "Command.format_schema() builds a normalized schema dictionary from Context/Command metadata, safely normalizes Python sentinels and callables, and renders either formatted JSON or structured Markdown documentation.",
+    "functional_requirements": [
+      "Add Command.format_schema(ctx, format='json', indent=2) supporting 'json' and 'markdown' formats.",
+      "Add HelpFormatter.write_schema_section() or dedicated Markdown schema helpers in click.formatting.",
+      "Include command name, help summary, parameters (names, flags, types, defaults, required, deprecated), and nested subcommands recursively.",
+      "Guarantee deterministic ordering and JSON-safe serialization of Sentinel.UNSET and non-JSON default objects.",
+      "Raise ValueError on unsupported schema format names."
+    ],
+    "invalid_input_conditions": [
+      "Unsupported format parameter such as 'yaml' raising ValueError.",
+      "Empty command with zero parameters."
+    ],
+    "task_id": "click_cli_schema_export"
+  },
+  "scenarios": [
+    {
+      "description": "Command.format_schema(ctx, format='json') returns valid JSON command schema.",
+      "expected_output": "Valid JSON object with name, params, and metadata.",
+      "input_summary": "Command with options and arguments",
+      "related_requirement": "AC-1: format_schema(ctx, format='json') returns valid JSON.",
+      "test_id": "test_schema_export_json_happy_path",
+      "validation_category": "happy_path"
+    },
+    {
+      "description": "Command.format_schema(ctx, format='markdown') renders nested Group/Command tables.",
+      "expected_output": "Markdown headings and parameter Markdown table.",
+      "input_summary": "Group containing nested subcommand with options",
+      "related_requirement": "AC-2: format_schema(ctx, format='markdown') renders headings & parameter tables.",
+      "test_id": "test_schema_export_markdown_nested_groups",
+      "validation_category": "integration"
+    },
+    {
+      "description": "Filters hidden options/commands when include_hidden=False and retains when True.",
+      "expected_output": "Hidden entries omitted by default; included when include_hidden=True.",
+      "input_summary": "Command with hidden option and Group with hidden command",
+      "related_requirement": "AC-3: Hidden parameters/commands respect hidden flag.",
+      "test_id": "test_schema_export_hidden_filtering_and_include_hidden",
+      "validation_category": "boundary_value"
+    },
+    {
+      "description": "Normalizes Sentinel.UNSET, callable defaults, deprecated labels, and empty commands.",
+      "expected_output": "JSON-serializable schema without TypeError.",
+      "input_summary": "Option with callable default, deprecated=True command, 0-param command",
+      "related_requirement": "AC-4 & Edge cases: UNSET/callable serialization and empty command.",
+      "test_id": "test_schema_export_edge_cases_unset_callable_empty_cmd",
+      "validation_category": "edge_case"
+    },
+    {
+      "description": "Unsupported schema format raises ValueError.",
+      "expected_output": "ValueError mentioning unsupported format.",
+      "input_summary": "format='yaml'",
+      "related_requirement": "FR-5: Raise ValueError on unsupported format names.",
+      "test_id": "test_schema_export_invalid_format_raises_value_error",
+      "validation_category": "exception_handling"
+    },
+    {
+      "description": "Empty or invalid format string fails cleanly without partial output.",
+      "expected_output": "ValueError",
+      "input_summary": "format=''",
+      "related_requirement": "Invalid input condition: empty format string.",
+      "test_id": "test_schema_export_invalid_whitespace_format",
+      "validation_category": "invalid_input"
+    },
+    {
+      "description": "Calling format_schema() is byte-deterministic and leaves Command.to_info_dict() unchanged.",
+      "expected_output": "Identical output bytes and untouched to_info_dict() dict.",
+      "input_summary": "Repeated format_schema() calls and to_info_dict() snapshot",
+      "related_requirement": "NFR-1 & Backward Compatibility: deterministic output and unchanged to_info_dict().",
+      "test_id": "test_schema_export_preserves_to_info_dict_and_determinism",
+      "validation_category": "backward_compatibility"
+    }
+  ],
+  "task_id": "click_cli_schema_export"
+}

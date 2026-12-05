@@ -1,0 +1,85 @@
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 9cf2314..90e3329 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -268,6 +268,37 @@ Register-ArgumentCompleter -Native -CommandName %(prog_name)s -ScriptBlock {
+ """
+ 
+ 
++_SOURCE_NUSHELL = """\
++def "%(complete_func)s" [spans: list<string>] {
++    let words = ($spans | str join " ")
++    let cword = (($spans | length) - 1)
++    let raw = (
++        with-env {
++            %(complete_var)s: "nushell_complete"
++            COMP_WORDS: $words
++            COMP_CWORD: ($cword | into string)
++        } {
++            ^%(prog_name)s | complete | get stdout
++        }
++    )
++    $raw
++    | lines
++    | where {|line| ($line | is-not-empty) }
++    | each {|line|
++        let parts = ($line | split row "\t")
++        {
++            value: ($parts | get 1? | default "")
++            description: ($parts | get 2? | default "")
++        }
++    }
++}
++
++export extern "%(prog_name)s" [
++    ...args: string@"%(complete_func)s"
++]
++"""
++
++
+ class _SourceVarsDict(t.TypedDict):
+     complete_func: str
+     complete_var: str
+@@ -547,9 +578,33 @@ class PowerShellComplete(ShellComplete):
+         return f"{item.type}\n{item.value}\n{help_}"
+ 
+ 
++class NushellComplete(ShellComplete):
++    """Shell completion for Nushell."""
++
++    name: t.ClassVar[str] = "nushell"
++    source_template: t.ClassVar[str] = _SOURCE_NUSHELL
++
++    def get_completion_args(self) -> tuple[list[str], str]:
++        cwords = split_arg_string(os.environ["COMP_WORDS"])
++        cword = int(os.environ["COMP_CWORD"])
++        args = cwords[1:cword]
++
++        try:
++            incomplete = cwords[cword]
++        except IndexError:
++            incomplete = ""
++
++        return args, incomplete
++
++    def format_completion(self, item: CompletionItem[str]) -> str:
++        help_ = (item.help or "").replace("\r", " ").replace("\n", " ").replace("\t", " ")
++        return f"{item.type}\t{item.value}\t{help_}"
++
++
+ _available_shells: t.Final[dict[str, type[ShellComplete]]] = {
+     "bash": BashComplete,
+     "fish": FishComplete,
++    "nushell": NushellComplete,
+     "powershell": PowerShellComplete,
+     "zsh": ZshComplete,
+ }
+@@ -582,6 +637,8 @@ def get_completion_class(shell: t.Literal["bash"]) -> type[BashComplete]: ...
+ @t.overload
+ def get_completion_class(shell: t.Literal["fish"]) -> type[FishComplete]: ...
+ @t.overload
++def get_completion_class(shell: t.Literal["nushell"]) -> type[NushellComplete]: ...
++@t.overload
+ def get_completion_class(shell: t.Literal["zsh"]) -> type[ZshComplete]: ...
+ @t.overload
+ def get_completion_class(shell: str) -> type[ShellComplete] | None: ...

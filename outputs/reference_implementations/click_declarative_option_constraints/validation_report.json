@@ -1,0 +1,57 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "baseline_git_clean": true,
+  "failed_checks": [],
+  "import_compatibility_passed": true,
+  "imported_package_path": "C:\\Users\\nites\\AppData\\Local\\Temp\\ref_val_click_declarative_option_constraints_w1rbcq66\\repo\\src\\click\\__init__.py",
+  "modified_files_verified": [
+    "src/click/core.py"
+  ],
+  "patch_applied": true,
+  "quality_review": {
+    "api_compatibility": "Preserves: Parameter.__init__ positional and keyword defaults; Option.__init__ forwarding **attrs to super().__init__; Parameter.to_info_dict() and Option.to_info_dict() exact keys; Command.parse_args() resilient_parsing behavior",
+    "code_quality": "Syntax check passed=True; follows Click typing (`typing as t`), docstrings, and zero-dependency constraints (manually_authored_fixture).",
+    "missing_acceptance_criteria": [
+      "[Pending Phase 5 feature tests] Passing both '--json' and '--csv' when mutually configured raises UsageError (exit code 2).",
+      "[Pending Phase 5 feature tests] Passing '--port 8080' without '--host' raises UsageError naming the required companion option.",
+      "[Pending Phase 5 feature tests] Passing '--json --help' succeeds without triggering constraint failure because resilient_parsing is active.",
+      "[Pending Phase 5 feature tests] Default values on an unpassed conflicting option do not falsely trigger a conflict."
+    ],
+    "patch_integrity": "Applies cleanly=True, 63 lines added, 0 removed across ['src/click/core.py']; unrelated_files=[].",
+    "regression_risk": "Breaking resilient_parsing during shell completion or help invocation.; Falsely triggering conflicts due to default parameter values.",
+    "repository_compatibility": "Import compatibility passed=True; existing regression tests (12 files): exit_code=0, 1280 passed, 34 skipped, 0 failed.",
+    "requirement_coverage": "Addresses 5 functional requirements via Parameter.conflicts_with, Parameter.requires_params, Command._validate_param_constraints."
+  },
+  "regression_tests": {
+    "command": "python -m pytest -p no:cacheprovider tests/test_basic.py tests/test_context.py tests/test_defaults.py tests/test_deprecations.py tests/test_exceptions/__init__.py tests/test_exceptions/test_FileError.py tests/test_imports.py tests/test_info_dict.py tests/test_options.py tests/test_shell_completion.py tests/test_termui.py tests/test_testing.py",
+    "duration_seconds": 8.64,
+    "errors": 0,
+    "exit_code": 0,
+    "failed": 0,
+    "passed": 1280,
+    "skipped": 34,
+    "summary_line": "1280 passed, 34 skipped in 6.49s",
+    "test_files": [
+      "tests/test_basic.py",
+      "tests/test_context.py",
+      "tests/test_defaults.py",
+      "tests/test_deprecations.py",
+      "tests/test_exceptions/__init__.py",
+      "tests/test_exceptions/test_FileError.py",
+      "tests/test_imports.py",
+      "tests/test_info_dict.py",
+      "tests/test_options.py",
+      "tests/test_shell_completion.py",
+      "tests/test_termui.py",
+      "tests/test_testing.py"
+    ],
+    "xfailed": 0
+  },
+  "syntax_check_passed": true,
+  "syntax_checked_files": [
+    "src/click/core.py"
+  ],
+  "task_id": "click_declarative_option_constraints",
+  "unrelated_files_modified": [],
+  "validation_status": "passed"
+}

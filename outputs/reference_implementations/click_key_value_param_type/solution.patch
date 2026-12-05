@@ -1,0 +1,121 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..702da98 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -61,6 +61,7 @@ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+ from .types import INT as INT
+ from .types import IntRange as IntRange
++from .types import KeyValue as KeyValue
+ from .types import ParamType as ParamType
+ from .types import Path as Path
+ from .types import STRING as STRING
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..58917fa 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1308,6 +1308,104 @@ class Tuple(CompositeParamType[tuple[t.Any, ...]]):
+         )
+ 
+ 
++class KeyValue(ParamType):
++    """A parameter type that parses delimited ``key=value`` pairs into a
++    2-tuple ``(key, value)`` with optional type conversion on each side.
++
++    :param key_type: Type for the key portion (defaults to :data:`STRING`).
++    :param value_type: Type for the value portion (defaults to :data:`STRING`).
++    :param separator: Delimiter separating key and value (defaults to ``"="``).
++    :param allow_empty_value: Whether an empty value after ``separator`` is valid.
++    """
++
++    name = "key_value"
++
++    def __init__(
++        self,
++        key_type: type[t.Any] | ParamType[t.Any] | None = None,
++        value_type: type[t.Any] | ParamType[t.Any] | None = None,
++        separator: str = "=",
++        allow_empty_value: bool = False,
++    ) -> None:
++        if not separator:
++            raise ValueError("'separator' must be a non-empty string.")
++        self.key_type: ParamType[t.Any] = convert_type(key_type)
++        self.value_type: ParamType[t.Any] = convert_type(value_type)
++        self.separator = separator
++        self.allow_empty_value = allow_empty_value
++
++    def to_info_dict(self) -> dict[str, t.Any]:
++        info_dict = super().to_info_dict()
++        info_dict["key_type"] = self.key_type.to_info_dict()
++        info_dict["value_type"] = self.value_type.to_info_dict()
++        info_dict["separator"] = self.separator
++        info_dict["allow_empty_value"] = self.allow_empty_value
++        return info_dict
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str:
++        return f"KEY{self.separator}VALUE"
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> tuple[t.Any, t.Any]:
++        if isinstance(value, tuple):
++            if len(value) != 2:
++                self.fail(
++                    _("Expected a 2-tuple of (key, value), got length {length}.").format(
++                        length=len(value)
++                    ),
++                    param=param,
++                    ctx=ctx,
++                )
++            return (
++                self.key_type.convert(value[0], param, ctx),
++                self.value_type.convert(value[1], param, ctx),
++            )
++
++        if not isinstance(value, str):
++            self.fail(
++                _("{value!r} is not a valid key{sep}value pair.").format(
++                    value=value, sep=self.separator
++                ),
++                param=param,
++                ctx=ctx,
++            )
++
++        if self.separator not in value:
++            self.fail(
++                _(
++                    "{value!r} is missing required separator {sep!r}."
++                ).format(value=value, sep=self.separator),
++                param=param,
++                ctx=ctx,
++            )
++
++        raw_key, raw_val = value.split(self.separator, 1)
++        if not raw_key:
++            self.fail(
++                _("Key in {value!r} cannot be empty.").format(value=value),
++                param=param,
++                ctx=ctx,
++            )
++
++        if not raw_val and not self.allow_empty_value:
++            self.fail(
++                _("Value for key {key!r} cannot be empty.").format(key=raw_key),
++                param=param,
++                ctx=ctx,
++            )
++
++        converted_key = self.key_type.convert(raw_key, param, ctx)
++        converted_val = self.value_type.convert(raw_val, param, ctx)
++        return (converted_key, converted_val)
++
++    def __repr__(self) -> str:
++        return (
++            f"KeyValue({self.key_type!r}, {self.value_type!r}, "
++            f"separator={self.separator!r})"
++        )
++
++
+ def _guess_type(
+     ty: type[t.Any] | ParamType[t.Any] | None,
+     default: t.Any | None,

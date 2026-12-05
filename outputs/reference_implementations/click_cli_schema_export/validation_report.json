@@ -1,0 +1,56 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "baseline_git_clean": true,
+  "failed_checks": [],
+  "import_compatibility_passed": true,
+  "imported_package_path": "C:\\Users\\nites\\AppData\\Local\\Temp\\ref_val_click_cli_schema_export_fdlyb18e\\repo\\src\\click\\__init__.py",
+  "modified_files_verified": [
+    "src/click/core.py",
+    "src/click/formatting.py"
+  ],
+  "patch_applied": true,
+  "quality_review": {
+    "api_compatibility": "Preserves: Command.to_info_dict(ctx); Group.to_info_dict(ctx); Command.format_help(ctx, formatter); HelpFormatter public methods",
+    "code_quality": "Syntax check passed=True; follows Click typing (`typing as t`), docstrings, and zero-dependency constraints (manually_authored_fixture).",
+    "missing_acceptance_criteria": [
+      "[Pending Phase 5 feature tests] Calling cmd.format_schema(ctx, format='json') returns valid JSON describing the full command hierarchy.",
+      "[Pending Phase 5 feature tests] Calling cmd.format_schema(ctx, format='markdown') produces structured Markdown headings and parameter tables.",
+      "[Pending Phase 5 feature tests] Hidden parameters/commands respect hidden flags unless explicitly requested or marked consistently.",
+      "[Pending Phase 5 feature tests] Sentinel.UNSET and callable defaults serialize cleanly without TypeError."
+    ],
+    "patch_integrity": "Applies cleanly=True, 120 lines added, 0 removed across ['src/click/core.py', 'src/click/formatting.py']; unrelated_files=[].",
+    "regression_risk": "Mutating dictionaries returned by existing Command.to_info_dict() callers.; Breaking existing HelpFormatter width/indentation defaults during text help rendering.",
+    "repository_compatibility": "Import compatibility passed=True; existing regression tests (9 files): exit_code=0, 1023 passed, 0 skipped, 0 failed.",
+    "requirement_coverage": "Addresses 5 functional requirements via click.formatting.render_schema_markdown, click.core._normalize_schema_value, click.core.Command.format_schema."
+  },
+  "regression_tests": {
+    "command": "python -m pytest -p no:cacheprovider tests/test_basic.py tests/test_context.py tests/test_defaults.py tests/test_deprecations.py tests/test_formatting.py tests/test_imports.py tests/test_info_dict.py tests/test_options.py tests/test_shell_completion.py",
+    "duration_seconds": 6.88,
+    "errors": 0,
+    "exit_code": 0,
+    "failed": 0,
+    "passed": 1023,
+    "skipped": 0,
+    "summary_line": "1023 passed in 4.78s",
+    "test_files": [
+      "tests/test_basic.py",
+      "tests/test_context.py",
+      "tests/test_defaults.py",
+      "tests/test_deprecations.py",
+      "tests/test_formatting.py",
+      "tests/test_imports.py",
+      "tests/test_info_dict.py",
+      "tests/test_options.py",
+      "tests/test_shell_completion.py"
+    ],
+    "xfailed": 0
+  },
+  "syntax_check_passed": true,
+  "syntax_checked_files": [
+    "src/click/core.py",
+    "src/click/formatting.py"
+  ],
+  "task_id": "click_cli_schema_export",
+  "unrelated_files_modified": [],
+  "validation_status": "passed"
+}

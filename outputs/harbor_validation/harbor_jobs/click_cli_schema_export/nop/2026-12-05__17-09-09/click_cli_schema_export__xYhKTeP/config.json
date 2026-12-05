@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\nites\\Desktop\\factory\\Innodata-AI-Hackathon\\outputs\\harbor_tasks\\click_cli_schema_export"
+    },
+    "trial_name": "click_cli_schema_export__xYhKTeP",
+    "trials_dir": "C:\\Users\\nites\\Desktop\\factory\\Innodata-AI-Hackathon\\outputs\\harbor_validation\\harbor_jobs\\click_cli_schema_export\\nop\\2026-12-05__17-09-09",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "0fee878b-60ec-4783-98f3-8a1e34af5676"
+}

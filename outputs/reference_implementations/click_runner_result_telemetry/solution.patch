@@ -1,0 +1,100 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..1ba3cf8 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -8,6 +8,7 @@ import pdb
+ import shlex
+ import sys
+ import tempfile
++import time
+ import typing as t
+ from types import TracebackType
+ 
+@@ -258,6 +259,7 @@ class Result:
+     exit_code: int
+     exception: BaseException | None
+     exc_info: ExceptionInfo | None
++    duration_seconds: float
+ 
+     def __init__(
+         self,
+@@ -269,6 +271,7 @@ class Result:
+         exit_code: int,
+         exception: BaseException | None,
+         exc_info: ExceptionInfo | None = None,
++        duration_seconds: float = 0.0,
+     ) -> None:
+         self.runner = runner
+         self.stdout_bytes = stdout_bytes
+@@ -278,6 +281,7 @@ class Result:
+         self.exit_code = exit_code
+         self.exception = exception
+         self.exc_info = exc_info
++        self.duration_seconds = duration_seconds
+ 
+     @property
+     def output(self) -> str:
+@@ -309,6 +313,38 @@ class Result:
+             "\r\n", "\n"
+         )
+ 
++    @property
++    def stdout_lines(self) -> list[str]:
++        """Standard output split into lines without line endings."""
++        return self.stdout.splitlines()
++
++    @property
++    def stderr_lines(self) -> list[str]:
++        """Standard error split into lines without line endings."""
++        return self.stderr.splitlines()
++
++    def json(self, **kwargs: t.Any) -> t.Any:
++        """Parse :attr:`stdout` as JSON and return the decoded object."""
++        import json
++
++        try:
++            return json.loads(self.stdout, **kwargs)
++        except json.JSONDecodeError as exc:
++            raise ValueError(
++                f"Failed to decode Result.stdout as JSON (exit_code={self.exit_code}): {exc}"
++            ) from exc
++
++    def to_dict(self) -> dict[str, t.Any]:
++        """Return a JSON-serializable diagnostic summary of the invocation."""
++        return {
++            "exit_code": self.exit_code,
++            "duration_seconds": self.duration_seconds,
++            "stdout": self.stdout,
++            "stderr": self.stderr,
++            "has_exception": self.exception is not None,
++            "exception_type": type(self.exception).__name__ if self.exception else None,
++        }
++
+     def __repr__(self) -> str:
+         exc_str = repr(self.exception) if self.exception else "okay"
+         return f"<{type(self).__name__} {exc_str}>"
+@@ -682,6 +718,8 @@ class CliRunner:
+             except KeyError:
+                 prog_name = self.get_default_prog_name(cli)
+ 
++            started_at = time.perf_counter()
++            duration_seconds = 0.0
+             try:
+                 return_value = cli.main(args=args or (), prog_name=prog_name, **extra)
+             except SystemExit as e:
+@@ -708,6 +746,7 @@ class CliRunner:
+                 exit_code = 1
+                 exc_info = sys.exc_info()
+             finally:
++                duration_seconds = max(0.0, time.perf_counter() - started_at)
+                 sys.stdout.flush()
+                 sys.stderr.flush()
+ 
+@@ -735,6 +774,7 @@ class CliRunner:
+             exit_code=exit_code,
+             exception=exception,
+             exc_info=exc_info,  # type: ignore
++            duration_seconds=duration_seconds,
+         )
+ 
+     @contextlib.contextmanager

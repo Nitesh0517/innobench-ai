@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-05__17-07-03",
+    "jobs_dir": "C:\\Users\\nites\\Desktop\\factory\\Innodata-AI-Hackathon\\outputs\\harbor_validation\\harbor_jobs\\click_key_value_param_type\\nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "C:\\Users\\nites\\Desktop\\factory\\Innodata-AI-Hackathon\\outputs\\harbor_tasks\\click_key_value_param_type"
+        }
+    ]
+}

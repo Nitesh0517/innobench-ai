@@ -1,0 +1,21 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "expected_on_baseline": "pass",
+  "expected_on_reference": "pass",
+  "task_id": "click_key_value_param_type",
+  "test_files": [
+    "tests/test_basic.py",
+    "tests/test_imports.py",
+    "tests/test_info_dict.py",
+    "tests/test_shell_completion.py",
+    "tests/test_types/__init__.py",
+    "tests/test_types/test_Choice.py",
+    "tests/test_types/test_File.py",
+    "tests/test_types/test_FloatRange.py",
+    "tests/test_types/test_FuncParamType.py",
+    "tests/test_types/test_IntRange.py",
+    "tests/test_types/test_ParamType.py",
+    "tests/test_types/test_Path.py",
+    "tests/test_types/test_convert_type.py"
+  ]
+}

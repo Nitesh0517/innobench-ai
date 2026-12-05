@@ -1,0 +1,121 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "generation_mode": "deterministic_template",
+  "is_ai_generated": false,
+  "requirement_analysis": {
+    "acceptance_criteria": [
+      "Passing both '--json' and '--csv' when mutually configured raises UsageError (exit code 2).",
+      "Passing '--port 8080' without '--host' raises UsageError naming the required companion option.",
+      "Passing '--json --help' succeeds without triggering constraint failure because resilient_parsing is active.",
+      "Default values on an unpassed conflicting option do not falsely trigger a conflict."
+    ],
+    "acceptance_criteria_mappings": [
+      {
+        "criterion": "Passing both '--json' and '--csv' when mutually configured raises UsageError (exit code 2).",
+        "mapped_test_ids": [
+          "test_constraints_mutually_exclusive_raises_usage_error"
+        ]
+      },
+      {
+        "criterion": "Passing '--port 8080' without '--host' raises UsageError naming the required companion option.",
+        "mapped_test_ids": [
+          "test_constraints_requires_params_missing_companion"
+        ]
+      },
+      {
+        "criterion": "Passing '--json --help' succeeds without triggering constraint failure because resilient_parsing is active.",
+        "mapped_test_ids": [
+          "test_constraints_resilient_parsing_help_skips_validation"
+        ]
+      },
+      {
+        "criterion": "Default values on an unpassed conflicting option do not falsely trigger a conflict.",
+        "mapped_test_ids": [
+          "test_constraints_boundary_defaults_not_false_positive"
+        ]
+      }
+    ],
+    "backward_compatibility_requirements": [
+      "Zero behavioral changes for existing commands that do not specify constraints.",
+      "Preserve Option.to_info_dict() compatibility."
+    ],
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "edge_cases": [
+      "Default value present on one conflicting option when only the other option is passed on CLI.",
+      "Boolean flag options where default=False vs passed --flag=True.",
+      "Constraint referencing an unknown parameter name failing explicitly during Command construction or validation.",
+      "Interaction with eager options like --version or --help."
+    ],
+    "expected_behavior": "After Parameter.handle_parse_result() finishes for all parameters, Command evaluates declared conflicts_with and requires_params rules against ctx.get_parameter_source() and raises UsageError on violation.",
+    "functional_requirements": [
+      "Add optional conflicts_with and requires_params (sequence of parameter names) arguments on Option/Parameter.",
+      "Validate constraint rules after all parameters have been parsed and resolved in Command.parse_args() using ParameterSource.",
+      "Treat only parameters supplied via COMMANDLINE or ENVIRONMENT (or explicit non-default activation) as active participants in conflict checks unless configured otherwise.",
+      "Raise UsageError with clear parameter flag/name diagnostics when conflicting or missing co-required options occur.",
+      "Skip constraint enforcement when ctx.resilient_parsing is True (e.g., --help or shell completion)."
+    ],
+    "invalid_input_conditions": [
+      "Constraint referencing an unknown parameter name failing explicitly during Command construction or validation."
+    ],
+    "task_id": "click_declarative_option_constraints"
+  },
+  "scenarios": [
+    {
+      "description": "Mutually exclusive options pass individually; co-required options pass together.",
+      "expected_output": "exit_code=0 with parsed params.",
+      "input_summary": "--json alone; --host localhost --port 8080",
+      "related_requirement": "FR-1/2: Valid flag combinations succeed.",
+      "test_id": "test_constraints_happy_path_single_and_paired_options",
+      "validation_category": "happy_path"
+    },
+    {
+      "description": "Passing both mutually exclusive flags fails with exit code 2 UsageError.",
+      "expected_output": "exit_code=2 and UsageError message naming conflicting options.",
+      "input_summary": "--json --csv",
+      "related_requirement": "AC-1: '--json --csv' raises UsageError (exit_code=2).",
+      "test_id": "test_constraints_mutually_exclusive_raises_usage_error",
+      "validation_category": "invalid_input"
+    },
+    {
+      "description": "Passing '--port 8080' without '--host' fails naming required companion option.",
+      "expected_output": "exit_code=2 naming '--host'.",
+      "input_summary": "--port 8080",
+      "related_requirement": "AC-2: Missing co-required option raises UsageError.",
+      "test_id": "test_constraints_requires_params_missing_companion",
+      "validation_category": "exception_handling"
+    },
+    {
+      "description": "Passing conflicting options alongside --help prints help cleanly.",
+      "expected_output": "exit_code=0 with help output.",
+      "input_summary": "--json --csv --help",
+      "related_requirement": "AC-3: '--json --csv --help' succeeds under resilient_parsing.",
+      "test_id": "test_constraints_resilient_parsing_help_skips_validation",
+      "validation_category": "integration"
+    },
+    {
+      "description": "Unpassed conflicting option carrying default=False or default='csv' does not trigger conflict.",
+      "expected_output": "exit_code=0",
+      "input_summary": "--json (while --csv has default=False)",
+      "related_requirement": "AC-4 & Backward Compatibility: defaults do not falsely trigger conflicts.",
+      "test_id": "test_constraints_boundary_defaults_not_false_positive",
+      "validation_category": "backward_compatibility"
+    },
+    {
+      "description": "Envvar-supplied options participate in conflicts; unknown constraint target raises ValueError.",
+      "expected_output": "exit_code=2 for envvar conflict; ValueError for unknown target.",
+      "input_summary": "ENV_CSV=1 with --json; conflicts_with=['missing']",
+      "related_requirement": "Edge cases: envvar source participation and unknown parameter name.",
+      "test_id": "test_constraints_edge_case_envvar_and_unknown_target_error",
+      "validation_category": "edge_case"
+    },
+    {
+      "description": "Self-referential parameter name in conflicts_with/requires_params does not false-fail.",
+      "expected_output": "exit_code=0",
+      "input_summary": "Option('--flag', is_flag=True, conflicts_with=['flag'])",
+      "related_requirement": "Boundary value: self-reference handling.",
+      "test_id": "test_constraints_boundary_self_reference_ignored",
+      "validation_category": "boundary_value"
+    }
+  ],
+  "task_id": "click_declarative_option_constraints"
+}

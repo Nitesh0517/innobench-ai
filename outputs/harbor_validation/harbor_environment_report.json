@@ -1,0 +1,28 @@
+{
+  "blocker_reason": null,
+  "docker_cli_version": "Docker version 29.10.1, build c48360f",
+  "docker_daemon_available": true,
+  "docker_daemon_message": "Docker daemon running (server 29.10.1)",
+  "expected_task_ids": [
+    "click_key_value_param_type",
+    "click_cli_schema_export",
+    "click_declarative_option_constraints",
+    "click_nushell_completion_backend",
+    "click_runner_result_telemetry"
+  ],
+  "git_version": "git version 2.55.0.windows.3",
+  "harbor_cli_available": true,
+  "harbor_executable": "C:/Users/nites/Desktop/factory/Innodata-AI-Hackathon/.venv-harbor/Scripts/harbor.exe",
+  "harbor_version": "0.25.0",
+  "harbor_version_matches_0_25": true,
+  "missing_task_dirs": [],
+  "python_version": "3.14.0",
+  "ready_for_container_execution": true,
+  "verified_task_dirs": [
+    "C:/Users/nites/Desktop/factory/Innodata-AI-Hackathon/outputs/harbor_tasks/click_key_value_param_type",
+    "C:/Users/nites/Desktop/factory/Innodata-AI-Hackathon/outputs/harbor_tasks/click_cli_schema_export",
+    "C:/Users/nites/Desktop/factory/Innodata-AI-Hackathon/outputs/harbor_tasks/click_declarative_option_constraints",
+    "C:/Users/nites/Desktop/factory/Innodata-AI-Hackathon/outputs/harbor_tasks/click_nushell_completion_backend",
+    "C:/Users/nites/Desktop/factory/Innodata-AI-Hackathon/outputs/harbor_tasks/click_runner_result_telemetry"
+  ]
+}

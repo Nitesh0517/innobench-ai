@@ -1,0 +1,63 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 8 items
+
+tests/test_feature.py::test_nushell_registered_in_available_shells FAILED [ 12%]
+tests/test_feature.py::test_nushell_source_script_generation FAILED      [ 25%]
+tests/test_feature.py::test_nushell_complete_subcommands_and_options FAILED [ 37%]
+tests/test_feature.py::test_nushell_edge_case_hyphenated_prog_and_multiline_help FAILED [ 50%]
+tests/test_feature.py::test_nushell_boundary_missing_cword_index FAILED  [ 62%]
+tests/test_feature.py::test_nushell_invalid_instruction_exits_nonzero FAILED [ 75%]
+tests/test_feature.py::test_nushell_exception_missing_comp_words FAILED  [ 87%]
+tests/test_feature.py::test_nushell_preserves_existing_shells_compat FAILED [100%]
+
+=================================== FAILURES ===================================
+_________________ test_nushell_registered_in_available_shells __________________
+tests/test_feature.py:27: in test_nushell_registered_in_available_shells
+    assert cls is not None
+E   assert None is not None
+____________________ test_nushell_source_script_generation _____________________
+tests/test_feature.py:34: in test_nushell_source_script_generation
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result SystemExit(1)>.exit_code
+________________ test_nushell_complete_subcommands_and_options _________________
+tests/test_feature.py:52: in test_nushell_complete_subcommands_and_options
+    assert r_sub.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result SystemExit(1)>.exit_code
+__________ test_nushell_edge_case_hyphenated_prog_and_multiline_help ___________
+tests/test_feature.py:69: in test_nushell_edge_case_hyphenated_prog_and_multiline_help
+    from click.shell_completion import NushellComplete
+E   ImportError: cannot import name 'NushellComplete' from 'click.shell_completion' (/app/src/click/shell_completion.py)
+__________________ test_nushell_boundary_missing_cword_index ___________________
+tests/test_feature.py:93: in test_nushell_boundary_missing_cword_index
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result SystemExit(1)>.exit_code
+________________ test_nushell_invalid_instruction_exits_nonzero ________________
+tests/test_feature.py:98: in test_nushell_invalid_instruction_exits_nonzero
+    assert get_completion_class("nushell") is not None
+E   AssertionError: assert None is not None
+E    +  where None = get_completion_class('nushell')
+__________________ test_nushell_exception_missing_comp_words ___________________
+tests/test_feature.py:105: in test_nushell_exception_missing_comp_words
+    from click.shell_completion import NushellComplete
+E   ImportError: cannot import name 'NushellComplete' from 'click.shell_completion' (/app/src/click/shell_completion.py)
+________________ test_nushell_preserves_existing_shells_compat _________________
+tests/test_feature.py:116: in test_nushell_preserves_existing_shells_compat
+    assert get_completion_class(shell) is not None
+E   AssertionError: assert None is not None
+E    +  where None = get_completion_class('nushell')
+=========================== short test summary info ============================
+FAILED tests/test_feature.py::test_nushell_registered_in_available_shells - a...
+FAILED tests/test_feature.py::test_nushell_source_script_generation - assert ...
+FAILED tests/test_feature.py::test_nushell_complete_subcommands_and_options
+FAILED tests/test_feature.py::test_nushell_edge_case_hyphenated_prog_and_multiline_help
+FAILED tests/test_feature.py::test_nushell_boundary_missing_cword_index - ass...
+FAILED tests/test_feature.py::test_nushell_invalid_instruction_exits_nonzero
+FAILED tests/test_feature.py::test_nushell_exception_missing_comp_words - Imp...
+FAILED tests/test_feature.py::test_nushell_preserves_existing_shells_compat
+============================== 8 failed in 0.22s ===============================

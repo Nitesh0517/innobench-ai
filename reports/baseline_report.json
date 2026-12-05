@@ -1,0 +1,63 @@
+{
+  "phase": 1,
+  "generated_at": "2026-12-05T15:23:15+05:30",
+  "environment": {
+    "os": "Windows (win32)",
+    "python": "3.14.0",
+    "python_executable": "C:\\Program Files\\Python314\\python.exe",
+    "git": "2.55.0.windows.3",
+    "uv": "installed (c:\\users\\nites\\.local\\bin\\uv.exe)",
+    "docker_cli": "29.3.1 (build c2be9cc)",
+    "docker_daemon_running": false,
+    "docker_service_status": "Stopped (com.docker.service)",
+    "installed_packages": {
+      "pytest": "9.1.1 (global), 9.2.0 (.venv-baseline)",
+      "pydantic": "2.12.5",
+      "streamlit": "1.58.0",
+      "toml": "0.10.2",
+      "google-genai": "2.25.0",
+      "openai": "2.29.0"
+    },
+    "harbor_cli_installed": false,
+    "harbor_pypi_0_25_available": "0.25.0",
+    "api_key_env_vars_present": {
+      "OPENAI_API_KEY": false,
+      "GEMINI_API_KEY": false,
+      "GOOGLE_API_KEY": false,
+      "ANTHROPIC_API_KEY": false
+    }
+  },
+  "repository": {
+    "name": "pallets/click",
+    "remote_url": "https://github.com/pallets/click.git",
+    "local_baseline_path": "Innodata-AI-Hackathon/baselines/click",
+    "tag": "8.5.1",
+    "commit_hash": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "commit_date": "2026-11-05 22:25:43 -0800",
+    "commit_subject": "Release version 8.5.1",
+    "requires_python": ">=3.10",
+    "build_backend": "flit_core.buildapi",
+    "working_tree_clean": true
+  },
+  "baseline_tests": {
+    "runner": "pytest 9.2.0 in isolated uv venv (.venv-baseline)",
+    "working_directory": "Innodata-AI-Hackathon/baselines/click",
+    "command": "pytest -p no:cacheprovider -v --tb=short",
+    "exit_code": 0,
+    "collected": 33459,
+    "selected": 2459,
+    "deselected": 31000,
+    "deselected_reason": "pyproject.toml addopts = \"-m 'not stress'\"",
+    "passed": 2350,
+    "failed": 0,
+    "skipped": 108,
+    "xfailed": 1,
+    "duration_seconds": 13.48,
+    "log_file": "Innodata-AI-Hackathon/logs/baseline_pytest.log"
+  },
+  "blockers_and_next_prerequisites": [
+    "Docker daemon (com.docker.service / Docker Desktop Linux engine) is stopped; must be started before Phase 6/7 Docker-based Harbor validation.",
+    "No LLM API key environment variables (OPENAI_API_KEY, GEMINI_API_KEY, GOOGLE_API_KEY, ANTHROPIC_API_KEY) are currently set; required before Phase 3 AI task generation if using external LLM APIs.",
+    "Harbor CLI/package (0.25.x) is not yet installed locally; harbor 0.25.0 is available on PyPI."
+  ]
+}

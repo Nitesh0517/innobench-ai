@@ -1,0 +1,17 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "expected_on_baseline": "fail",
+  "expected_on_reference": "pass",
+  "task_id": "click_nushell_completion_backend",
+  "test_file": "test_feature.py",
+  "test_node_ids": [
+    "test_feature.py::test_nushell_registered_in_available_shells",
+    "test_feature.py::test_nushell_source_script_generation",
+    "test_feature.py::test_nushell_complete_subcommands_and_options",
+    "test_feature.py::test_nushell_edge_case_hyphenated_prog_and_multiline_help",
+    "test_feature.py::test_nushell_boundary_missing_cword_index",
+    "test_feature.py::test_nushell_invalid_instruction_exits_nonzero",
+    "test_feature.py::test_nushell_exception_missing_comp_words",
+    "test_feature.py::test_nushell_preserves_existing_shells_compat"
+  ]
+}

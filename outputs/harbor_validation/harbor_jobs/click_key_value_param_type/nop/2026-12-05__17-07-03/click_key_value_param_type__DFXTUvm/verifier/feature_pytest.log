@@ -1,0 +1,107 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 11 items
+
+tests/test_feature.py::test_key_value_happy_path_default_strings FAILED  [  9%]
+tests/test_feature.py::test_key_value_typed_conversion FAILED            [ 18%]
+tests/test_feature.py::test_key_value_multiple_option_integration FAILED [ 27%]
+tests/test_feature.py::test_key_value_edge_cases_extra_separator_and_empty_value FAILED [ 36%]
+tests/test_feature.py::test_key_value_boundary_tuple_and_non_string_inputs FAILED [ 45%]
+tests/test_feature.py::test_key_value_invalid_inputs_and_empty_separator_error[missing_separator] FAILED [ 54%]
+tests/test_feature.py::test_key_value_invalid_inputs_and_empty_separator_error[=123] FAILED [ 63%]
+tests/test_feature.py::test_key_value_invalid_inputs_and_empty_separator_error[empty_val=] FAILED [ 72%]
+tests/test_feature.py::test_key_value_invalid_inputs_and_empty_separator_error[count=not_an_int] FAILED [ 81%]
+tests/test_feature.py::test_key_value_exception_and_info_dict_introspection FAILED [ 90%]
+tests/test_feature.py::test_key_value_envvar_and_toplevel_export_compat FAILED [100%]
+
+=================================== FAILURES ===================================
+__________________ test_key_value_happy_path_default_strings ___________________
+tests/test_feature.py:12: in test_key_value_happy_path_default_strings
+    @click.option("--meta", type=click.KeyValue())
+                                 ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: KeyValue
+_______________________ test_key_value_typed_conversion ________________________
+tests/test_feature.py:23: in test_key_value_typed_conversion
+    @click.option("--limit", type=click.KeyValue(key_type=str, value_type=int))
+                                  ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: KeyValue
+__________________ test_key_value_multiple_option_integration __________________
+tests/test_feature.py:34: in test_key_value_multiple_option_integration
+    @click.option("--meta", multiple=True, type=click.KeyValue(value_type=int))
+                                                ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: KeyValue
+__________ test_key_value_edge_cases_extra_separator_and_empty_value ___________
+tests/test_feature.py:44: in test_key_value_edge_cases_extra_separator_and_empty_value
+    kv_strict = click.KeyValue()
+                ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: KeyValue
+_____________ test_key_value_boundary_tuple_and_non_string_inputs ______________
+tests/test_feature.py:58: in test_key_value_boundary_tuple_and_non_string_inputs
+    kv = click.KeyValue(value_type=int)
+         ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: KeyValue
+__ test_key_value_invalid_inputs_and_empty_separator_error[missing_separator] __
+tests/test_feature.py:79: in test_key_value_invalid_inputs_and_empty_separator_error
+    click.KeyValue(separator="")
+    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: KeyValue
+________ test_key_value_invalid_inputs_and_empty_separator_error[=123] _________
+tests/test_feature.py:79: in test_key_value_invalid_inputs_and_empty_separator_error
+    click.KeyValue(separator="")
+    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: KeyValue
+_____ test_key_value_invalid_inputs_and_empty_separator_error[empty_val=] ______
+tests/test_feature.py:79: in test_key_value_invalid_inputs_and_empty_separator_error
+    click.KeyValue(separator="")
+    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: KeyValue
+__ test_key_value_invalid_inputs_and_empty_separator_error[count=not_an_int] ___
+tests/test_feature.py:79: in test_key_value_invalid_inputs_and_empty_separator_error
+    click.KeyValue(separator="")
+    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: KeyValue
+_____________ test_key_value_exception_and_info_dict_introspection _____________
+tests/test_feature.py:91: in test_key_value_exception_and_info_dict_introspection
+    kv = click.KeyValue(key_type=str, value_type=float, separator=":")
+         ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: KeyValue
+_______________ test_key_value_envvar_and_toplevel_export_compat _______________
+tests/test_feature.py:107: in test_key_value_envvar_and_toplevel_export_compat
+    assert hasattr(click, "KeyValue")
+E   AssertionError: assert False
+E    +  where False = hasattr(click, 'KeyValue')
+=========================== short test summary info ============================
+FAILED tests/test_feature.py::test_key_value_happy_path_default_strings - Att...
+FAILED tests/test_feature.py::test_key_value_typed_conversion - AttributeErro...
+FAILED tests/test_feature.py::test_key_value_multiple_option_integration - At...
+FAILED tests/test_feature.py::test_key_value_edge_cases_extra_separator_and_empty_value
+FAILED tests/test_feature.py::test_key_value_boundary_tuple_and_non_string_inputs
+FAILED tests/test_feature.py::test_key_value_invalid_inputs_and_empty_separator_error[missing_separator]
+FAILED tests/test_feature.py::test_key_value_invalid_inputs_and_empty_separator_error[=123]
+FAILED tests/test_feature.py::test_key_value_invalid_inputs_and_empty_separator_error[empty_val=]
+FAILED tests/test_feature.py::test_key_value_invalid_inputs_and_empty_separator_error[count=not_an_int]
+FAILED tests/test_feature.py::test_key_value_exception_and_info_dict_introspection
+FAILED tests/test_feature.py::test_key_value_envvar_and_toplevel_export_compat
+============================== 11 failed in 0.27s ==============================

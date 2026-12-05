@@ -1,0 +1,153 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..5eaf903 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -112,6 +112,40 @@ def _format_deprecated_label(deprecated: bool | str) -> str:
+     return f"({label})"
+ 
+ 
++def _normalize_schema_value(value: t.Any) -> t.Any:
++    """Convert command info-dict values into JSON-safe deterministic primitives."""
++    if value is UNSET:
++        return None
++    if value is None or isinstance(value, (bool, int, float, str)):
++        return value
++    if isinstance(value, dict):
++        return {
++            str(k): _normalize_schema_value(v)
++            for k, v in sorted(value.items(), key=lambda item: str(item[0]))
++        }
++    if isinstance(value, (list, tuple)):
++        return [_normalize_schema_value(item) for item in value]
++    if callable(value):
++        return getattr(value, "__name__", repr(value))
++    return str(value)
++
++
++def _filter_hidden_schema(schema: dict[str, t.Any]) -> dict[str, t.Any]:
++    """Recursively drop hidden parameters and hidden subcommands from a schema dict."""
++    filtered = dict(schema)
++    params = filtered.get("params")
++    if isinstance(params, list):
++        filtered["params"] = [p for p in params if not p.get("hidden", False)]
++    commands = filtered.get("commands")
++    if isinstance(commands, dict):
++        filtered["commands"] = {
++            name: _filter_hidden_schema(sub)
++            for name, sub in commands.items()
++            if not sub.get("hidden", False)
++        }
++    return filtered
++
++
+ def _format_deprecated_suffix(deprecated: bool | str) -> str:
+     """Return the trailing reason for a ``DeprecationWarning`` message,
+     prefixed with a space, or an empty string when no reason was given.
+@@ -1088,6 +1122,37 @@ class Command:
+             "deprecated": self.deprecated,
+         }
+ 
++    def format_schema(
++        self,
++        ctx: Context,
++        format: t.Literal["json", "markdown"] = "json",
++        *,
++        indent: int = 2,
++        include_hidden: bool = False,
++    ) -> str:
++        """Export the command structure as deterministic JSON or Markdown schema.
++
++        :param ctx: Invocation context used to inspect parameters and subcommands.
++        :param format: Output format (``"json"`` or ``"markdown"``).
++        :param indent: JSON indentation width when ``format="json"``.
++        :param include_hidden: Whether hidden parameters and subcommands are included.
++        """
++        raw_info = self.to_info_dict(ctx)
++        normalized = _normalize_schema_value(raw_info)
++        if not include_hidden:
++            normalized = _filter_hidden_schema(normalized)
++
++        fmt = format.lower()
++        if fmt == "json":
++            import json
++
++            return json.dumps(normalized, indent=indent, sort_keys=True) + "\n"
++        if fmt == "markdown":
++            from .formatting import render_schema_markdown
++
++            return render_schema_markdown(normalized)
++        raise ValueError(f"Unsupported schema format: {format!r}. Use 'json' or 'markdown'.")
++
+     def __repr__(self) -> str:
+         return f"<{self.__class__.__name__} {self.name}>"
+ 
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..275640f 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import collections.abc as cabc
++import typing as t
+ from contextlib import contextmanager
+ from gettext import gettext as _
+ 
+@@ -318,3 +319,57 @@ def join_options(options: cabc.Iterable[str]) -> tuple[str, bool]:
+ 
+     rv.sort(key=lambda x: x[0])
+     return ", ".join(x[1] for x in rv), any_prefix_is_slash
++
++
++def render_schema_markdown(schema: dict[str, t.Any], level: int = 1) -> str:
++    """Render a normalized command schema dictionary into deterministic Markdown.
++
++    :param schema: Normalized schema dictionary produced by ``Command.format_schema``.
++    :param level: Starting Markdown heading level.
++    """
++    heading_prefix = "#" * min(max(level, 1), 6)
++    name = schema.get("name") or "cli"
++    lines: list[str] = [f"{heading_prefix} `{name}`", ""]
++
++    if schema.get("deprecated"):
++        dep_note = (
++            schema["deprecated"]
++            if isinstance(schema["deprecated"], str)
++            else "This command is deprecated."
++        )
++        lines.append(f"> **Deprecated**: {dep_note}")
++        lines.append("")
++
++    help_text = schema.get("help")
++    if help_text:
++        lines.append(str(help_text))
++        lines.append("")
++
++    params = schema.get("params", [])
++    if params:
++        lines.extend(
++            [
++                "| Parameter | Kind | Flags / Names | Type | Required | Default |",
++                "| --- | --- | --- | --- | --- | --- |",
++            ]
++        )
++        for param in params:
++            opts = ", ".join(f"`{o}`" for o in param.get("opts", [])) or "-"
++            ptype = param.get("type", {})
++            type_label = ptype.get("name") or ptype.get("param_type") or "text"
++            default_val = param.get("default")
++            default_str = "`None`" if default_val is None else f"`{default_val}`"
++            lines.append(
++                f"| `{param.get('name', '')}` | `{param.get('param_type_name', '')}` | "
++                f"{opts} | `{type_label}` | `{bool(param.get('required', False))}` | {default_str} |"
++            )
++        lines.append("")
++
++    commands = schema.get("commands", {})
++    if isinstance(commands, dict) and commands:
++        for sub_name in sorted(commands):
++            lines.append(render_schema_markdown(commands[sub_name], level=level + 1).rstrip())
++            lines.append("")
++
++    return "\n".join(lines).rstrip() + "\n"
++

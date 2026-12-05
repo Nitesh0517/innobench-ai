@@ -1,0 +1,38 @@
+{
+  "all_mutations_detected": true,
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "detection_rate": 1.0,
+  "mutations_detected": 2,
+  "results": [
+    {
+      "actual_exit_code": 1,
+      "detected": true,
+      "expected_test_failure": "Nushell registration and CLI completion tests must fail.",
+      "failed_tests_detected": [
+        "tests/test_feature.py::test_nushell_registered_in_available_shells",
+        "tests/test_feature.py::test_nushell_source_script_generation",
+        "tests/test_feature.py::test_nushell_complete_subcommands_and_options",
+        "tests/test_feature.py::test_nushell_boundary_missing_cword_index",
+        "tests/test_feature.py::test_nushell_invalid_instruction_exits_nonzero",
+        "tests/test_feature.py::test_nushell_preserves_existing_shells_compat"
+      ],
+      "mutation_description": "Remove 'nushell' registration from _available_shells.",
+      "mutation_id": "mut_nushell_unregister_shell",
+      "target_file": "src/click/shell_completion.py"
+    },
+    {
+      "actual_exit_code": 1,
+      "detected": true,
+      "expected_test_failure": "Nushell completion formatting tests must fail.",
+      "failed_tests_detected": [
+        "tests/test_feature.py::test_nushell_complete_subcommands_and_options",
+        "tests/test_feature.py::test_nushell_edge_case_hyphenated_prog_and_multiline_help"
+      ],
+      "mutation_description": "Break tab-delimited format_completion() output by replacing tabs with spaces.",
+      "mutation_id": "mut_nushell_break_format_tab",
+      "target_file": "src/click/shell_completion.py"
+    }
+  ],
+  "task_id": "click_nushell_completion_backend",
+  "total_mutations": 2
+}

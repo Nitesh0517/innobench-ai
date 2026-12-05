@@ -1,0 +1,26 @@
+1/1 Mean: 1.000 ---------------------------------------- 0:00:43 0:00:00
+adhoc • oracle
+┌────────┬────────────┬───────┐
+│ Trials │ Exceptions │  Mean │
+├────────┼────────────┼───────┤
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┌────────┬───────┐
+│ Reward │ Count │
+├────────┼───────┤
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 43s
+Results written to 
+C:\Users\nites\Desktop\factory\Innodata-AI-Hackathon\outputs\harbor_validation\
+harbor_jobs\click_nushell_completion_backend\oracle\2026-12-05__17-14-24\result
+.json
+Inspect results by running `harbor view 
+C:\Users\nites\Desktop\factory\Innodata-AI-Hackathon\outputs\harbor_validation\
+harbor_jobs\click_nushell_completion_backend\oracle`
+Share results by running `harbor upload 
+C:\Users\nites\Desktop\factory\Innodata-AI-Hackathon\outputs\harbor_validation\
+harbor_jobs\click_nushell_completion_backend\oracle\2026-12-05__17-14-24`

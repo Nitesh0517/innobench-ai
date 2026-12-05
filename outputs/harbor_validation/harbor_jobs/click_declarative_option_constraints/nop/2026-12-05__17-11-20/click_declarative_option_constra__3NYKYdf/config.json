@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\nites\\Desktop\\factory\\Innodata-AI-Hackathon\\outputs\\harbor_tasks\\click_declarative_option_constraints"
+    },
+    "trial_name": "click_declarative_option_constra__3NYKYdf",
+    "trials_dir": "C:\\Users\\nites\\Desktop\\factory\\Innodata-AI-Hackathon\\outputs\\harbor_validation\\harbor_jobs\\click_declarative_option_constraints\\nop\\2026-12-05__17-11-20",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "a79f4bc6-f895-4973-aeca-4fb15f92f33c"
+}

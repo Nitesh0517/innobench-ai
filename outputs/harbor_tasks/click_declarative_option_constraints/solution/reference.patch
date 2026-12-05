@@ -1,0 +1,99 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..1014e91 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1393,10 +1393,67 @@ class Command:
+                 ).format(args=" ".join(map(str, args)))
+             )
+ 
++        if not ctx.resilient_parsing:
++            self._validate_param_constraints(ctx)
++
+         ctx.args = args
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+ 
++    def _validate_param_constraints(self, ctx: Context) -> None:
++        """Evaluate declarative conflicts_with and requires_params option rules."""
++        params = self.get_params(ctx)
++        by_name: dict[str, Parameter] = {
++            param.name: param for param in params if param.name is not None
++        }
++
++        def _is_active(param_name: str) -> bool:
++            source = ctx.get_parameter_source(param_name)
++            return source not in (None, ParameterSource.DEFAULT)
++
++        def _display_name(param: Parameter) -> str:
++            if param.opts:
++                return f"'{'/'.join(param.opts)}'"
++            return f"'{param.human_readable_name}'"
++
++        for param in params:
++            if param.name is None:
++                continue
++            if not (param.conflicts_with or param.requires_params):
++                continue
++
++            for target in (*param.conflicts_with, *param.requires_params):
++                if target not in by_name:
++                    raise ValueError(
++                        f"Constraint on parameter {param.name!r} references unknown "
++                        f"parameter {target!r}."
++                    )
++
++            if not _is_active(param.name):
++                continue
++
++            for conflict_name in param.conflicts_with:
++                if conflict_name == param.name:
++                    continue
++                if _is_active(conflict_name):
++                    other = by_name[conflict_name]
++                    raise UsageError(
++                        f"Illegal usage: {_display_name(param)} is mutually exclusive with "
++                        f"{_display_name(other)}.",
++                        ctx=ctx,
++                    )
++
++            for req_name in param.requires_params:
++                if req_name == param.name:
++                    continue
++                if not _is_active(req_name):
++                    other = by_name[req_name]
++                    raise UsageError(
++                        f"Illegal usage: {_display_name(param)} requires "
++                        f"{_display_name(other)}.",
++                        ctx=ctx,
++                    )
++
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.
+@@ -2324,6 +2381,8 @@ class Parameter(ABC):
+     )
+     deprecated: bool | str
+     help: str | None
++    conflicts_with: tuple[str, ...]
++    requires_params: tuple[str, ...]
+ 
+     def __init__(
+         self,
+@@ -2352,6 +2411,8 @@ class Parameter(ABC):
+         | None = None,
+         deprecated: bool | str = False,
+         help: str | None = None,
++        conflicts_with: cabc.Sequence[str] | None = None,
++        requires_params: cabc.Sequence[str] | None = None,
+     ) -> None:
+         self.name, self.opts, self.secondary_opts = self._parse_decls(
+             param_decls or (), expose_value
+@@ -2382,6 +2443,8 @@ class Parameter(ABC):
+         self.envvar = envvar
+         self._custom_shell_complete = shell_complete
+         self.deprecated = deprecated
++        self.conflicts_with = tuple(conflicts_with) if conflicts_with else ()
++        self.requires_params = tuple(requires_params) if requires_params else ()
+ 
+         if help:
+             help = inspect.cleandoc(help)

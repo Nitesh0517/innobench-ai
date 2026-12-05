@@ -1,0 +1,389 @@
+{
+  "accepted_count": 5,
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "rejected_count": 1,
+  "repository_name": "pallets/click",
+  "results": [
+    {
+      "decision": "accepted_scoped",
+      "existing_overlaps": [
+        {
+          "location": "src/click/types.py:342",
+          "snippet": "class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):",
+          "source": "source"
+        },
+        {
+          "location": "src/click/types.py:522",
+          "snippet": "class DateTime(ParamType[datetime]):",
+          "source": "source"
+        },
+        {
+          "location": "src/click/types.py:744",
+          "snippet": "class IntRange(_NumberRangeBase[int, int], IntParamType):",
+          "source": "source"
+        },
+        {
+          "location": "src/click/types.py:776",
+          "snippet": "class FloatRange(_NumberRangeBase[float, float], FloatParamType):",
+          "source": "source"
+        },
+        {
+          "location": "src/click/types.py:1258",
+          "snippet": "class Tuple(CompositeParamType[tuple[t.Any, ...]]):",
+          "source": "source"
+        }
+      ],
+      "feature_name": "Structured & Composite Parameter Types (e.g., Key-Value / JSON / Range)",
+      "identified_extension_points": [
+        "click.types.ParamType",
+        "click.types.CompositeParamType",
+        "click.types.convert_type"
+      ],
+      "inspected_docs": [
+        "docs/api.md",
+        "docs/parameter-types.md",
+        "docs/support-multiple-versions.md"
+      ],
+      "inspected_tests": [
+        "tests/test_info_dict.py",
+        "tests/test_shell_completion.py",
+        "tests/test_types/__init__.py",
+        "tests/test_types/test_Choice.py",
+        "tests/test_types/test_File.py",
+        "tests/test_types/test_FloatRange.py",
+        "tests/test_types/test_FuncParamType.py",
+        "tests/test_types/test_IntRange.py",
+        "tests/test_types/test_ParamType.py",
+        "tests/test_types/test_Path.py",
+        "tests/test_types/test_convert_type.py"
+      ],
+      "is_valid": true,
+      "opportunity_id": "opp_structured_param_types",
+      "rationale": "DateTime, IntRange, FloatRange, Choice, and Tuple already exist in click.types; however, no KeyValue/Mapping or JSON ParamType exists.",
+      "recommended_scope": "Scope strictly to genuinely missing structured ParamType implementations (such as KeyValue mapping pairs) and exclude DateTime/Range variants.",
+      "relevant_source_modules": [
+        "click.types"
+      ]
+    },
+    {
+      "decision": "accepted_scoped",
+      "existing_overlaps": [
+        {
+          "location": "src/click/core.py:107",
+          "snippet": "def _format_deprecated_label(deprecated: bool | str) -> str:",
+          "source": "source"
+        },
+        {
+          "location": "src/click/core.py:532",
+          "snippet": "def to_info_dict(self) -> dict[str, t.Any]:",
+          "source": "source"
+        },
+        {
+          "location": "src/click/core.py:1078",
+          "snippet": "self.deprecated = deprecated",
+          "source": "source"
+        },
+        {
+          "location": "src/click/core.py:1080",
+          "snippet": "def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:",
+          "source": "source"
+        },
+        {
+          "location": "src/click/core.py:1088",
+          "snippet": "\"deprecated\": self.deprecated,",
+          "source": "source"
+        }
+      ],
+      "feature_name": "Structured Help / CLI Schema Export & Custom Section Rendering",
+      "identified_extension_points": [
+        "click.formatting.HelpFormatter",
+        "click.core.Command.format_help",
+        "click.core.Command.to_info_dict"
+      ],
+      "inspected_docs": [
+        "docs/advanced.md",
+        "docs/api.md",
+        "docs/command-line-reference.md",
+        "docs/commands-and-groups.md",
+        "docs/commands.md",
+        "docs/complex.md",
+        "docs/contributing.md",
+        "docs/documentation.md",
+        "docs/extending-click.md",
+        "docs/faqs.md",
+        "docs/quickstart.md",
+        "docs/standalone-apps-nuitka.md",
+        "docs/testing.md"
+      ],
+      "inspected_tests": [
+        "tests/test_context.py",
+        "tests/test_defaults.py",
+        "tests/test_deprecations.py",
+        "tests/test_formatting.py",
+        "tests/test_options.py",
+        "tests/test_shell_completion.py"
+      ],
+      "is_valid": true,
+      "opportunity_id": "opp_structured_help_and_schema",
+      "rationale": "Command/Parameter deprecation labels and to_info_dict() already exist in click.core; however, deterministic CLI schema/Markdown help serialization is not implemented.",
+      "recommended_scope": "Scope strictly to deterministic CLI schema export (JSON/Markdown) via Command/HelpFormatter without duplicating existing deprecated=True labels.",
+      "relevant_source_modules": [
+        "click.formatting",
+        "click.core"
+      ]
+    },
+    {
+      "decision": "accepted",
+      "existing_overlaps": [
+        {
+          "location": "docs/contrib.md:32",
+          "snippet": "| [Cloup](https://github.com/janluke/cloup)               | Adds option groups, constraints, command aliases, help themes, suggestions and m",
+          "source": "docs"
+        },
+        {
+          "location": "docs/contrib.md:33",
+          "snippet": "| [Click Extra](https://github.com/kdeldycke/click-extra) | Cloup + colorful `--help`, `--config`, `--show-params`, `--verbosity` options, e",
+          "source": "docs"
+        }
+      ],
+      "feature_name": "Declarative Parameter Constraints (Mutually Exclusive / Dependent Options)",
+      "identified_extension_points": [
+        "click.core.Parameter",
+        "click.core.Option",
+        "click.core.Command.parse_args",
+        "click.exceptions.UsageError"
+      ],
+      "inspected_docs": [
+        "docs/advanced.md",
+        "docs/api.md",
+        "docs/command-line-reference.md",
+        "docs/commands-and-groups.md",
+        "docs/commands.md",
+        "docs/complex.md",
+        "docs/contrib.md",
+        "docs/documentation.md",
+        "docs/exceptions.md",
+        "docs/extending-click.md",
+        "docs/faqs.md",
+        "docs/quickstart.md",
+        "docs/standalone-apps-nuitka.md",
+        "docs/testing.md"
+      ],
+      "inspected_tests": [
+        "tests/test_context.py",
+        "tests/test_defaults.py",
+        "tests/test_deprecations.py",
+        "tests/test_exceptions/__init__.py",
+        "tests/test_exceptions/test_FileError.py",
+        "tests/test_options.py",
+        "tests/test_parser.py",
+        "tests/test_shell_completion.py",
+        "tests/test_termui.py",
+        "tests/test_testing.py"
+      ],
+      "is_valid": true,
+      "opportunity_id": "opp_declarative_param_constraints",
+      "rationale": "Core Click Option/Parameter has no declarative cross-parameter constraint parameters (docs/contrib.md notes this is only available via external Cloup).",
+      "recommended_scope": "Implement declarative conflict/co-dependency validation on Option/Command evaluated after parameter parsing while preserving resilient_parsing mode.",
+      "relevant_source_modules": [
+        "click.core",
+        "click.exceptions",
+        "click.parser"
+      ]
+    },
+    {
+      "decision": "rejected",
+      "existing_overlaps": [
+        {
+          "location": "src/click/core.py:3318",
+          "snippet": "\" Did you mean to declare an argument instead? Did\"",
+          "source": "source"
+        },
+        {
+          "location": "src/click/exceptions.py:29",
+          "snippet": "\"Did you mean {possibility}?\",",
+          "source": "source"
+        },
+        {
+          "location": "src/click/exceptions.py:30",
+          "snippet": "\"(Did you mean one of: {possibilities}?)\",",
+          "source": "source"
+        },
+        {
+          "location": "src/click/exceptions.py:255",
+          "snippet": "from difflib import get_close_matches",
+          "source": "source"
+        },
+        {
+          "location": "src/click/exceptions.py:257",
+          "snippet": "possibilities_ = get_close_matches(option_name, possibilities)",
+          "source": "source"
+        },
+        {
+          "location": "docs/extending-click.md:73",
+          "snippet": "## Command Aliases",
+          "source": "docs"
+        },
+        {
+          "location": "docs/extending-click.md:89",
+          "snippet": "class AliasedGroup(click.Group):",
+          "source": "docs"
+        },
+        {
+          "location": "docs/extending-click.md:119",
+          "snippet": "@click.group(cls=AliasedGroup)",
+          "source": "docs"
+        },
+        {
+          "location": "docs/extending-click.md:73",
+          "snippet": "## Command Aliases",
+          "source": "docs"
+        },
+        {
+          "location": "docs/extending-click.md:89",
+          "snippet": "class AliasedGroup(click.Group):",
+          "source": "docs"
+        }
+      ],
+      "feature_name": "Command Aliases, Fuzzy Subcommand Suggestions & Prefix Dispatch",
+      "identified_extension_points": [
+        "click.core.Group.resolve_command"
+      ],
+      "inspected_docs": [
+        "docs/advanced.md",
+        "docs/api.md",
+        "docs/command-line-reference.md",
+        "docs/commands-and-groups.md",
+        "docs/commands.md",
+        "docs/complex.md",
+        "docs/documentation.md",
+        "docs/exceptions.md",
+        "docs/extending-click.md",
+        "docs/faqs.md",
+        "docs/quickstart.md",
+        "docs/standalone-apps-nuitka.md",
+        "docs/testing.md",
+        "docs/why.md"
+      ],
+      "inspected_tests": [
+        "tests/test_context.py",
+        "tests/test_defaults.py",
+        "tests/test_deprecations.py",
+        "tests/test_exceptions/__init__.py",
+        "tests/test_exceptions/test_FileError.py",
+        "tests/test_options.py",
+        "tests/test_shell_completion.py",
+        "tests/test_termui.py",
+        "tests/test_testing.py"
+      ],
+      "is_valid": false,
+      "opportunity_id": "opp_command_suggestions_and_aliases",
+      "rationale": "Rejected: fuzzy 'Did you mean ...?' suggestions via difflib.get_close_matches are already implemented in click.exceptions.NoSuchOption and NoSuchCommand, and command alias/prefix dispatch is explicitly documented in docs/extending-click.md (AliasedGroup) as an intentional subclassing recipe rather than built-in Group behavior.",
+      "recommended_scope": "Rejected due to direct overlap with existing core exceptions and documented Group design.",
+      "relevant_source_modules": [
+        "click.core",
+        "click.exceptions"
+      ]
+    },
+    {
+      "decision": "accepted",
+      "existing_overlaps": [
+        {
+          "location": "src/click/shell_completion.py:388",
+          "snippet": "class BashComplete(ShellComplete):",
+          "source": "source"
+        },
+        {
+          "location": "src/click/shell_completion.py:447",
+          "snippet": "class ZshComplete(ShellComplete):",
+          "source": "source"
+        },
+        {
+          "location": "src/click/shell_completion.py:479",
+          "snippet": "class FishComplete(ShellComplete):",
+          "source": "source"
+        },
+        {
+          "location": "src/click/shell_completion.py:516",
+          "snippet": "class PowerShellComplete(ShellComplete):",
+          "source": "source"
+        }
+      ],
+      "feature_name": "Additional Shell Completion Backends & Dynamic Completion Filtering",
+      "identified_extension_points": [
+        "click.shell_completion.ShellComplete",
+        "click.shell_completion.add_completion_class",
+        "click.shell_completion._available_shells"
+      ],
+      "inspected_docs": [
+        "docs/api.md",
+        "docs/shell-completion.md"
+      ],
+      "inspected_tests": [
+        "tests/test_deprecations.py",
+        "tests/test_parser.py",
+        "tests/test_shell_completion.py"
+      ],
+      "is_valid": true,
+      "opportunity_id": "opp_shell_completion_targets",
+      "rationale": "bash, zsh, fish, and powershell are already registered in _available_shells; Nushell (NushellComplete) is not yet implemented.",
+      "recommended_scope": "Add NushellComplete registered under 'nushell' via add_completion_class with Nushell completion script generation and _complete_internal integration.",
+      "relevant_source_modules": [
+        "click.shell_completion"
+      ]
+    },
+    {
+      "decision": "accepted_scoped",
+      "existing_overlaps": [
+        {
+          "location": "src/click/testing.py:236",
+          "snippet": ":param stderr_bytes: The standard error as bytes.",
+          "source": "source"
+        },
+        {
+          "location": "src/click/testing.py:237",
+          "snippet": ":param output_bytes: A mix of ``stdout_bytes`` and ``stderr_bytes``, as the",
+          "source": "source"
+        },
+        {
+          "location": "src/click/testing.py:246",
+          "snippet": "``stderr_bytes`` no longer optional, ``output_bytes`` introduced and",
+          "source": "source"
+        },
+        {
+          "location": "src/click/testing.py:255",
+          "snippet": "stderr_bytes: bytes",
+          "source": "source"
+        },
+        {
+          "location": "src/click/testing.py:256",
+          "snippet": "output_bytes: bytes",
+          "source": "source"
+        }
+      ],
+      "feature_name": "Enhanced CliRunner Result Diagnostics & Invocation Sandboxing",
+      "identified_extension_points": [
+        "click.testing.CliRunner.invoke",
+        "click.testing.Result"
+      ],
+      "inspected_docs": [
+        "docs/api.md",
+        "docs/testing.md",
+        "docs/upgrade-guides.md"
+      ],
+      "inspected_tests": [
+        "tests/test_options.py",
+        "tests/test_stream_lifecycle.py",
+        "tests/test_testing.py"
+      ],
+      "is_valid": true,
+      "opportunity_id": "opp_cli_runner_diagnostics",
+      "rationale": "CliRunner.isolated_filesystem() is deprecated in 8.5.0 and independent stdout_bytes/stderr_bytes/output_bytes streams already exist; however, Result lacks execution timing telemetry (duration_seconds) and structured JSON/line helpers.",
+      "recommended_scope": "Scope strictly to non-deprecated Result diagnostics (duration_seconds, stdout_lines, stderr_lines, json(), to_dict()) without modifying isolated_filesystem().",
+      "relevant_source_modules": [
+        "click.testing"
+      ]
+    }
+  ],
+  "total_evaluated": 6
+}

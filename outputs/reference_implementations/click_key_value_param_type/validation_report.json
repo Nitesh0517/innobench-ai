@@ -1,0 +1,61 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "baseline_git_clean": true,
+  "failed_checks": [],
+  "import_compatibility_passed": true,
+  "imported_package_path": "C:\\Users\\nites\\AppData\\Local\\Temp\\ref_val_click_key_value_param_type_dseto7rv\\repo\\src\\click\\__init__.py",
+  "modified_files_verified": [
+    "src/click/__init__.py",
+    "src/click/types.py"
+  ],
+  "patch_applied": true,
+  "quality_review": {
+    "api_compatibility": "Preserves: ParamType.convert(value, param, ctx); ParamType.get_metavar(param, ctx); ParamType.to_info_dict(); Parameter.type_cast_value(ctx, value)",
+    "code_quality": "Syntax check passed=True; follows Click typing (`typing as t`), docstrings, and zero-dependency constraints (manually_authored_fixture).",
+    "missing_acceptance_criteria": [
+      "[Pending Phase 5 feature tests] Passing '--meta env=prod' to an Option(type=click.KeyValue()) yields ('env', 'prod').",
+      "[Pending Phase 5 feature tests] Passing '--limit max=42' with value_type=int yields ('max', 42).",
+      "[Pending Phase 5 feature tests] Using multiple=True with '--meta a=1 --meta b=2' produces (('a', 1), ('b', 2)).",
+      "[Pending Phase 5 feature tests] Malformed inputs without separator or with invalid typed values produce a BadParameter UsageError.",
+      "[Pending Phase 5 feature tests] Command.to_info_dict() serializes KeyValue metadata cleanly."
+    ],
+    "patch_integrity": "Applies cleanly=True, 99 lines added, 0 removed across ['src/click/__init__.py', 'src/click/types.py']; unrelated_files=[].",
+    "regression_risk": "Tuple-default handling in Parameter.type_cast_value() accidentally unpacking a 2-tuple incorrectly.; Breaking convert_type() behavior for existing ParamType subclasses.",
+    "repository_compatibility": "Import compatibility passed=True; existing regression tests (13 files): exit_code=0, 272 passed, 2 skipped, 0 failed.",
+    "requirement_coverage": "Addresses 5 functional requirements via click.types.KeyValue, click.KeyValue."
+  },
+  "regression_tests": {
+    "command": "python -m pytest -p no:cacheprovider tests/test_basic.py tests/test_imports.py tests/test_info_dict.py tests/test_shell_completion.py tests/test_types/__init__.py tests/test_types/test_Choice.py tests/test_types/test_File.py tests/test_types/test_FloatRange.py tests/test_types/test_FuncParamType.py tests/test_types/test_IntRange.py tests/test_types/test_ParamType.py tests/test_types/test_Path.py tests/test_types/test_convert_type.py",
+    "duration_seconds": 5.04,
+    "errors": 0,
+    "exit_code": 0,
+    "failed": 0,
+    "passed": 272,
+    "skipped": 2,
+    "summary_line": "272 passed, 2 skipped in 2.82s",
+    "test_files": [
+      "tests/test_basic.py",
+      "tests/test_imports.py",
+      "tests/test_info_dict.py",
+      "tests/test_shell_completion.py",
+      "tests/test_types/__init__.py",
+      "tests/test_types/test_Choice.py",
+      "tests/test_types/test_File.py",
+      "tests/test_types/test_FloatRange.py",
+      "tests/test_types/test_FuncParamType.py",
+      "tests/test_types/test_IntRange.py",
+      "tests/test_types/test_ParamType.py",
+      "tests/test_types/test_Path.py",
+      "tests/test_types/test_convert_type.py"
+    ],
+    "xfailed": 0
+  },
+  "syntax_check_passed": true,
+  "syntax_checked_files": [
+    "src/click/__init__.py",
+    "src/click/types.py"
+  ],
+  "task_id": "click_key_value_param_type",
+  "unrelated_files_modified": [],
+  "validation_status": "passed"
+}

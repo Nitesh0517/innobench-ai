@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\nites\\Desktop\\factory\\Innodata-AI-Hackathon\\outputs\\harbor_tasks\\click_nushell_completion_backend"
+    },
+    "trial_name": "click_nushell_completion_backend__PY9hNjf",
+    "trials_dir": "C:\\Users\\nites\\Desktop\\factory\\Innodata-AI-Hackathon\\outputs\\harbor_validation\\harbor_jobs\\click_nushell_completion_backend\\oracle\\2026-12-05__17-14-24",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "8832808b-1c7a-4069-9193-6e66a6a5d343"
+}

@@ -1,0 +1,36 @@
+schema_version = "1.4"
+artifacts = ["/app/src"]
+
+[task]
+name = "innodata/click_nushell_completion_backend"
+version = "0.1.0"
+description = "Nushell Completion Backend Registered via ShellComplete"
+keywords = ["cli", "feature-development", "medium", "pallets/click", "python"]
+
+[[task.authors]]
+name = "Innodata AI Hackathon 2026 Pipeline"
+
+[metadata]
+task_id = "click_nushell_completion_backend"
+opportunity_id = "opp_shell_completion_targets"
+repository = "pallets/click"
+repository_url = "https://github.com/pallets/click.git"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+difficulty = "medium"
+harbor_spec_version = "0.25.0"
+fail_to_pass_count = 8
+pass_to_pass_count = 6
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0
+workdir = "/app"
+
+[solution]

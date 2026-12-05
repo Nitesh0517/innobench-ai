@@ -1,0 +1,17 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "expected_on_baseline": "fail",
+  "expected_on_reference": "pass",
+  "task_id": "click_key_value_param_type",
+  "test_file": "test_feature.py",
+  "test_node_ids": [
+    "test_feature.py::test_key_value_happy_path_default_strings",
+    "test_feature.py::test_key_value_typed_conversion",
+    "test_feature.py::test_key_value_multiple_option_integration",
+    "test_feature.py::test_key_value_edge_cases_extra_separator_and_empty_value",
+    "test_feature.py::test_key_value_boundary_tuple_and_non_string_inputs",
+    "test_feature.py::test_key_value_invalid_inputs_and_empty_separator_error",
+    "test_feature.py::test_key_value_exception_and_info_dict_introspection",
+    "test_feature.py::test_key_value_envvar_and_toplevel_export_compat"
+  ]
+}

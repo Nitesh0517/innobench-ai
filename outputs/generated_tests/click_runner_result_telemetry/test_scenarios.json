@@ -1,0 +1,136 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "generation_mode": "deterministic_template",
+  "is_ai_generated": false,
+  "requirement_analysis": {
+    "acceptance_criteria": [
+      "result = runner.invoke(cli) sets result.duration_seconds >= 0.0 as a float.",
+      "result.stdout_lines and result.stderr_lines accurately split multiline outputs.",
+      "result.json() parses JSON stdout from a CLI command and raises ValueError on non-JSON output.",
+      "result.to_dict() returns JSON-serializable invocation diagnostics.",
+      "Existing Result(...) instantiation without duration_seconds continues to succeed."
+    ],
+    "acceptance_criteria_mappings": [
+      {
+        "criterion": "result = runner.invoke(cli) sets result.duration_seconds >= 0.0 as a float.",
+        "mapped_test_ids": [
+          "test_runner_result_duration_seconds_happy_path"
+        ]
+      },
+      {
+        "criterion": "result.stdout_lines and result.stderr_lines accurately split multiline outputs.",
+        "mapped_test_ids": [
+          "test_runner_result_stdout_and_stderr_lines"
+        ]
+      },
+      {
+        "criterion": "result.json() parses JSON stdout from a CLI command and raises ValueError on non-JSON output.",
+        "mapped_test_ids": [
+          "test_runner_result_json_parsing_happy_and_invalid"
+        ]
+      },
+      {
+        "criterion": "result.to_dict() returns JSON-serializable invocation diagnostics.",
+        "mapped_test_ids": [
+          "test_runner_result_to_dict_integration"
+        ]
+      },
+      {
+        "criterion": "Existing Result(...) instantiation without duration_seconds continues to succeed.",
+        "mapped_test_ids": [
+          "test_runner_result_backward_compatible_positional_init"
+        ]
+      }
+    ],
+    "backward_compatibility_requirements": [
+      "Preserve full backward compatibility for callers instantiating Result(...) with positional/keyword arguments.",
+      "Use monotonic clock timing (time.perf_counter) with non-negative float duration."
+    ],
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "edge_cases": [
+      "Invoking a command that raises SystemExit or an unhandled exception still records duration_seconds.",
+      "Calling Result.json() when stdout is empty or contains invalid JSON.",
+      "Direct construction of Result(runner, b'', b'', b'', None, 0, None) without passing duration_seconds.",
+      "Output containing CRLF vs LF line endings."
+    ],
+    "expected_behavior": "CliRunner.invoke() measures execution around command invocation using perf_counter(), populates Result.duration_seconds, and Result exposes stdout_lines, stderr_lines, json(), and to_dict().",
+    "functional_requirements": [
+      "Record invocation wall-clock execution duration (duration_seconds: float) in CliRunner.invoke() and store it on Result (defaulting to 0.0 for direct Result construction compatibility).",
+      "Add Result.stdout_lines and Result.stderr_lines properties returning splitlines() of decoded stdout/stderr.",
+      "Add Result.json() method parsing stdout as JSON (raising ValueError with clear context if stdout is not valid JSON).",
+      "Add Result.to_dict() returning a structured summary dictionary (exit_code, duration_seconds, stdout, stderr, has_exception, exception_type).",
+      "Do not modify deprecated isolated_filesystem() or alter existing stdout_bytes/stderr_bytes/output_bytes capture semantics."
+    ],
+    "invalid_input_conditions": [
+      "Calling Result.json() when stdout is empty or contains invalid JSON."
+    ],
+    "task_id": "click_runner_result_telemetry"
+  },
+  "scenarios": [
+    {
+      "description": "CliRunner.invoke() populates non-negative float Result.duration_seconds.",
+      "expected_output": "isinstance(result.duration_seconds, float) and >= 0.0",
+      "input_summary": "runner.invoke(cli)",
+      "related_requirement": "AC-1: result.duration_seconds >= 0.0 as float.",
+      "test_id": "test_runner_result_duration_seconds_happy_path",
+      "validation_category": "happy_path"
+    },
+    {
+      "description": "Result.stdout_lines and Result.stderr_lines split multiline stdout and stderr.",
+      "expected_output": "['line1', 'line2'] and ['err1', 'err2']",
+      "input_summary": "Command echoing 2 lines to stdout and 2 lines to stderr",
+      "related_requirement": "AC-2: stdout_lines and stderr_lines split multiline output.",
+      "test_id": "test_runner_result_stdout_and_stderr_lines",
+      "validation_category": "happy_path"
+    },
+    {
+      "description": "Result.json() parses JSON stdout and raises ValueError on invalid JSON.",
+      "expected_output": "Decoded dict for JSON; ValueError for non-JSON.",
+      "input_summary": "JSON stdout vs plain-text stdout",
+      "related_requirement": "AC-3: json() parses valid JSON and raises ValueError on bad JSON.",
+      "test_id": "test_runner_result_json_parsing_happy_and_invalid",
+      "validation_category": "invalid_input"
+    },
+    {
+      "description": "Result.to_dict() returns JSON-serializable invocation diagnostics.",
+      "expected_output": "JSON-serializable dict with exit_code, duration_seconds, stdout, stderr, has_exception, exception_type.",
+      "input_summary": "runner.invoke(cli) -> result.to_dict()",
+      "related_requirement": "AC-4: to_dict() returns structured summary.",
+      "test_id": "test_runner_result_to_dict_integration",
+      "validation_category": "integration"
+    },
+    {
+      "description": "Commands raising SystemExit(3) or RuntimeError still record duration_seconds and exception_type.",
+      "expected_output": "duration_seconds >= 0.0 and exception_type recorded.",
+      "input_summary": "SystemExit(3) and RuntimeError('boom')",
+      "related_requirement": "Edge case & Exception handling: timing and exception metadata on failure.",
+      "test_id": "test_runner_result_exception_and_system_exit_telemetry",
+      "validation_category": "exception_handling"
+    },
+    {
+      "description": "Normalizes CRLF bytes into clean LF stdout_lines and stderr_lines.",
+      "expected_output": "['r1', 'r2'] and ['e1']",
+      "input_summary": "Result with CRLF bytes in stdout_bytes and stderr_bytes",
+      "related_requirement": "Edge case: CRLF vs LF line endings.",
+      "test_id": "test_runner_result_crlf_edge_case",
+      "validation_category": "edge_case"
+    },
+    {
+      "description": "Empty stdout/stderr produces empty line lists and ValueError on json().",
+      "expected_output": "stdout_lines == [], stderr_lines == [], json() raises ValueError.",
+      "input_summary": "No-op command producing empty stdout/stderr",
+      "related_requirement": "Boundary value: empty output.",
+      "test_id": "test_runner_result_boundary_empty_output",
+      "validation_category": "boundary_value"
+    },
+    {
+      "description": "Direct Result(runner, ...) 7-arg construction defaults duration_seconds=0.0.",
+      "expected_output": "duration_seconds == 0.0 and stdout_lines == ['a', 'b']",
+      "input_summary": "Result(runner, b'a\\nb\\n', b'', b'a\\nb\\n', None, 0, None)",
+      "related_requirement": "AC-5 & Backward Compatibility: existing Result(...) constructor calls.",
+      "test_id": "test_runner_result_backward_compatible_positional_init",
+      "validation_category": "backward_compatibility"
+    }
+  ],
+  "task_id": "click_runner_result_telemetry"
+}

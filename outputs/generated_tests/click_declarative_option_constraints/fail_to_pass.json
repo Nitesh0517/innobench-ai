@@ -1,0 +1,16 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "expected_on_baseline": "fail",
+  "expected_on_reference": "pass",
+  "task_id": "click_declarative_option_constraints",
+  "test_file": "test_feature.py",
+  "test_node_ids": [
+    "test_feature.py::test_constraints_happy_path_single_and_paired_options",
+    "test_feature.py::test_constraints_mutually_exclusive_raises_usage_error",
+    "test_feature.py::test_constraints_requires_params_missing_companion",
+    "test_feature.py::test_constraints_resilient_parsing_help_skips_validation",
+    "test_feature.py::test_constraints_boundary_defaults_not_false_positive",
+    "test_feature.py::test_constraints_edge_case_envvar_and_unknown_target_error",
+    "test_feature.py::test_constraints_boundary_self_reference_ignored"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\nites\\Desktop\\factory\\Innodata-AI-Hackathon\\outputs\\harbor_tasks\\click_cli_schema_export"
+    },
+    "trial_name": "click_cli_schema_export__3rZnMTM",
+    "trials_dir": "C:\\Users\\nites\\Desktop\\factory\\Innodata-AI-Hackathon\\outputs\\harbor_validation\\harbor_jobs\\click_cli_schema_export\\oracle\\2026-12-05__17-10-11",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "75371561-ae5d-4dc5-aa83-9ff62689809b"
+}

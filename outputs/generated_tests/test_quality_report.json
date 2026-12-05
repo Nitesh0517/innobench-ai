@@ -1,0 +1,156 @@
+{
+  "all_mutations_detected": true,
+  "all_validations_passed": true,
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "mean_overall_score": 10.0,
+  "repository_name": "pallets/click",
+  "task_scores": [
+    {
+      "acceptance_criteria_coverage": {
+        "explanation": "5/5 acceptance criteria mapped to concrete tests.",
+        "score": 10.0
+      },
+      "baseline_failure_evidence": {
+        "explanation": "Untouched baseline feature run: 0 passed, 11 failed (exit=1).",
+        "score": 10.0
+      },
+      "edge_case_coverage": {
+        "explanation": "Covers 7/7 validation categories with 3 edge/boundary/invalid scenarios.",
+        "score": 10.0
+      },
+      "mutation_detection": {
+        "explanation": "Detected 2/2 controlled mutations.",
+        "score": 10.0
+      },
+      "overall_score": 10.0,
+      "reference_pass_evidence": {
+        "explanation": "Patched reference feature run: 11 passed, 0 failed (exit=0).",
+        "score": 10.0
+      },
+      "regression_safety": {
+        "explanation": "PASS_TO_PASS regression run: baseline=272 passed (failed=0), reference=272 passed (failed=0).",
+        "score": 10.0
+      },
+      "task_id": "click_key_value_param_type",
+      "total_generated_tests": 11
+    },
+    {
+      "acceptance_criteria_coverage": {
+        "explanation": "4/4 acceptance criteria mapped to concrete tests.",
+        "score": 10.0
+      },
+      "baseline_failure_evidence": {
+        "explanation": "Untouched baseline feature run: 0 passed, 7 failed (exit=1).",
+        "score": 10.0
+      },
+      "edge_case_coverage": {
+        "explanation": "Covers 7/7 validation categories with 3 edge/boundary/invalid scenarios.",
+        "score": 10.0
+      },
+      "mutation_detection": {
+        "explanation": "Detected 2/2 controlled mutations.",
+        "score": 10.0
+      },
+      "overall_score": 10.0,
+      "reference_pass_evidence": {
+        "explanation": "Patched reference feature run: 7 passed, 0 failed (exit=0).",
+        "score": 10.0
+      },
+      "regression_safety": {
+        "explanation": "PASS_TO_PASS regression run: baseline=1023 passed (failed=0), reference=1023 passed (failed=0).",
+        "score": 10.0
+      },
+      "task_id": "click_cli_schema_export",
+      "total_generated_tests": 7
+    },
+    {
+      "acceptance_criteria_coverage": {
+        "explanation": "4/4 acceptance criteria mapped to concrete tests.",
+        "score": 10.0
+      },
+      "baseline_failure_evidence": {
+        "explanation": "Untouched baseline feature run: 0 passed, 7 failed (exit=1).",
+        "score": 10.0
+      },
+      "edge_case_coverage": {
+        "explanation": "Covers 7/7 validation categories with 3 edge/boundary/invalid scenarios.",
+        "score": 10.0
+      },
+      "mutation_detection": {
+        "explanation": "Detected 2/2 controlled mutations.",
+        "score": 10.0
+      },
+      "overall_score": 10.0,
+      "reference_pass_evidence": {
+        "explanation": "Patched reference feature run: 7 passed, 0 failed (exit=0).",
+        "score": 10.0
+      },
+      "regression_safety": {
+        "explanation": "PASS_TO_PASS regression run: baseline=1280 passed (failed=0), reference=1280 passed (failed=0).",
+        "score": 10.0
+      },
+      "task_id": "click_declarative_option_constraints",
+      "total_generated_tests": 7
+    },
+    {
+      "acceptance_criteria_coverage": {
+        "explanation": "4/4 acceptance criteria mapped to concrete tests.",
+        "score": 10.0
+      },
+      "baseline_failure_evidence": {
+        "explanation": "Untouched baseline feature run: 0 passed, 8 failed (exit=1).",
+        "score": 10.0
+      },
+      "edge_case_coverage": {
+        "explanation": "Covers 7/7 validation categories with 3 edge/boundary/invalid scenarios.",
+        "score": 10.0
+      },
+      "mutation_detection": {
+        "explanation": "Detected 2/2 controlled mutations.",
+        "score": 10.0
+      },
+      "overall_score": 10.0,
+      "reference_pass_evidence": {
+        "explanation": "Patched reference feature run: 8 passed, 0 failed (exit=0).",
+        "score": 10.0
+      },
+      "regression_safety": {
+        "explanation": "PASS_TO_PASS regression run: baseline=241 passed (failed=0), reference=241 passed (failed=0).",
+        "score": 10.0
+      },
+      "task_id": "click_nushell_completion_backend",
+      "total_generated_tests": 8
+    },
+    {
+      "acceptance_criteria_coverage": {
+        "explanation": "5/5 acceptance criteria mapped to concrete tests.",
+        "score": 10.0
+      },
+      "baseline_failure_evidence": {
+        "explanation": "Untouched baseline feature run: 0 passed, 8 failed (exit=1).",
+        "score": 10.0
+      },
+      "edge_case_coverage": {
+        "explanation": "Covers 7/7 validation categories with 3 edge/boundary/invalid scenarios.",
+        "score": 10.0
+      },
+      "mutation_detection": {
+        "explanation": "Detected 2/2 controlled mutations.",
+        "score": 10.0
+      },
+      "overall_score": 10.0,
+      "reference_pass_evidence": {
+        "explanation": "Patched reference feature run: 8 passed, 0 failed (exit=0).",
+        "score": 10.0
+      },
+      "regression_safety": {
+        "explanation": "PASS_TO_PASS regression run: baseline=883 passed (failed=0), reference=883 passed (failed=0).",
+        "score": 10.0
+      },
+      "task_id": "click_runner_result_telemetry",
+      "total_generated_tests": 8
+    }
+  ],
+  "total_generated_tests": 41,
+  "total_tasks": 5
+}

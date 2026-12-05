@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 11 items
+
+tests/test_feature.py::test_key_value_happy_path_default_strings PASSED  [  9%]
+tests/test_feature.py::test_key_value_typed_conversion PASSED            [ 18%]
+tests/test_feature.py::test_key_value_multiple_option_integration PASSED [ 27%]
+tests/test_feature.py::test_key_value_edge_cases_extra_separator_and_empty_value PASSED [ 36%]
+tests/test_feature.py::test_key_value_boundary_tuple_and_non_string_inputs PASSED [ 45%]
+tests/test_feature.py::test_key_value_invalid_inputs_and_empty_separator_error[missing_separator] PASSED [ 54%]
+tests/test_feature.py::test_key_value_invalid_inputs_and_empty_separator_error[=123] PASSED [ 63%]
+tests/test_feature.py::test_key_value_invalid_inputs_and_empty_separator_error[empty_val=] PASSED [ 72%]
+tests/test_feature.py::test_key_value_invalid_inputs_and_empty_separator_error[count=not_an_int] PASSED [ 81%]
+tests/test_feature.py::test_key_value_exception_and_info_dict_introspection PASSED [ 90%]
+tests/test_feature.py::test_key_value_envvar_and_toplevel_export_compat PASSED [100%]
+
+============================== 11 passed in 0.19s ==============================

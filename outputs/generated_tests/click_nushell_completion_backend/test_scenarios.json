@@ -1,0 +1,128 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "generation_mode": "deterministic_template",
+  "is_ai_generated": false,
+  "requirement_analysis": {
+    "acceptance_criteria": [
+      "get_completion_class('nushell') returns NushellComplete.",
+      "Invoking a CLI with _PROG_COMPLETE=nushell_source outputs a Nushell script referencing the prog_name and complete_var.",
+      "Invoking with _PROG_COMPLETE=nushell_complete and COMP_WORDS/COMP_CWORD environment variables emits expected completions.",
+      "CompletionItem help strings and special characters are properly escaped/serialized."
+    ],
+    "acceptance_criteria_mappings": [
+      {
+        "criterion": "get_completion_class('nushell') returns NushellComplete.",
+        "mapped_test_ids": [
+          "test_nushell_registered_in_available_shells"
+        ]
+      },
+      {
+        "criterion": "Invoking a CLI with _PROG_COMPLETE=nushell_source outputs a Nushell script referencing the prog_name and complete_var.",
+        "mapped_test_ids": [
+          "test_nushell_source_script_generation"
+        ]
+      },
+      {
+        "criterion": "Invoking with _PROG_COMPLETE=nushell_complete and COMP_WORDS/COMP_CWORD environment variables emits expected completions.",
+        "mapped_test_ids": [
+          "test_nushell_complete_subcommands_and_options"
+        ]
+      },
+      {
+        "criterion": "CompletionItem help strings and special characters are properly escaped/serialized.",
+        "mapped_test_ids": [
+          "test_nushell_edge_case_hyphenated_prog_and_multiline_help"
+        ]
+      }
+    ],
+    "backward_compatibility_requirements": [
+      "Follow the exact ShellComplete subclass contract and template style used by FishComplete/PowerShellComplete.",
+      "Keep BashComplete, ZshComplete, FishComplete, and PowerShellComplete outputs unchanged."
+    ],
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "edge_cases": [
+      "Program names containing hyphens or dots.",
+      "Completion items with empty help strings vs help text containing tabs or newlines.",
+      "Incomplete partial flags vs subcommand arguments in nested Groups."
+    ],
+    "expected_behavior": "Setting _<PROG>_COMPLETE=nushell_source produces a Nushell extern/completer script, and setting _<PROG>_COMPLETE=nushell_complete runs get_completions() and formats each CompletionItem for Nushell.",
+    "functional_requirements": [
+      "Implement NushellComplete(ShellComplete) with name = 'nushell' in click.shell_completion.",
+      "Register NushellComplete in _available_shells so get_completion_class('nushell') resolves it.",
+      "Generate a valid Nushell completion script from source() that invokes the CLI with complete_var and instruction 'nushell_complete'.",
+      "Format CompletionItem entries in format_completion() cleanly for Nushell consumption (including value, help text, and type handling).",
+      "Support file/directory completion item types cleanly without breaking existing backends."
+    ],
+    "invalid_input_conditions": [
+      "Completion items with empty help strings vs help text containing tabs or newlines."
+    ],
+    "task_id": "click_nushell_completion_backend"
+  },
+  "scenarios": [
+    {
+      "description": "get_completion_class('nushell') resolves to NushellComplete.",
+      "expected_output": "NushellComplete class",
+      "input_summary": "get_completion_class('nushell')",
+      "related_requirement": "AC-1: get_completion_class('nushell') returns NushellComplete.",
+      "test_id": "test_nushell_registered_in_available_shells",
+      "validation_category": "happy_path"
+    },
+    {
+      "description": "_PROG_COMPLETE=nushell_source outputs Nushell completer script with prog_name and complete_var.",
+      "expected_output": "exit_code=0 and output contains export extern and _DEMO_COMPLETE.",
+      "input_summary": "_DEMO_COMPLETE=nushell_source",
+      "related_requirement": "AC-2: nushell_source prints valid Nushell script.",
+      "test_id": "test_nushell_source_script_generation",
+      "validation_category": "integration"
+    },
+    {
+      "description": "_PROG_COMPLETE=nushell_complete emits tab-separated completion items for subcommands & flags.",
+      "expected_output": "exit_code=0 and option flags formatted with tab delimiters.",
+      "input_summary": "COMP_WORDS='demo -', COMP_CWORD='1', _DEMO_COMPLETE='nushell_complete'",
+      "related_requirement": "AC-3: nushell_complete returns matching completion items.",
+      "test_id": "test_nushell_complete_subcommands_and_options",
+      "validation_category": "happy_path"
+    },
+    {
+      "description": "Sanitizes newlines/tabs in help text and handles hyphen/dot program names.",
+      "expected_output": "Single-line tab-separated record without raw newline/tab inside help.",
+      "input_summary": "CompletionItem with newline/tab help text; prog_name='my-app.cli'",
+      "related_requirement": "AC-4 & Edge cases: help sanitization and special prog_name.",
+      "test_id": "test_nushell_edge_case_hyphenated_prog_and_multiline_help",
+      "validation_category": "edge_case"
+    },
+    {
+      "description": "Handles COMP_CWORD pointing past end of COMP_WORDS (trailing space).",
+      "expected_output": "Returns top-level subcommands with incomplete=''.",
+      "input_summary": "COMP_WORDS='demo', COMP_CWORD='1'",
+      "related_requirement": "Boundary value: trailing empty incomplete token.",
+      "test_id": "test_nushell_boundary_missing_cword_index",
+      "validation_category": "boundary_value"
+    },
+    {
+      "description": "Invalid _PROG_COMPLETE instruction with nushell exits with code 1.",
+      "expected_output": "exit_code=1",
+      "input_summary": "_DEMO_COMPLETE=nushell_invalid",
+      "related_requirement": "Invalid input & exception handling: unknown instruction.",
+      "test_id": "test_nushell_invalid_instruction_exits_nonzero",
+      "validation_category": "invalid_input"
+    },
+    {
+      "description": "Missing COMP_WORDS during nushell complete raises KeyError directly on get_completion_args().",
+      "expected_output": "KeyError",
+      "input_summary": "NushellComplete.get_completion_args() without COMP_WORDS",
+      "related_requirement": "Exception handling: missing completion env var.",
+      "test_id": "test_nushell_exception_missing_comp_words",
+      "validation_category": "exception_handling"
+    },
+    {
+      "description": "Registering nushell preserves bash, zsh, fish, and powershell lookup.",
+      "expected_output": "All 5 shells resolve cleanly.",
+      "input_summary": "get_completion_class for all 5 shells",
+      "related_requirement": "NFR-2 & Backward Compatibility: existing shell backends unchanged.",
+      "test_id": "test_nushell_preserves_existing_shells_compat",
+      "validation_category": "backward_compatibility"
+    }
+  ],
+  "task_id": "click_nushell_completion_backend"
+}

@@ -1,0 +1,42 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 652B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13-slim-bookworm
+#2 DONE 1.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/6] FROM docker.io/library/python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3
+#4 resolve docker.io/library/python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3 0.1s done
+#4 DONE 0.1s
+
+#5 [2/6] RUN apt-get update && apt-get install -y --no-install-recommends         git         ca-certificates     && rm -rf /var/lib/apt/lists/*
+#5 CACHED
+
+#6 [3/6] WORKDIR /app
+#6 CACHED
+
+#7 [4/6] RUN git clone --no-checkout https://github.com/pallets/click.git /app     && git -C /app checkout --detach cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+#7 CACHED
+
+#8 [5/6] RUN pip install --no-cache-dir flit-core==3.12.0 pytest==9.2.0     && pip install --no-cache-dir --no-deps --no-build-isolation -e /app
+#8 CACHED
+
+#9 [6/6] RUN mkdir -p /logs/verifier /logs/agent
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 exporting manifest sha256:706d9e5a78ec1d8099b8c0f4224234a606798267ecb2e5928ab1c22f14c06b5e done
+#10 exporting config sha256:46589afb077a735b2a3434be7dff99ef041229ddfb77b2a0b93f9e104a73be5c done
+#10 exporting attestation manifest sha256:8e39132578ded503648374cc5597c2540cf172b9f8f2f7b5dbf440476ba46680 0.1s done
+#10 exporting manifest list sha256:dbe155b4fe0b0f4ecde87c72462a5f54d488236be1d74d9054aae53108f09270
+#10 exporting manifest list sha256:dbe155b4fe0b0f4ecde87c72462a5f54d488236be1d74d9054aae53108f09270 0.0s done
+#10 naming to docker.io/library/harbor-eval-click-declarative-option-constraints:latest done
+#10 unpacking to docker.io/library/harbor-eval-click-declarative-option-constraints:latest 0.0s done
+#10 DONE 0.3s

@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\nites\\Desktop\\factory\\Innodata-AI-Hackathon\\outputs\\harbor_tasks\\click_key_value_param_type"
+    },
+    "trial_name": "click_key_value_param_type__DFXTUvm",
+    "trials_dir": "C:\\Users\\nites\\Desktop\\factory\\Innodata-AI-Hackathon\\outputs\\harbor_validation\\harbor_jobs\\click_key_value_param_type\\nop\\2026-12-05__17-07-03",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "96d53e2c-0c63-4a94-8545-355a4363379f"
+}

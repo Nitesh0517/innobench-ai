@@ -1,0 +1,34 @@
+{
+  "all_mutations_detected": true,
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "detection_rate": 1.0,
+  "mutations_detected": 2,
+  "results": [
+    {
+      "actual_exit_code": 1,
+      "detected": true,
+      "expected_test_failure": "Mutually exclusive and co-required tests must fail.",
+      "failed_tests_detected": [
+        "tests/test_feature.py::test_constraints_mutually_exclusive_raises_usage_error",
+        "tests/test_feature.py::test_constraints_requires_params_missing_companion",
+        "tests/test_feature.py::test_constraints_edge_case_envvar_and_unknown_target_error"
+      ],
+      "mutation_description": "Disable _validate_param_constraints() call in Command.parse_args().",
+      "mutation_id": "mut_constraints_disable_validation",
+      "target_file": "src/click/core.py"
+    },
+    {
+      "actual_exit_code": 1,
+      "detected": true,
+      "expected_test_failure": "Resilient --help parsing test must fail.",
+      "failed_tests_detected": [
+        "tests/test_feature.py::test_constraints_resilient_parsing_help_skips_validation"
+      ],
+      "mutation_description": "Remove ctx.resilient_parsing guard so --help triggers conflict failure.",
+      "mutation_id": "mut_constraints_drop_resilient_guard",
+      "target_file": "src/click/core.py"
+    }
+  ],
+  "task_id": "click_declarative_option_constraints",
+  "total_mutations": 2
+}

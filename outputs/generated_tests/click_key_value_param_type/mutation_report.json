@@ -1,0 +1,36 @@
+{
+  "all_mutations_detected": true,
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "detection_rate": 1.0,
+  "mutations_detected": 2,
+  "results": [
+    {
+      "actual_exit_code": 1,
+      "detected": true,
+      "expected_test_failure": "KeyValue happy-path and typed conversion tests must fail.",
+      "failed_tests_detected": [
+        "tests/test_feature.py::test_key_value_happy_path_default_strings",
+        "tests/test_feature.py::test_key_value_typed_conversion",
+        "tests/test_feature.py::test_key_value_multiple_option_integration",
+        "tests/test_feature.py::test_key_value_edge_cases_extra_separator_and_empty_value",
+        "tests/test_feature.py::test_key_value_envvar_and_toplevel_export_compat"
+      ],
+      "mutation_description": "Return raw string instead of converted (key, value) tuple in KeyValue.convert().",
+      "mutation_id": "mut_kv_return_raw_string",
+      "target_file": "src/click/types.py"
+    },
+    {
+      "actual_exit_code": 1,
+      "detected": true,
+      "expected_test_failure": "Invalid-input test with '=no_key' must fail.",
+      "failed_tests_detected": [
+        "tests/test_feature.py::test_key_value_invalid_inputs_and_empty_separator_error[=123]"
+      ],
+      "mutation_description": "Remove empty-key validation guard in KeyValue.convert().",
+      "mutation_id": "mut_kv_allow_empty_key",
+      "target_file": "src/click/types.py"
+    }
+  ],
+  "task_id": "click_key_value_param_type",
+  "total_mutations": 2
+}

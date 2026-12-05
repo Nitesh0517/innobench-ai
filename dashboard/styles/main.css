@@ -1,0 +1,162 @@
+/* InnoBench AI - Dark Engineering Dashboard Theme */
+
+:root {
+  --bg-primary: #0b1120;
+  --bg-card: #111827;
+  --bg-elevated: #172033;
+  --border-subtle: #1f2937;
+  --border-accent: #1d4ed8;
+  --text-primary: #f3f4f6;
+  --text-muted: #9ca3af;
+  --accent-blue: #3b82f6;
+  --accent-cyan: #22d3ee;
+  --status-green: #10b981;
+  --status-red: #ef4444;
+  --status-amber: #f59e0b;
+}
+
+.stApp {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+section[data-testid="stSidebar"] {
+  background-color: #090e1a;
+  border-right: 1px solid var(--border-subtle);
+}
+
+.ib-hero {
+  background: #111827;
+  border: 1px solid #1e293b;
+  border-left: 4px solid var(--accent-cyan);
+  border-radius: 10px;
+  padding: 1.1rem 1.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.ib-hero-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.ib-hero-sub {
+  font-size: 0.95rem;
+  color: var(--accent-cyan);
+  margin-top: 0.25rem;
+  margin-bottom: 0;
+}
+
+.ib-kpi-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.ib-kpi-label {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.ib-kpi-value {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #f9fafb;
+  line-height: 1.2;
+}
+
+.ib-kpi-delta {
+  font-size: 0.78rem;
+  margin-top: 0.25rem;
+  color: var(--accent-cyan);
+}
+
+.ib-badge {
+  display: inline-block;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.ib-badge-passed {
+  background-color: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.ib-badge-failed {
+  background-color: rgba(239, 68, 68, 0.16);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.ib-badge-warning {
+  background-color: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.ib-badge-info {
+  background-color: rgba(56, 189, 248, 0.16);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+.ib-highlight-strip {
+  background-color: #0f172a;
+  border: 1px solid #1e3a5f;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  margin: 0.75rem 0 1.25rem 0;
+}
+
+.ib-section-title {
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 0.35rem;
+  margin-top: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.ib-evaluator-banner {
+  background-color: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  color: #fde68a;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.ib-phase-box {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 0.65rem 0.75rem;
+  text-align: center;
+  min-height: 92px;
+}
+
+.ib-log-box {
+  background-color: #060a14;
+  border: 1px solid #1f2937;
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  max-height: 460px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}

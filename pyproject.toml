@@ -1,0 +1,27 @@
+[project]
+name = "benchmark-pipeline"
+version = "0.1.0"
+description = "Automated AI Coding Benchmark & Harbor Task Generation Pipeline"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.10",
+]
+
+[project.scripts]
+analyze-repo = "benchmark_pipeline.cli:main"
+generate-tasks = "benchmark_pipeline.task_generator.cli:main"
+generate-refs = "benchmark_pipeline.ref_implementer.cli:main"
+generate-tests = "benchmark_pipeline.test_suite_generator.cli:main"
+package-harbor = "benchmark_pipeline.harbor_packager.cli:main"
+evaluate-harbor = "benchmark_pipeline.harbor_evaluator.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/benchmark_pipeline"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

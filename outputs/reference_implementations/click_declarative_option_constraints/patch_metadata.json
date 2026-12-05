@@ -1,0 +1,18 @@
+{
+  "applies_cleanly_to_baseline": true,
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "generation_mode": "manually_authored_fixture",
+  "is_ai_generated": false,
+  "lines_added": 63,
+  "lines_removed": 0,
+  "model_name": "click-8.5.1-manual-reference-v1",
+  "modified_files": [
+    "src/click/core.py"
+  ],
+  "patch_bytes": 3781,
+  "patch_file": "solution.patch",
+  "patch_sha256": "e187b407d489f452ed7c78eda4e4247bd0536932df18ab9ae5a1f53305b50bfe",
+  "provider_name": "manual_fixture",
+  "repository_name": "pallets/click",
+  "task_id": "click_declarative_option_constraints"
+}

@@ -1,0 +1,36 @@
+schema_version = "1.4"
+artifacts = ["/app/src"]
+
+[task]
+name = "innodata/click_declarative_option_constraints"
+version = "0.1.0"
+description = "Declarative Mutually Exclusive and Co-Required Option Constraints"
+keywords = ["cli", "feature-development", "medium-high", "pallets/click", "python"]
+
+[[task.authors]]
+name = "Innodata AI Hackathon 2026 Pipeline"
+
+[metadata]
+task_id = "click_declarative_option_constraints"
+opportunity_id = "opp_declarative_param_constraints"
+repository = "pallets/click"
+repository_url = "https://github.com/pallets/click.git"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+difficulty = "medium-high"
+harbor_spec_version = "0.25.0"
+fail_to_pass_count = 7
+pass_to_pass_count = 12
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0
+workdir = "/app"
+
+[solution]

@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 8 items
+
+tests/test_feature.py::test_nushell_registered_in_available_shells PASSED [ 12%]
+tests/test_feature.py::test_nushell_source_script_generation PASSED      [ 25%]
+tests/test_feature.py::test_nushell_complete_subcommands_and_options PASSED [ 37%]
+tests/test_feature.py::test_nushell_edge_case_hyphenated_prog_and_multiline_help PASSED [ 50%]
+tests/test_feature.py::test_nushell_boundary_missing_cword_index PASSED  [ 62%]
+tests/test_feature.py::test_nushell_invalid_instruction_exits_nonzero PASSED [ 75%]
+tests/test_feature.py::test_nushell_exception_missing_comp_words PASSED  [ 87%]
+tests/test_feature.py::test_nushell_preserves_existing_shells_compat PASSED [100%]
+
+============================== 8 passed in 0.17s ===============================

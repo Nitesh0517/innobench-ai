@@ -1,0 +1,25 @@
+1/1 Mean: 0.000 ---------------------------------------- 0:00:44 0:00:00
+adhoc • nop
+┌────────┬────────────┬───────┐
+│ Trials │ Exceptions │  Mean │
+├────────┼────────────┼───────┤
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┌────────┬───────┐
+│ Reward │ Count │
+├────────┼───────┤
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 44s
+Results written to 
+C:\Users\nites\Desktop\factory\Innodata-AI-Hackathon\outputs\harbor_validation\
+harbor_jobs\click_cli_schema_export\nop\2026-12-05__17-09-09\result.json
+Inspect results by running `harbor view 
+C:\Users\nites\Desktop\factory\Innodata-AI-Hackathon\outputs\harbor_validation\
+harbor_jobs\click_cli_schema_export\nop`
+Share results by running `harbor upload 
+C:\Users\nites\Desktop\factory\Innodata-AI-Hackathon\outputs\harbor_validation\
+harbor_jobs\click_cli_schema_export\nop\2026-12-05__17-09-09`

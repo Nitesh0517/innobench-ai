@@ -1,0 +1,66 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 8 items
+
+tests/test_feature.py::test_runner_result_duration_seconds_happy_path FAILED [ 12%]
+tests/test_feature.py::test_runner_result_stdout_and_stderr_lines FAILED [ 25%]
+tests/test_feature.py::test_runner_result_json_parsing_happy_and_invalid FAILED [ 37%]
+tests/test_feature.py::test_runner_result_to_dict_integration FAILED     [ 50%]
+tests/test_feature.py::test_runner_result_exception_and_system_exit_telemetry FAILED [ 62%]
+tests/test_feature.py::test_runner_result_crlf_edge_case FAILED          [ 75%]
+tests/test_feature.py::test_runner_result_boundary_empty_output FAILED   [ 87%]
+tests/test_feature.py::test_runner_result_backward_compatible_positional_init FAILED [100%]
+
+=================================== FAILURES ===================================
+________________ test_runner_result_duration_seconds_happy_path ________________
+tests/test_feature.py:20: in test_runner_result_duration_seconds_happy_path
+    assert isinstance(result.duration_seconds, float)
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'duration_seconds'
+__________________ test_runner_result_stdout_and_stderr_lines __________________
+tests/test_feature.py:34: in test_runner_result_stdout_and_stderr_lines
+    assert result.stdout_lines == ["line1", "line2"]
+           ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?
+______________ test_runner_result_json_parsing_happy_and_invalid _______________
+tests/test_feature.py:48: in test_runner_result_json_parsing_happy_and_invalid
+    assert ok_res.json() == {"status": "ok", "count": 3}
+           ^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'json'
+____________________ test_runner_result_to_dict_integration ____________________
+tests/test_feature.py:61: in test_runner_result_to_dict_integration
+    summary = result.to_dict()
+              ^^^^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'to_dict'
+____________ test_runner_result_exception_and_system_exit_telemetry ____________
+tests/test_feature.py:81: in test_runner_result_exception_and_system_exit_telemetry
+    assert r_exit.duration_seconds >= 0.0
+           ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'duration_seconds'
+______________________ test_runner_result_crlf_edge_case _______________________
+tests/test_feature.py:92: in test_runner_result_crlf_edge_case
+    assert manual.stdout_lines == ["r1", "r2"]
+           ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?
+___________________ test_runner_result_boundary_empty_output ___________________
+tests/test_feature.py:102: in test_runner_result_boundary_empty_output
+    assert result.stdout_lines == []
+           ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?
+____________ test_runner_result_backward_compatible_positional_init ____________
+tests/test_feature.py:110: in test_runner_result_backward_compatible_positional_init
+    assert manual.duration_seconds == 0.0
+           ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'duration_seconds'
+=========================== short test summary info ============================
+FAILED tests/test_feature.py::test_runner_result_duration_seconds_happy_path
+FAILED tests/test_feature.py::test_runner_result_stdout_and_stderr_lines - At...
+FAILED tests/test_feature.py::test_runner_result_json_parsing_happy_and_invalid
+FAILED tests/test_feature.py::test_runner_result_to_dict_integration - Attrib...
+FAILED tests/test_feature.py::test_runner_result_exception_and_system_exit_telemetry
+FAILED tests/test_feature.py::test_runner_result_crlf_edge_case - AttributeEr...
+FAILED tests/test_feature.py::test_runner_result_boundary_empty_output - Attr...
+FAILED tests/test_feature.py::test_runner_result_backward_compatible_positional_init
+============================== 8 failed in 0.23s ===============================

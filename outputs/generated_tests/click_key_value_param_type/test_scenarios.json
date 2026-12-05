@@ -1,0 +1,136 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "generation_mode": "deterministic_template",
+  "is_ai_generated": false,
+  "requirement_analysis": {
+    "acceptance_criteria": [
+      "Passing '--meta env=prod' to an Option(type=click.KeyValue()) yields ('env', 'prod').",
+      "Passing '--limit max=42' with value_type=int yields ('max', 42).",
+      "Using multiple=True with '--meta a=1 --meta b=2' produces (('a', 1), ('b', 2)).",
+      "Malformed inputs without separator or with invalid typed values produce a BadParameter UsageError.",
+      "Command.to_info_dict() serializes KeyValue metadata cleanly."
+    ],
+    "acceptance_criteria_mappings": [
+      {
+        "criterion": "Passing '--meta env=prod' to an Option(type=click.KeyValue()) yields ('env', 'prod').",
+        "mapped_test_ids": [
+          "test_key_value_happy_path_default_strings"
+        ]
+      },
+      {
+        "criterion": "Passing '--limit max=42' with value_type=int yields ('max', 42).",
+        "mapped_test_ids": [
+          "test_key_value_typed_conversion"
+        ]
+      },
+      {
+        "criterion": "Using multiple=True with '--meta a=1 --meta b=2' produces (('a', 1), ('b', 2)).",
+        "mapped_test_ids": [
+          "test_key_value_multiple_option_integration"
+        ]
+      },
+      {
+        "criterion": "Malformed inputs without separator or with invalid typed values produce a BadParameter UsageError.",
+        "mapped_test_ids": [
+          "test_key_value_invalid_inputs_and_empty_separator_error"
+        ]
+      },
+      {
+        "criterion": "Command.to_info_dict() serializes KeyValue metadata cleanly.",
+        "mapped_test_ids": [
+          "test_key_value_exception_and_info_dict_introspection"
+        ]
+      }
+    ],
+    "backward_compatibility_requirements": [
+      "Maintain full static type annotations compatible with mypy strict mode and Python >=3.10.",
+      "Introduce zero external runtime dependencies."
+    ],
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "edge_cases": [
+      "Values containing additional separator characters (e.g., 'url=https://a.test?x=1').",
+      "Empty value after separator when allow_empty_value=False vs True.",
+      "Already-converted 2-tuple passed as default value.",
+      "Custom separator such as ':' alongside whitespace handling."
+    ],
+    "expected_behavior": "KeyValue.convert() splits on the first occurrence of separator, validates non-empty keys, converts key and value via convert_type(), preserves existing tuples of length 2, and integrates with Option, Argument, and envvar parsing.",
+    "functional_requirements": [
+      "Add KeyValue(ParamType) in click.types and export it from click.__init__.",
+      "Support configurable key_type, value_type, separator (default '='), and allow_empty_value.",
+      "Convert raw string inputs into a (key, value) tuple using convert_type() for both sides.",
+      "Raise ParamType.fail() with contextual messages on missing separator, empty key, or inner type conversion failure.",
+      "Implement to_info_dict() and get_metavar() reflecting configured key/value types and separator."
+    ],
+    "invalid_input_conditions": [
+      "Empty value after separator when allow_empty_value=False vs True."
+    ],
+    "task_id": "click_key_value_param_type"
+  },
+  "scenarios": [
+    {
+      "description": "Default KeyValue() parses KEY=VALUE option into (str, str) tuple.",
+      "expected_output": "('env', 'prod')",
+      "input_summary": "--meta env=prod",
+      "related_requirement": "AC-1: Passing '--meta env=prod' yields ('env', 'prod').",
+      "test_id": "test_key_value_happy_path_default_strings",
+      "validation_category": "happy_path"
+    },
+    {
+      "description": "KeyValue(value_type=int) converts value portion to int.",
+      "expected_output": "('max', 42)",
+      "input_summary": "--limit max=42",
+      "related_requirement": "AC-2: Passing '--limit max=42' with value_type=int yields ('max', 42).",
+      "test_id": "test_key_value_typed_conversion",
+      "validation_category": "happy_path"
+    },
+    {
+      "description": "Option with multiple=True collects repeated KEY=VALUE flags.",
+      "expected_output": "(('a', 1), ('b', 2))",
+      "input_summary": "--meta a=1 --meta b=2",
+      "related_requirement": "AC-3: '--meta a=1 --meta b=2' produces (('a', 1), ('b', 2)).",
+      "test_id": "test_key_value_multiple_option_integration",
+      "validation_category": "integration"
+    },
+    {
+      "description": "Handles extra separators in value, allow_empty_value=True/False, and custom separator ':'.",
+      "expected_output": "First-separator split; empty value allowed only when allow_empty_value=True.",
+      "input_summary": "url=https://a.test?x=1, flag=, host:8080",
+      "related_requirement": "Edge cases: extra separator, allow_empty_value, custom separator.",
+      "test_id": "test_key_value_edge_cases_extra_separator_and_empty_value",
+      "validation_category": "edge_case"
+    },
+    {
+      "description": "Boundary handling for pre-converted 2-tuple defaults and invalid tuple lengths/non-strings.",
+      "expected_output": "('k', 42) for 2-tuple; BadParameter for bad length or non-string.",
+      "input_summary": "('k', '42'), (1, 2, 3), 123",
+      "related_requirement": "Edge case & boundary: 2-tuple pass-through vs length != 2 BadParameter.",
+      "test_id": "test_key_value_boundary_tuple_and_non_string_inputs",
+      "validation_category": "boundary_value"
+    },
+    {
+      "description": "Rejects missing separator, empty key ('=123'), invalid value_type, and empty constructor separator.",
+      "expected_output": "BadParameter UsageError (exit_code=2) or ValueError.",
+      "input_summary": "no_sep, =123, empty_val=, count=not_an_int, separator=''",
+      "related_requirement": "AC-4: Malformed inputs raise BadParameter; empty separator raises ValueError.",
+      "test_id": "test_key_value_invalid_inputs_and_empty_separator_error",
+      "validation_category": "invalid_input"
+    },
+    {
+      "description": "Verifies BadParameter message formatting, get_metavar(), to_info_dict(), and Command.to_info_dict().",
+      "expected_output": "KEY:VALUE metavar and complete ParamType info dict.",
+      "input_summary": "KeyValue(int, float, separator=':') introspection",
+      "related_requirement": "AC-5 & Backward Compatibility: to_info_dict() metadata and metavar.",
+      "test_id": "test_key_value_exception_and_info_dict_introspection",
+      "validation_category": "exception_handling"
+    },
+    {
+      "description": "Top-level click.KeyValue export and envvar + Argument compatibility.",
+      "expected_output": "('env', 'staging')",
+      "input_summary": "CLICK_KV='env=staging' with Argument(type=click.KeyValue())",
+      "related_requirement": "FR-1 & Backward Compatibility: click.KeyValue export and envvar parsing.",
+      "test_id": "test_key_value_envvar_and_toplevel_export_compat",
+      "validation_category": "backward_compatibility"
+    }
+  ],
+  "task_id": "click_key_value_param_type"
+}

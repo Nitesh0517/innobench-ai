@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 7 items
+
+tests/test_feature.py::test_constraints_happy_path_single_and_paired_options PASSED [ 14%]
+tests/test_feature.py::test_constraints_mutually_exclusive_raises_usage_error PASSED [ 28%]
+tests/test_feature.py::test_constraints_requires_params_missing_companion PASSED [ 42%]
+tests/test_feature.py::test_constraints_resilient_parsing_help_skips_validation PASSED [ 57%]
+tests/test_feature.py::test_constraints_boundary_defaults_not_false_positive PASSED [ 71%]
+tests/test_feature.py::test_constraints_edge_case_envvar_and_unknown_target_error PASSED [ 85%]
+tests/test_feature.py::test_constraints_boundary_self_reference_ignored PASSED [100%]
+
+============================== 7 passed in 0.19s ===============================

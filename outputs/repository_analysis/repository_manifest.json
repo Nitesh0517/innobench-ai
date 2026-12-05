@@ -1,0 +1,1542 @@
+{
+  "base_commit": {
+    "branch_or_ref": "HEAD",
+    "commit_date": "2026-11-05 22:25:43 -0800",
+    "commit_hash": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "commit_subject": "Release version 8.5.1",
+    "short_hash": "cf19179",
+    "tags": [
+      "8.5.1"
+    ],
+    "working_tree_clean": true
+  },
+  "category_counts": {
+    "config": 18,
+    "doc_asset": 3,
+    "doc_script": 1,
+    "documentation": 41,
+    "example_asset": 25,
+    "example_python": 14,
+    "other": 1,
+    "python_source": 17,
+    "python_test": 59
+  },
+  "excluded_patterns": [
+    "*.egg-info",
+    "*.pyc",
+    "*.pyd",
+    "*.pyo",
+    ".eggs",
+    ".env",
+    ".git",
+    ".hg",
+    ".hypothesis",
+    ".mypy_cache",
+    ".nox",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".svn",
+    ".tox",
+    ".venv",
+    "__pycache__",
+    "_build",
+    "build",
+    "dist",
+    "env",
+    "htmlcov",
+    "node_modules",
+    "venv"
+  ],
+  "extension_counts": {
+    "(no_ext)": 14,
+    ".ini": 1,
+    ".jpg": 2,
+    ".json": 1,
+    ".lock": 1,
+    ".md": 43,
+    ".py": 91,
+    ".sh": 1,
+    ".svg": 3,
+    ".toml": 11,
+    ".txt": 1,
+    ".typed": 1,
+    ".yaml": 8,
+    ".yml": 1
+  },
+  "files": [
+    {
+      "category": "config",
+      "extension": ".json",
+      "line_count": 17,
+      "path": ".devcontainer/devcontainer.json",
+      "sha256": "209250cff43f16788acdad21661b393c318d69429d85f935640b22c29fef2d89",
+      "size_bytes": 451
+    },
+    {
+      "category": "config",
+      "extension": ".sh",
+      "line_count": 7,
+      "path": ".devcontainer/on-create-command.sh",
+      "sha256": "f5a9ec38ad078391bc4c9c82ec9b21ffbd07f768f53a277acb35a4762898a3b5",
+      "size_bytes": 172
+    },
+    {
+      "category": "config",
+      "extension": "(no_ext)",
+      "line_count": 13,
+      "path": ".editorconfig",
+      "sha256": "9f25f4b7c4d5b4e1ee23fb9d57bb5ec159436c9cdf8cbde83cdb693f2a0071a5",
+      "size_bytes": 246
+    },
+    {
+      "category": "config",
+      "extension": ".md",
+      "line_count": 27,
+      "path": ".github/ISSUE_TEMPLATE/bug-report.md",
+      "sha256": "d21e8db732ca7bb74aa309a6e3c369948813248adc2a67240cc203fe1eec2afd",
+      "size_bytes": 649
+    },
+    {
+      "category": "config",
+      "extension": ".yml",
+      "line_count": 5,
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "sha256": "1de647277db2fe4cb8f3fed3fdea53b17df1cccc50e94f2704f6e8cb15ef6d54",
+      "size_bytes": 178
+    },
+    {
+      "category": "config",
+      "extension": ".md",
+      "line_count": 15,
+      "path": ".github/ISSUE_TEMPLATE/feature-request.md",
+      "sha256": "e718714799e8ab69d3257717f3e3ded616c146c7ce108feb71db20d986b4cc69",
+      "size_bytes": 431
+    },
+    {
+      "category": "config",
+      "extension": ".md",
+      "line_count": 25,
+      "path": ".github/pull_request_template.md",
+      "sha256": "6f23762ad5438254c086573fff093db29d1bc4e88343fad20ec1caa9fba1ada0",
+      "size_bytes": 847
+    },
+    {
+      "category": "config",
+      "extension": ".yaml",
+      "line_count": 26,
+      "path": ".github/workflows/lock.yaml",
+      "sha256": "182c5279b244fa550b6a1f7bdc3327f286578e09d197f56ed13d4916507b27fc",
+      "size_bytes": 767
+    },
+    {
+      "category": "config",
+      "extension": ".yaml",
+      "line_count": 69,
+      "path": ".github/workflows/nightly.yaml",
+      "sha256": "a001028cc4cc5a9c1154abeed62ce48175d2fa36597f280e97d222022aaca95b",
+      "size_bytes": 2890
+    },
+    {
+      "category": "config",
+      "extension": ".yaml",
+      "line_count": 27,
+      "path": ".github/workflows/pre-commit.yaml",
+      "sha256": "c32a387456145f9c8432f2d7c3bd3814903b56d4a28bd9abe6a479e8e0521369",
+      "size_bytes": 1047
+    },
+    {
+      "category": "config",
+      "extension": ".yaml",
+      "line_count": 59,
+      "path": ".github/workflows/publish.yaml",
+      "sha256": "f38925cda5ab4fe961cab0310883a61d1e7448d83b3b795b8db934fc73bd7b61",
+      "size_bytes": 2025
+    },
+    {
+      "category": "config",
+      "extension": ".yaml",
+      "line_count": 59,
+      "path": ".github/workflows/tests.yaml",
+      "sha256": "de27f026917017b2111cb158986250cac26481017dce2dd464178e0f4f84b3de",
+      "size_bytes": 2192
+    },
+    {
+      "category": "config",
+      "extension": ".yaml",
+      "line_count": 22,
+      "path": ".github/workflows/zizmor.yaml",
+      "sha256": "6f9ca3ec8c9a785ba89895498485aa6892b4ea8072c4e1edbe62be727123792b",
+      "size_bytes": 676
+    },
+    {
+      "category": "config",
+      "extension": "(no_ext)",
+      "line_count": 9,
+      "path": ".gitignore",
+      "sha256": "e4e65a2dde46f6ae23ccc8a68cff4ae5abc75ba39fc1322f3dc8f5e8626ea049",
+      "size_bytes": 90
+    },
+    {
+      "category": "config",
+      "extension": ".yaml",
+      "line_count": 24,
+      "path": ".pre-commit-config.yaml",
+      "sha256": "176cf8ecd66f06351c415c4ce777ff9ca609eedaaabcc931f30c24016deb509c",
+      "size_bytes": 949
+    },
+    {
+      "category": "config",
+      "extension": ".yaml",
+      "line_count": 17,
+      "path": ".readthedocs.yaml",
+      "sha256": "817b2b7afdf9b347e4a4c9270d837f5485d747cb8a3c190f4351a49f0c6a8ccf",
+      "size_bytes": 521
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 1691,
+      "path": "CHANGES.md",
+      "sha256": "c7093b09617844c74403bdc2f44e3dfdb1928d8adaa2a00179ddbb194d839d26",
+      "size_bytes": 73918
+    },
+    {
+      "category": "documentation",
+      "extension": ".txt",
+      "line_count": 28,
+      "path": "LICENSE.txt",
+      "sha256": "757302fe7c41e7026fa46d3315ea8604ed5295fc95c2256d9b38adac43f6fbe5",
+      "size_bytes": 1503
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 62,
+      "path": "README.md",
+      "sha256": "751923fa6122718444ea8744d184c34084e047422d9d2a637145d872e2cc7fde",
+      "size_bytes": 1840
+    },
+    {
+      "category": "doc_asset",
+      "extension": ".svg",
+      "line_count": 11,
+      "path": "docs/_static/click-icon.svg",
+      "sha256": "f0d5a0442ba15d021fd7dfa44450664400c9f6df4e4a26694652af935db24cb4",
+      "size_bytes": 1577
+    },
+    {
+      "category": "doc_asset",
+      "extension": ".svg",
+      "line_count": 18,
+      "path": "docs/_static/click-logo.svg",
+      "sha256": "f123f7aaf4e84bd414c26252b384610fc2ce1ae0d75e333b45479de992e3bc98",
+      "size_bytes": 2783
+    },
+    {
+      "category": "doc_asset",
+      "extension": ".svg",
+      "line_count": 24,
+      "path": "docs/_static/click-name.svg",
+      "sha256": "a277f87e22a302cfe45c5e1034a8e299114ad2a79cff1f0a9bf018178d758d59",
+      "size_bytes": 4883
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 421,
+      "path": "docs/advanced.md",
+      "sha256": "b05be7fc71d9eb8f75a9a461c8d0edd5445c4bfa7173259cfa5c8e8530e4f997",
+      "size_bytes": 14593
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 365,
+      "path": "docs/api.md",
+      "sha256": "f6dd06bc7a0f12787df0de38d160b06d3fc39c6e4c1dc4646205a7b8304153f3",
+      "size_bytes": 4688
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 192,
+      "path": "docs/arguments.md",
+      "sha256": "de10f5c6321063ac573b0454e7ccb9d03ce0c5845209af333b46a31c8791ba2a",
+      "size_bytes": 5387
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 4,
+      "path": "docs/changes.md",
+      "sha256": "21a635240d1630f263bc9dfe1c98119f335680467d86ad51397448293d81721d",
+      "size_bytes": 46
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 68,
+      "path": "docs/click-concepts.md",
+      "sha256": "553b45551bd51b478361021fef24ed0788fabf60191ebc28e1b8e90cd4020061",
+      "size_bytes": 2934
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 50,
+      "path": "docs/command-line-reference.md",
+      "sha256": "3279cf1b89e7903b8cd7c4c816963f9a5855cb35dc35acdc1598a721a2178b4f",
+      "size_bytes": 1244
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 426,
+      "path": "docs/commands-and-groups.md",
+      "sha256": "deefd54bdfba005a51e4dac6291d7888743fac03adee915e3c69f856c1483aeb",
+      "size_bytes": 12061
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 467,
+      "path": "docs/commands.md",
+      "sha256": "c7c53cdc57b0431820007f95cafe45e0ac0f2263cda3ebd9ea7c0354c9150fe9",
+      "size_bytes": 15164
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 386,
+      "path": "docs/complex.md",
+      "sha256": "7f86c5759b130491bf6e20fad1f830d0fac1bce1c2785dc829e2ab26227e02bd",
+      "size_bytes": 13282
+    },
+    {
+      "category": "doc_script",
+      "extension": ".py",
+      "line_count": 59,
+      "path": "docs/conf.py",
+      "sha256": "d301723e390a52b71b487274bb36188fbd87b5d42e7306df9c6f0a0ac321c27e",
+      "size_bytes": 2055
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 55,
+      "path": "docs/contrib.md",
+      "sha256": "e707a5ffe9145ada0b2dba83cc48743269081f62a706d23719f8f9e9a374011a",
+      "size_bytes": 6319
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 45,
+      "path": "docs/contributing.md",
+      "sha256": "9d19dcd00603423736f0a1c4d5119d3260b997968e7a2cb76fc3edeba4899a32",
+      "size_bytes": 1240
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 19,
+      "path": "docs/design-opinions.md",
+      "sha256": "0114a1710b7409a06f25cb4ee025a3b0e4dcd986e376bcc01eb53e2d390c911a",
+      "size_bytes": 925
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 347,
+      "path": "docs/documentation.md",
+      "sha256": "845425f36752187b292b8d03114acb319fa88325245ef38c4b7b6b6237453549",
+      "size_bytes": 10588
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 88,
+      "path": "docs/entry-points.md",
+      "sha256": "37c4cd2cd6b4234a0822fc7f51d8175fd3eba5a694b4d0f09b35503ba8a1ece6",
+      "size_bytes": 2302
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 162,
+      "path": "docs/exceptions.md",
+      "sha256": "fc37f95fa9385c46e355d10aa69ea921e385691f1172db0fb5223afedc9202d9",
+      "size_bytes": 5852
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 132,
+      "path": "docs/extending-click.md",
+      "sha256": "abb56f44ab96831bcb5dab0c997c05ac2ef6c5ce6b38c18b2f3e4a86548da308",
+      "size_bytes": 3884
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 260,
+      "path": "docs/faqs.md",
+      "sha256": "481fb80192577205e26d2a70525793a7a264341094ba6b08b06bfc01861b094c",
+      "size_bytes": 11788
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 101,
+      "path": "docs/handling-files.md",
+      "sha256": "eef700640a7da45335c43c0b3102da9c188228fa22b816ba560f32eedf4b35a5",
+      "size_bytes": 3675
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 154,
+      "path": "docs/index.md",
+      "sha256": "413932e67356f014bf1f399a4ea2756d0cd517cf3fc99f088ef930cde2743584",
+      "size_bytes": 2765
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 7,
+      "path": "docs/license.md",
+      "sha256": "286d2b7be5eed212651f48d1402eaab4f2f7ee6d3678eb6023a5db1a34253ac3",
+      "size_bytes": 93
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 88,
+      "path": "docs/option-decorators.md",
+      "sha256": "ee001cac67984868e59c13e19c284e8391b8042251ff7b13745aa03468aea4e8",
+      "size_bytes": 2512
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 800,
+      "path": "docs/options.md",
+      "sha256": "742b7b07f63845b542a819137f0fbf40a09d1881d5e5895bf811352f176c44e6",
+      "size_bytes": 26513
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 257,
+      "path": "docs/parameter-types.md",
+      "sha256": "16d239eb75e75e2e9ab9079f11361fe54d8da28c474d55b13c76e4b4cc429d0d",
+      "size_bytes": 9665
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 55,
+      "path": "docs/parameters.md",
+      "sha256": "74d20001f47701db8a0ec73984de69b48e7b7d104af9bbe08cea1e3c54f20cdb",
+      "size_bytes": 2076
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 168,
+      "path": "docs/prompts.md",
+      "sha256": "dc335d2146035801b0836849c750ed33560031abbd15311e64f261443574ca0c",
+      "size_bytes": 4743
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 195,
+      "path": "docs/quickstart.md",
+      "sha256": "01ee21ba31193c15aaeb368eb163624e6e0919cfdee388f2180383fd46785966",
+      "size_bytes": 7013
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 7,
+      "path": "docs/setuptools.md",
+      "sha256": "af9c328158769d49cb436e65154c1ef1b4b48ab0545a6b5e5e7667a079ed169d",
+      "size_bytes": 85
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 277,
+      "path": "docs/shell-completion.md",
+      "sha256": "421fd8faf672796ef87ae281b1d26ce56fda6805be09a5b1b4284467ecdec2f0",
+      "size_bytes": 10597
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 148,
+      "path": "docs/standalone-apps-briefcase.md",
+      "sha256": "861772c54a5b84e1c5ebf45c56e8d5a65865418b715a66bbf9eba5f5a4dd9ab0",
+      "size_bytes": 4024
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 208,
+      "path": "docs/standalone-apps-nuitka.md",
+      "sha256": "2a8ecff728911107f3048dcb9502a31e191b6a6f70f586d629a7f9d3d910a31f",
+      "size_bytes": 6821
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 62,
+      "path": "docs/support-multiple-versions.md",
+      "sha256": "6a390bbb8d895d763d61d91e6d634678ad38d0f96e5538c61d9ea4f188305f8b",
+      "size_bytes": 2184
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 283,
+      "path": "docs/testing.md",
+      "sha256": "753608f8995ded9aa1e744e178da7db76f30a343c859b3ecc529e7e656d1de59",
+      "size_bytes": 8158
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 100,
+      "path": "docs/unicode-support.md",
+      "sha256": "e06cdec9a7de88d235b479a0b9dce678a6f019f6911f21724389a86c1e36d7b2",
+      "size_bytes": 4381
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 34,
+      "path": "docs/upgrade-guides.md",
+      "sha256": "44367f99b885b669d90c50997bddfa54615d3c5f541223cdee52e93d6d84328a",
+      "size_bytes": 1517
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 389,
+      "path": "docs/utils.md",
+      "sha256": "a613f0a7f371e216f513c2528cb086ad5f1c6a9e56f1bb11c831d78c4d798ffb",
+      "size_bytes": 12378
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 58,
+      "path": "docs/virtualenv.md",
+      "sha256": "3ed554e0739723ed1ec088027df56ac0b00d5d828647fc8af42ab09584f370aa",
+      "size_bytes": 1309
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 106,
+      "path": "docs/why.md",
+      "sha256": "919c88aaa802b343b08cf07ca407931f64a1ff46918e15eb43936fd55719c1a6",
+      "size_bytes": 7054
+    },
+    {
+      "category": "documentation",
+      "extension": ".md",
+      "line_count": 49,
+      "path": "docs/wincmd.md",
+      "sha256": "0703cc43530cadd111d62537822531e9a817c3c1095f14403e182bae34b64cfe",
+      "size_bytes": 3074
+    },
+    {
+      "category": "example_asset",
+      "extension": "(no_ext)",
+      "line_count": 5,
+      "path": "examples/README",
+      "sha256": "415dc24bc196dedec9e645b1bf4695abdaf80b4e3dd3af92319fd7a6caef5a3c",
+      "size_bytes": 170
+    },
+    {
+      "category": "example_asset",
+      "extension": "(no_ext)",
+      "line_count": 17,
+      "path": "examples/aliases/README",
+      "sha256": "dcc1787adda92776ea274e028d069c72e514b3611ff287550e4708b6926e4506",
+      "size_bytes": 462
+    },
+    {
+      "category": "example_asset",
+      "extension": ".ini",
+      "line_count": 2,
+      "path": "examples/aliases/aliases.ini",
+      "sha256": "c6cb19c00b192d6f5e15b77eb4126f29fbe162e01ed833f6256b4828d9d52de5",
+      "size_bytes": 22
+    },
+    {
+      "category": "example_python",
+      "extension": ".py",
+      "line_count": 143,
+      "path": "examples/aliases/aliases.py",
+      "sha256": "591f34b0d2bd334f5397471a97baccd283f32b8c6fd41a172db663c45bfdcac4",
+      "size_bytes": 4205
+    },
+    {
+      "category": "example_asset",
+      "extension": ".toml",
+      "line_count": 18,
+      "path": "examples/aliases/pyproject.toml",
+      "sha256": "4e7a5ad1ebd31d9c3638b64dac64078e2e6dc693bcb3d0b45f8d160b83b4fb26",
+      "size_bytes": 339
+    },
+    {
+      "category": "example_asset",
+      "extension": "(no_ext)",
+      "line_count": 9,
+      "path": "examples/colors/README",
+      "sha256": "800ec1e176f6ad14d3df516e2dd4686b6a87df2b220ce8d4b56b3836591963ae",
+      "size_bytes": 138
+    },
+    {
+      "category": "example_python",
+      "extension": ".py",
+      "line_count": 39,
+      "path": "examples/colors/colors.py",
+      "sha256": "906bc8b5e05891a55aca19b71959afb196cc83b06233897d612f59ceb07d54ea",
+      "size_bytes": 965
+    },
+    {
+      "category": "example_asset",
+      "extension": ".toml",
+      "line_count": 18,
+      "path": "examples/colors/pyproject.toml",
+      "sha256": "c943a3fc57a986724155dda6d954ddeb28a51fe4dd41ad5ee2cbd62dd0b8a6e7",
+      "size_bytes": 334
+    },
+    {
+      "category": "example_asset",
+      "extension": "(no_ext)",
+      "line_count": 33,
+      "path": "examples/completion/README",
+      "sha256": "1f88a60fd349e5ce951c5ba29fc32155ac24dd92c6ac5f628d92331aafa5fb76",
+      "size_bytes": 591
+    },
+    {
+      "category": "example_python",
+      "extension": ".py",
+      "line_count": 56,
+      "path": "examples/completion/completion.py",
+      "sha256": "a7d81907d9fd3726d27587b12a8fcb688f98b8663e4b25c85115aadc634ade07",
+      "size_bytes": 1444
+    },
+    {
+      "category": "example_asset",
+      "extension": ".toml",
+      "line_count": 18,
+      "path": "examples/completion/pyproject.toml",
+      "sha256": "e339f499d4cce4de87d90d730b48562a6ad8e7f14ef4530243f04837090d17c6",
+      "size_bytes": 354
+    },
+    {
+      "category": "example_asset",
+      "extension": "(no_ext)",
+      "line_count": 16,
+      "path": "examples/complex/README",
+      "sha256": "00513b6ab8a316c49761fe3ab41bfed67563936892fe82dd4f51add841ecc3c4",
+      "size_bytes": 468
+    },
+    {
+      "category": "example_python",
+      "extension": ".py",
+      "line_count": 0,
+      "path": "examples/complex/complex/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "category": "example_python",
+      "extension": ".py",
+      "line_count": 60,
+      "path": "examples/complex/complex/cli.py",
+      "sha256": "50d5ba9d1c411c52c79b61e2e17396fb8b6f3cc6ace74276b72323b5a7287c68",
+      "size_bytes": 1668
+    },
+    {
+      "category": "example_python",
+      "extension": ".py",
+      "line_count": 0,
+      "path": "examples/complex/complex/commands/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "category": "example_python",
+      "extension": ".py",
+      "line_count": 13,
+      "path": "examples/complex/complex/commands/cmd_init.py",
+      "sha256": "6d765bd8f1b53bdd0bec4ab8565d5653d09c2fd9ece4372dd91c7afb00a40330",
+      "size_bytes": 398
+    },
+    {
+      "category": "example_python",
+      "extension": ".py",
+      "line_count": 11,
+      "path": "examples/complex/complex/commands/cmd_status.py",
+      "sha256": "f94a2703f3a911d1721df6910ff077e83570c89db45729fe4f14d940e836e581",
+      "size_bytes": 297
+    },
+    {
+      "category": "example_asset",
+      "extension": ".toml",
+      "line_count": 18,
+      "path": "examples/complex/pyproject.toml",
+      "sha256": "25a50d3cbbf6c7df09dadaaba523ee1b54d26b7588ac361bcc725696fc1a3cdc",
+      "size_bytes": 343
+    },
+    {
+      "category": "example_asset",
+      "extension": "(no_ext)",
+      "line_count": 1,
+      "path": "examples/imagepipe/.gitignore",
+      "sha256": "271d508a20c4459b402c27a2598a88195f08d20daa165396d6e38d656197227f",
+      "size_bytes": 13
+    },
+    {
+      "category": "example_asset",
+      "extension": "(no_ext)",
+      "line_count": 13,
+      "path": "examples/imagepipe/README",
+      "sha256": "a4565f8e7aee692bfbecc23b919b7e1032f86fc11d346adf961cc9d4c8e8dcf7",
+      "size_bytes": 317
+    },
+    {
+      "category": "example_asset",
+      "extension": ".jpg",
+      "line_count": null,
+      "path": "examples/imagepipe/example01.jpg",
+      "sha256": "128e4e0f813010e6a0b5e4f51f5cc9c03a48507e0f67546ad298187114f69210",
+      "size_bytes": 51677
+    },
+    {
+      "category": "example_asset",
+      "extension": ".jpg",
+      "line_count": null,
+      "path": "examples/imagepipe/example02.jpg",
+      "sha256": "6d314402631c2ce8a3c19505570308f5f1557fbac346062edba23861ded0a09c",
+      "size_bytes": 39106
+    },
+    {
+      "category": "example_python",
+      "extension": ".py",
+      "line_count": 288,
+      "path": "examples/imagepipe/imagepipe.py",
+      "sha256": "1c6743acb2bafa2b50c74c9765c459b50dce6cef0c4a4d7de089fdc6d2cf78a5",
+      "size_bytes": 8545
+    },
+    {
+      "category": "example_asset",
+      "extension": ".toml",
+      "line_count": 19,
+      "path": "examples/imagepipe/pyproject.toml",
+      "sha256": "6378fc17e92854ad650c9029a9a8a3f43ca8e299042b31bf3cd5fbbfbe7f9d82",
+      "size_bytes": 364
+    },
+    {
+      "category": "example_asset",
+      "extension": "(no_ext)",
+      "line_count": 10,
+      "path": "examples/inout/README",
+      "sha256": "65971f5a51e8c0814edc57d37cdd27240d587de7fee4b0ae0b50698f5c9f12e9",
+      "size_bytes": 246
+    },
+    {
+      "category": "example_python",
+      "extension": ".py",
+      "line_count": 30,
+      "path": "examples/inout/inout.py",
+      "sha256": "ada14773efe7de0ce0d148115fbb6423319d1b2a625d5d5ed520917a122b2774",
+      "size_bytes": 752
+    },
+    {
+      "category": "example_asset",
+      "extension": ".toml",
+      "line_count": 18,
+      "path": "examples/inout/pyproject.toml",
+      "sha256": "6e08443a26dde8acabb429d7efa78dbed4b14fc498c8462337bac173631ec4e4",
+      "size_bytes": 329
+    },
+    {
+      "category": "example_asset",
+      "extension": "(no_ext)",
+      "line_count": 14,
+      "path": "examples/naval/README",
+      "sha256": "30d1b0b09526955e9ce8bff86c22bebf23bff59e4404a8337869384bead9c6b2",
+      "size_bytes": 368
+    },
+    {
+      "category": "example_python",
+      "extension": ".py",
+      "line_count": 72,
+      "path": "examples/naval/naval.py",
+      "sha256": "68754e329ba511aa303b4fe5124d3090a22e55337bfce449304c042d0e31568a",
+      "size_bytes": 1769
+    },
+    {
+      "category": "example_asset",
+      "extension": ".toml",
+      "line_count": 18,
+      "path": "examples/naval/pyproject.toml",
+      "sha256": "e18ee3da809a8a1f4abfb93d64cd1f8247e37945e95f54e8b5661629dbf658ac",
+      "size_bytes": 329
+    },
+    {
+      "category": "example_asset",
+      "extension": "(no_ext)",
+      "line_count": 9,
+      "path": "examples/repo/README",
+      "sha256": "9707579eff0c716ca9dc7d46d74b264eca629db5a2224fde86c80f3cdf9b5d61",
+      "size_bytes": 162
+    },
+    {
+      "category": "example_asset",
+      "extension": ".toml",
+      "line_count": 18,
+      "path": "examples/repo/pyproject.toml",
+      "sha256": "7c5410d8f5909910093b056f7701c0eabda4d49227ab9ced98a2837a7de92ecc",
+      "size_bytes": 324
+    },
+    {
+      "category": "example_python",
+      "extension": ".py",
+      "line_count": 166,
+      "path": "examples/repo/repo.py",
+      "sha256": "40402f788897afe38b3ee4ca632da896154681642dc2abc8360ee7180f1eec6f",
+      "size_bytes": 4880
+    },
+    {
+      "category": "example_asset",
+      "extension": "(no_ext)",
+      "line_count": 9,
+      "path": "examples/termui/README",
+      "sha256": "7cf85c03b6008646fe9e41348e153331141a1ac27cbe92605622914d35672e1e",
+      "size_bytes": 152
+    },
+    {
+      "category": "example_asset",
+      "extension": ".toml",
+      "line_count": 18,
+      "path": "examples/termui/pyproject.toml",
+      "sha256": "a0d2c4ed016b1abf6e8ab4cc28b763d1e1c9ffee314ed995ece140493bc1f761",
+      "size_bytes": 334
+    },
+    {
+      "category": "example_python",
+      "extension": ".py",
+      "line_count": 169,
+      "path": "examples/termui/termui.py",
+      "sha256": "393c1cc36e464b71feed87182b6736fbcc68ff56c81da662d80628e5166cc153",
+      "size_bytes": 4319
+    },
+    {
+      "category": "example_asset",
+      "extension": "(no_ext)",
+      "line_count": 12,
+      "path": "examples/validation/README",
+      "sha256": "613a6652fcee8c0b963f17482f6215684b619c2607d47132e3b96608dfbef04a",
+      "size_bytes": 253
+    },
+    {
+      "category": "example_asset",
+      "extension": ".toml",
+      "line_count": 18,
+      "path": "examples/validation/pyproject.toml",
+      "sha256": "c74dcb853a79fc2b979eb612645596194ae19b274981b56fe60032aceadacf11",
+      "size_bytes": 354
+    },
+    {
+      "category": "example_python",
+      "extension": ".py",
+      "line_count": 48,
+      "path": "examples/validation/validation.py",
+      "sha256": "c24723f7b33da8ad6a3970cdea185f7a35509a1292216f1d04887075f91478b8",
+      "size_bytes": 1501
+    },
+    {
+      "category": "config",
+      "extension": ".toml",
+      "line_count": 231,
+      "path": "pyproject.toml",
+      "sha256": "ed98923aba0ae765eea852a87447e902e5f710d46b3cef3f95a5c3fad9c27139",
+      "size_bytes": 5551
+    },
+    {
+      "category": "python_source",
+      "extension": ".py",
+      "line_count": 144,
+      "path": "src/click/__init__.py",
+      "sha256": "ba9e015c8efa915f677d3631465cdb7a1248f15703e4d24c8eacc8890ec7e947",
+      "size_bytes": 5289
+    },
+    {
+      "category": "python_source",
+      "extension": ".py",
+      "line_count": 590,
+      "path": "src/click/_compat.py",
+      "sha256": "dc80a122b31f21f2aca389b351d1dc57f5317c5b5664aa0e4e7f719bede44e12",
+      "size_bytes": 18529
+    },
+    {
+      "category": "python_source",
+      "extension": ".py",
+      "line_count": 970,
+      "path": "src/click/_termui_impl.py",
+      "sha256": "537749569ccd8fd7eb05ef5184d983fdf520d99f585bc89c0c7d38de83073311",
+      "size_bytes": 33667
+    },
+    {
+      "category": "python_source",
+      "extension": ".py",
+      "line_count": 188,
+      "path": "src/click/_textwrap.py",
+      "sha256": "0afcec064a6c7b7079f0da741a85f7b004933b82e7b9bd134ea48ef2a0eff924",
+      "size_bytes": 6458
+    },
+    {
+      "category": "python_source",
+      "extension": ".py",
+      "line_count": 45,
+      "path": "src/click/_utils.py",
+      "sha256": "18e374eaa4bbb7f42273dde5849810e1e831178c4cb4778d29abf3ab80ada533",
+      "size_bytes": 1304
+    },
+    {
+      "category": "python_source",
+      "extension": ".py",
+      "line_count": 292,
+      "path": "src/click/_winconsole.py",
+      "sha256": "ac08856809854f050a372fe34a50c46e24271733c9dca47896f677c4a6e3586d",
+      "size_bytes": 8705
+    },
+    {
+      "category": "python_source",
+      "extension": ".py",
+      "line_count": 3825,
+      "path": "src/click/core.py",
+      "sha256": "596ddc668c1ad9c8640a27829621f08900036441c5957019e3a0dd6ace13802a",
+      "size_bytes": 152830
+    },
+    {
+      "category": "python_source",
+      "extension": ".py",
+      "line_count": 625,
+      "path": "src/click/decorators.py",
+      "sha256": "536583d0802354704b3746f848e735220f1b75770bf14596f3b965bf3e5a76da",
+      "size_bytes": 22369
+    },
+    {
+      "category": "python_source",
+      "extension": ".py",
+      "line_count": 378,
+      "path": "src/click/exceptions.py",
+      "sha256": "21bc1b1f64525fd6512fbadf80679b15a6ce14e5134795cb6d000631a39f9387",
+      "size_bytes": 12240
+    },
+    {
+      "category": "python_source",
+      "extension": ".py",
+      "line_count": 320,
+      "path": "src/click/formatting.py",
+      "sha256": "ca034e08c87c755916086a8e22f5c716c626b495374cdfe26096297e5bb93548",
+      "size_bytes": 10764
+    },
+    {
+      "category": "python_source",
+      "extension": ".py",
+      "line_count": 67,
+      "path": "src/click/globals.py",
+      "sha256": "a04afa8359a321f88433c3689045a9cde5763eb1938ceb983c7749798ffbb46f",
+      "size_bytes": 1990
+    },
+    {
+      "category": "python_source",
+      "extension": ".py",
+      "line_count": 533,
+      "path": "src/click/parser.py",
+      "sha256": "3dd9f5e4ff56975d00fc532379bddfce0d7569b7384e666cdd099cb39c15c2ad",
+      "size_bytes": 19585
+    },
+    {
+      "category": "other",
+      "extension": ".typed",
+      "line_count": 0,
+      "path": "src/click/py.typed",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "category": "python_source",
+      "extension": ".py",
+      "line_count": 796,
+      "path": "src/click/shell_completion.py",
+      "sha256": "50f3e72bfc50812d2fc98c5ec29e5634ac3e3c86e4bc6e53669f657165be5abc",
+      "size_bytes": 26854
+    },
+    {
+      "category": "python_source",
+      "extension": ".py",
+      "line_count": 1024,
+      "path": "src/click/termui.py",
+      "sha256": "ea6135c6f6cac99b99ef25c63577c33506f8ec669b7da8bf66b6bb385bd14622",
+      "size_bytes": 36907
+    },
+    {
+      "category": "python_source",
+      "extension": ".py",
+      "line_count": 796,
+      "path": "src/click/testing.py",
+      "sha256": "dc1dd98f7f1a428f97cb392c0ebac67faaad91032c459023db9456b181606060",
+      "size_bytes": 28421
+    },
+    {
+      "category": "python_source",
+      "extension": ".py",
+      "line_count": 1437,
+      "path": "src/click/types.py",
+      "sha256": "c7fe4900e3ec4e419124d83af3875bdc7dcf1ce866cb8992149b4f4571504024",
+      "size_bytes": 48772
+    },
+    {
+      "category": "python_source",
+      "extension": ".py",
+      "line_count": 676,
+      "path": "src/click/utils.py",
+      "sha256": "a3e076f638400b4fdaf0dfb1d25fc1de3e1f764abb3e6f97544b8bbe7874628a",
+      "size_bytes": 22097
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 8,
+      "path": "tests/conftest.py",
+      "sha256": "b0c4189c83125946326c1f2a864a4d02a8ba47f09ac878aa149c83832be8f566",
+      "size_bytes": 139
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 175,
+      "path": "tests/test_abort_interrupt.py",
+      "sha256": "15effb747a6c57053b641a3ec87cf32b7655133f123d9f4d5506c4ade716b5b7",
+      "size_bytes": 5377
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 832,
+      "path": "tests/test_arguments.py",
+      "sha256": "c5fe8f3a130a03c5a0d8a7b4d7d8071e1bd749cffec1fa8573556ca8056f5598",
+      "size_bytes": 26449
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 978,
+      "path": "tests/test_basic.py",
+      "sha256": "48e4d7226a97693c40fd38b52da3a2dc11980ac9b8d5e49916e61238d6e411b5",
+      "size_bytes": 29318
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 245,
+      "path": "tests/test_chain.py",
+      "sha256": "62ed20984bdf3caa68a122d96c53bcd75b1c6c92c21da95c32ac70fbf2417023",
+      "size_bytes": 6031
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 92,
+      "path": "tests/test_command_decorators.py",
+      "sha256": "12492336fe606245f1bb5d3d1d4f621805f5c68e8b86a3d4632179fdf018cbee",
+      "size_bytes": 1972
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 715,
+      "path": "tests/test_commands.py",
+      "sha256": "1c836f583cb4dfb0552cc243e02f2bd115eade21aefffe2667935214a85acb5c",
+      "size_bytes": 23510
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 270,
+      "path": "tests/test_compat.py",
+      "sha256": "fc1433d1070146c2436167f9ab19caf84375e0f496b2bd427dfbae68e3ac152e",
+      "size_bytes": 8785
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 780,
+      "path": "tests/test_context.py",
+      "sha256": "f3d836b071c8b0f87c9e2099dfedc386217859948d3d1a111c94c8caa8c22481",
+      "size_bytes": 23761
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 112,
+      "path": "tests/test_custom_classes.py",
+      "sha256": "65c8807cd81d0fca9dd708cd7e71e011ee653efea3da05f59628d42df456400d",
+      "size_bytes": 3134
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 548,
+      "path": "tests/test_defaults.py",
+      "sha256": "861552a8ca8dceff17d327256ea289a006e7836446817dec81829abc593ac700",
+      "size_bytes": 19383
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 73,
+      "path": "tests/test_deprecations.py",
+      "sha256": "105d2594ccf05e6dccb309f17a14da9811a946b81eb6e9aecf4823c60674c8b0",
+      "size_bytes": 3003
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 0,
+      "path": "tests/test_exceptions/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 6,
+      "path": "tests/test_exceptions/test_FileError.py",
+      "sha256": "5b8a6b16012407360af8ef83e6f715974e1d3acf53f81cc3290ed3de6a51af5d",
+      "size_bytes": 186
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 629,
+      "path": "tests/test_formatting.py",
+      "sha256": "d1ea2af69904f83d1553ecce7a522f1ba5d826f00b4e57e2359bbfbed6344142",
+      "size_bytes": 18867
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 80,
+      "path": "tests/test_imports.py",
+      "sha256": "de93829e8ceb879ea5b413db97899a80912938483c97eddf8e8e5bfc10774122",
+      "size_bytes": 1640
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 345,
+      "path": "tests/test_info_dict.py",
+      "sha256": "5ca3423fb66ab39de6f7ebae2e84610566870ef7b5a035011d6da8adba65517a",
+      "size_bytes": 10735
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 63,
+      "path": "tests/test_normalization.py",
+      "sha256": "8e4045f5da37328421a54b9e6014ff3446e1f131735ca988e4c06ad0920c0723",
+      "size_bytes": 1857
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 3640,
+      "path": "tests/test_options.py",
+      "sha256": "aa4dec4ec33dbe2ee1c45e51d40cadfc3f9c4a37defc5b6b6898c0b4e63617fb",
+      "size_bytes": 127174
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 32,
+      "path": "tests/test_parser.py",
+      "sha256": "c5543494cb04d29656c0cbf97a90144e55793b9b6fe9ac9d052f949f5799345a",
+      "size_bytes": 947
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 617,
+      "path": "tests/test_shell_completion.py",
+      "sha256": "7441702f7af2d96ba141a27da95ee695b7fe8013f9f58b84dae6a474ecf84d23",
+      "size_bytes": 21066
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 551,
+      "path": "tests/test_stream_lifecycle.py",
+      "sha256": "2b5bb2a0e8065342fc32b6a7cbc26a945e3d728271c9189552401916d0040611",
+      "size_bytes": 17146
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 1972,
+      "path": "tests/test_termui.py",
+      "sha256": "98bcacc1be8bb21a54e0ec6ebf26c310218bf967db29e91833ee3c4f9b1ccc14",
+      "size_bytes": 71079
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 838,
+      "path": "tests/test_testing.py",
+      "sha256": "9e29100ca4249b7e55f32f9c0428b86c9b58c2dc068460bb149a8dbd5aec2ca8",
+      "size_bytes": 25059
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 0,
+      "path": "tests/test_types/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 7,
+      "path": "tests/test_types/test_Choice.py",
+      "sha256": "8d7dd95e943952a3194c0d39aceeeed3c9cf55cb6188fa7a93ac42b46845bbca",
+      "size_bytes": 231
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 32,
+      "path": "tests/test_types/test_File.py",
+      "sha256": "8bd626facada658143b6d398737b7ec50d75cf1ff0486955caf3205fb0f5b2e7",
+      "size_bytes": 1026
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 42,
+      "path": "tests/test_types/test_FloatRange.py",
+      "sha256": "bf4d3e584dd1363aa4210c29877424d6da88416a7bccb4192c921838f09b8386",
+      "size_bytes": 1210
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 22,
+      "path": "tests/test_types/test_FuncParamType.py",
+      "sha256": "3ac9e2643657054b75b6b445a014a2ead7bf4548b41d169162e2ad54817eeb53",
+      "size_bytes": 561
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 38,
+      "path": "tests/test_types/test_IntRange.py",
+      "sha256": "ba94af5f90ba39230a8aedf83d0ecccdf7cf1f4b736e91da35072261a93a15c4",
+      "size_bytes": 1257
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 24,
+      "path": "tests/test_types/test_ParamType.py",
+      "sha256": "d38bd432a300cabb419e1542cc240f19a8415e3d4b541a74f213a290ef7106da",
+      "size_bytes": 770
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 190,
+      "path": "tests/test_types/test_Path.py",
+      "sha256": "1400eead90d30adc20caa6c8e0be2b5d3ced437ccbec1a744766f221df65fe47",
+      "size_bytes": 5827
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 96,
+      "path": "tests/test_types/test_convert_type.py",
+      "sha256": "7049b4c1396d85e31c5366fd3a850b24feabf5fa45e1672c6d5187826981469d",
+      "size_bytes": 3247
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 0,
+      "path": "tests/test_utils/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 10,
+      "path": "tests/test_utils/test_KeepOpenFile.py",
+      "sha256": "9dc2815f3bbc88cc5b4427090242fe9c9c56ee767d0aa5a74ff0e52f8772bff9",
+      "size_bytes": 341
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 11,
+      "path": "tests/test_utils/test_LazyFile.py",
+      "sha256": "23f909b7626ede450bfa3140be68136607751e94b785ed6fc6eed4cbf5eb5f9c",
+      "size_bytes": 370
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 27,
+      "path": "tests/test_utils/test__detect_program_name.py",
+      "sha256": "3d3a578972eedc3a7c5e3994f693f85eb998d06e4101671541af084d7258f8aa",
+      "size_bytes": 789
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 17,
+      "path": "tests/test_utils/test__expand_args.py",
+      "sha256": "4cbe4638c2c839c69c473a615e25d815d848c182fa61366a6b4e8a0c172f8e97",
+      "size_bytes": 683
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 49,
+      "path": "tests/test_utils/test_confirm.py",
+      "sha256": "805e65029e4b017e5bbc6fb506cfa4bdedd42adc0bbb57b29c47cd059e7b4895",
+      "size_bytes": 1459
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 168,
+      "path": "tests/test_utils/test_echo.py",
+      "sha256": "ebb9a9f230cc8d1a3b35b86c699224df6802e30d607b32cd45350c47d85cdc04",
+      "size_bytes": 5056
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 259,
+      "path": "tests/test_utils/test_echo_via_pager.py",
+      "sha256": "cc69f1b7f9d3862cb73012d27690d2b4562be4bcdc1f4f8f25c8ba7a4109e49a",
+      "size_bytes": 9015
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 9,
+      "path": "tests/test_utils/test_format_filename.py",
+      "sha256": "3d15d81b53094bd5785b19c0760c0946c63940a3cf41d2c1c79069c666c917a4",
+      "size_bytes": 392
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 63,
+      "path": "tests/test_utils/test_make_default_short_help.py",
+      "sha256": "b41fe9b1409c4b1acc6bd042ecf3439e0f5ebdc0557cf29b77b3a8ec07931d67",
+      "size_bytes": 2425
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 117,
+      "path": "tests/test_utils/test_open_file.py",
+      "sha256": "d81cb79dd932f0c19b05a3ba3782f21f02407942b4e116936c53ee4b2143ce26",
+      "size_bytes": 3538
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 97,
+      "path": "tests/test_utils/test_prompt.py",
+      "sha256": "b0873dd1714712075734f1dc8f989158658624cf6f841dc360232420aea5070b",
+      "size_bytes": 3128
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 97,
+      "path": "tests/test_utils/test_sentinel.py",
+      "sha256": "f46445ecbb2a8e90bd120266be3cb563cd25695c4dd136efc227c34bcd081b25",
+      "size_bytes": 2421
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 164,
+      "path": "tests/test_utils/test_style.py",
+      "sha256": "87281b48ab72b3a7ca99759d21749700c13b1b795357e737923365c98590d840",
+      "size_bytes": 5441
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 46,
+      "path": "tests/typing/typing_aliased_group.py",
+      "sha256": "bc55363b90fab3c5cf978304fb91c7742dac9a39db263022c922749dc9973648",
+      "size_bytes": 1238
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 14,
+      "path": "tests/typing/typing_confirmation_option.py",
+      "sha256": "0801ae00eb7a3ad2f4c6a312851029d9234c76234ef3936a576260abc5696e16",
+      "size_bytes": 341
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 10,
+      "path": "tests/typing/typing_edit.py",
+      "sha256": "0211447b1eeedb0bf2f1a91ac371adced26af1f48eeb06514dfdf32d093fad16",
+      "size_bytes": 315
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 11,
+      "path": "tests/typing/typing_group_kw_options.py",
+      "sha256": "20d3d9619545e39276b28b13e1dea56c18aaa5e3ba32cf9183b7e6ed1c1fbdb2",
+      "size_bytes": 167
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 13,
+      "path": "tests/typing/typing_help_option.py",
+      "sha256": "eae3dccca6776909ec4d7a9fe0e281b9f29decd2db48f5e0af1aff11ec5b02e3",
+      "size_bytes": 275
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 16,
+      "path": "tests/typing/typing_options.py",
+      "sha256": "7f5d5360c1983fa80cc73b211f9292bc4b0a86c902017f7933370e8e31b8431d",
+      "size_bytes": 407
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 14,
+      "path": "tests/typing/typing_password_option.py",
+      "sha256": "fbdf62834bb6dca2a12bcf8bb0941bac5157d4c5164694bf65be1c0ca34a5612",
+      "size_bytes": 269
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 34,
+      "path": "tests/typing/typing_path.py",
+      "sha256": "e234f8866a091dc51d35f5453c262f202e41e26ab98533ac01e2858098638ffb",
+      "size_bytes": 1514
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 24,
+      "path": "tests/typing/typing_progressbar.py",
+      "sha256": "4606760c7da68958d38a648301362adb2ce52f9b647c2047066f10038511f805",
+      "size_bytes": 583
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 50,
+      "path": "tests/typing/typing_prompt.py",
+      "sha256": "89b6edc90ef248f3daa6709ada64f794a956a351f24e34041f6ee9377f45b3fe",
+      "size_bytes": 1596
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 17,
+      "path": "tests/typing/typing_simple_example.py",
+      "sha256": "898170c4850a120690b5017c574f62021fe5ebfe3980db97d8ee38cc53fcc778",
+      "size_bytes": 525
+    },
+    {
+      "category": "python_test",
+      "extension": ".py",
+      "line_count": 16,
+      "path": "tests/typing/typing_version_option.py",
+      "sha256": "670cbacb31aa102447712770e22d185937005e945104ea65e366f81f9bbfa2d2",
+      "size_bytes": 304
+    },
+    {
+      "category": "config",
+      "extension": ".lock",
+      "line_count": 1661,
+      "path": "uv.lock",
+      "sha256": "25a978196c66fa9798aa7810c8dd25c8759dd4dbb86b7ec2fda3e6a130445933",
+      "size_bytes": 260096
+    }
+  ],
+  "project_structure": {
+    "docs_directories": [
+      "docs"
+    ],
+    "example_directories": [
+      "examples"
+    ],
+    "layout_style": "src-layout",
+    "package_directories": [
+      "src/click"
+    ],
+    "source_roots": [
+      "src"
+    ],
+    "test_directories": [
+      "tests"
+    ],
+    "top_level_directories": [
+      ".devcontainer",
+      ".github",
+      "docs",
+      "examples",
+      "src",
+      "tests"
+    ],
+    "top_level_files": [
+      ".editorconfig",
+      ".gitignore",
+      ".pre-commit-config.yaml",
+      ".readthedocs.yaml",
+      "CHANGES.md",
+      "LICENSE.txt",
+      "README.md",
+      "pyproject.toml",
+      "uv.lock"
+    ]
+  },
+  "repository_name": "pallets/click",
+  "repository_url": "https://github.com/pallets/click.git",
+  "root_path": "C:/Users/nites/Desktop/factory/Innodata-AI-Hackathon/baselines/click",
+  "total_directories": 26,
+  "total_files": 179
+}

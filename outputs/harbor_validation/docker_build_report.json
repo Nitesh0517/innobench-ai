@@ -1,0 +1,64 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "builds": [
+    {
+      "command": "docker build -t harbor-eval-click-key-value-param-type:latest -f C:/Users/nites/Desktop/factory/Innodata-AI-Hackathon/outputs/harbor_tasks/click_key_value_param_type/environment/Dockerfile C:/Users/nites/Desktop/factory/Innodata-AI-Hackathon/outputs/harbor_tasks/click_key_value_param_type/environment",
+      "duration_seconds": 2.33,
+      "error_message": "",
+      "exit_code": 0,
+      "image_id": "sha256:ea17c0524c10463de1aac266639f2d991bd49d954f4f6d1a5b17ecf34804a0b3",
+      "image_tag": "harbor-eval-click-key-value-param-type:latest",
+      "log_path": "C:/Users/nites/Desktop/factory/Innodata-AI-Hackathon/outputs/harbor_validation/logs/click_key_value_param_type/docker_build.log",
+      "status": "passed",
+      "task_id": "click_key_value_param_type"
+    },
+    {
+      "command": "docker build -t harbor-eval-click-cli-schema-export:latest -f C:/Users/nites/Desktop/factory/Innodata-AI-Hackathon/outputs/harbor_tasks/click_cli_schema_export/environment/Dockerfile C:/Users/nites/Desktop/factory/Innodata-AI-Hackathon/outputs/harbor_tasks/click_cli_schema_export/environment",
+      "duration_seconds": 3.35,
+      "error_message": "",
+      "exit_code": 0,
+      "image_id": "sha256:6073ada4c0f41032e435888425efcfb7e72ff093c1fe8560d0e38445ece6d78e",
+      "image_tag": "harbor-eval-click-cli-schema-export:latest",
+      "log_path": "C:/Users/nites/Desktop/factory/Innodata-AI-Hackathon/outputs/harbor_validation/logs/click_cli_schema_export/docker_build.log",
+      "status": "passed",
+      "task_id": "click_cli_schema_export"
+    },
+    {
+      "command": "docker build -t harbor-eval-click-declarative-option-constraints:latest -f C:/Users/nites/Desktop/factory/Innodata-AI-Hackathon/outputs/harbor_tasks/click_declarative_option_constraints/environment/Dockerfile C:/Users/nites/Desktop/factory/Innodata-AI-Hackathon/outputs/harbor_tasks/click_declarative_option_constraints/environment",
+      "duration_seconds": 3.24,
+      "error_message": "",
+      "exit_code": 0,
+      "image_id": "sha256:dbe155b4fe0b0f4ecde87c72462a5f54d488236be1d74d9054aae53108f09270",
+      "image_tag": "harbor-eval-click-declarative-option-constraints:latest",
+      "log_path": "C:/Users/nites/Desktop/factory/Innodata-AI-Hackathon/outputs/harbor_validation/logs/click_declarative_option_constraints/docker_build.log",
+      "status": "passed",
+      "task_id": "click_declarative_option_constraints"
+    },
+    {
+      "command": "docker build -t harbor-eval-click-nushell-completion-backend:latest -f C:/Users/nites/Desktop/factory/Innodata-AI-Hackathon/outputs/harbor_tasks/click_nushell_completion_backend/environment/Dockerfile C:/Users/nites/Desktop/factory/Innodata-AI-Hackathon/outputs/harbor_tasks/click_nushell_completion_backend/environment",
+      "duration_seconds": 3.11,
+      "error_message": "",
+      "exit_code": 0,
+      "image_id": "sha256:0ea2356c1b05bb4a349a7a15253a9a2a04c551657d1778835ed6c838cf04bde7",
+      "image_tag": "harbor-eval-click-nushell-completion-backend:latest",
+      "log_path": "C:/Users/nites/Desktop/factory/Innodata-AI-Hackathon/outputs/harbor_validation/logs/click_nushell_completion_backend/docker_build.log",
+      "status": "passed",
+      "task_id": "click_nushell_completion_backend"
+    },
+    {
+      "command": "docker build -t harbor-eval-click-runner-result-telemetry:latest -f C:/Users/nites/Desktop/factory/Innodata-AI-Hackathon/outputs/harbor_tasks/click_runner_result_telemetry/environment/Dockerfile C:/Users/nites/Desktop/factory/Innodata-AI-Hackathon/outputs/harbor_tasks/click_runner_result_telemetry/environment",
+      "duration_seconds": 3.31,
+      "error_message": "",
+      "exit_code": 0,
+      "image_id": "sha256:60a0fcf7a4f206a22c800cb4652e604ba53c498697038b657bf3f6484f990737",
+      "image_tag": "harbor-eval-click-runner-result-telemetry:latest",
+      "log_path": "C:/Users/nites/Desktop/factory/Innodata-AI-Hackathon/outputs/harbor_validation/logs/click_runner_result_telemetry/docker_build.log",
+      "status": "passed",
+      "task_id": "click_runner_result_telemetry"
+    }
+  ],
+  "failed_builds": 0,
+  "passed_builds": 5,
+  "repository_name": "pallets/click",
+  "total_builds": 5
+}

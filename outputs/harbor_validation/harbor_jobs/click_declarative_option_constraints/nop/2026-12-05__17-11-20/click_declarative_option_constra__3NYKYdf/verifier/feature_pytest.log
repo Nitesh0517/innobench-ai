@@ -1,0 +1,106 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 7 items
+
+tests/test_feature.py::test_constraints_happy_path_single_and_paired_options FAILED [ 14%]
+tests/test_feature.py::test_constraints_mutually_exclusive_raises_usage_error FAILED [ 28%]
+tests/test_feature.py::test_constraints_requires_params_missing_companion FAILED [ 42%]
+tests/test_feature.py::test_constraints_resilient_parsing_help_skips_validation FAILED [ 57%]
+tests/test_feature.py::test_constraints_boundary_defaults_not_false_positive FAILED [ 71%]
+tests/test_feature.py::test_constraints_edge_case_envvar_and_unknown_target_error FAILED [ 85%]
+tests/test_feature.py::test_constraints_boundary_self_reference_ignored FAILED [100%]
+
+=================================== FAILURES ===================================
+____________ test_constraints_happy_path_single_and_paired_options _____________
+tests/test_feature.py:23: in test_constraints_happy_path_single_and_paired_options
+    cli = _make_cli()
+          ^^^^^^^^^^^
+tests/test_feature.py:15: in _make_cli
+    @click.option("--port", type=int, requires_params=["host"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires_params'
+____________ test_constraints_mutually_exclusive_raises_usage_error ____________
+tests/test_feature.py:35: in test_constraints_mutually_exclusive_raises_usage_error
+    cli = _make_cli()
+          ^^^^^^^^^^^
+tests/test_feature.py:15: in _make_cli
+    @click.option("--port", type=int, requires_params=["host"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires_params'
+______________ test_constraints_requires_params_missing_companion ______________
+tests/test_feature.py:42: in test_constraints_requires_params_missing_companion
+    cli = _make_cli()
+          ^^^^^^^^^^^
+tests/test_feature.py:15: in _make_cli
+    @click.option("--port", type=int, requires_params=["host"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires_params'
+___________ test_constraints_resilient_parsing_help_skips_validation ___________
+tests/test_feature.py:49: in test_constraints_resilient_parsing_help_skips_validation
+    cli = _make_cli()
+          ^^^^^^^^^^^
+tests/test_feature.py:15: in _make_cli
+    @click.option("--port", type=int, requires_params=["host"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires_params'
+____________ test_constraints_boundary_defaults_not_false_positive _____________
+tests/test_feature.py:61: in test_constraints_boundary_defaults_not_false_positive
+    @click.option("--fast", is_flag=True, conflicts_with=["mode"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+__________ test_constraints_edge_case_envvar_and_unknown_target_error __________
+tests/test_feature.py:73: in test_constraints_edge_case_envvar_and_unknown_target_error
+    @click.option("--json", "as_json", is_flag=True, conflicts_with=["as_csv"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+_______________ test_constraints_boundary_self_reference_ignored _______________
+tests/test_feature.py:92: in test_constraints_boundary_self_reference_ignored
+    @click.option("--flag", is_flag=True, conflicts_with=["flag"], requires_params=["flag"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+=========================== short test summary info ============================
+FAILED tests/test_feature.py::test_constraints_happy_path_single_and_paired_options
+FAILED tests/test_feature.py::test_constraints_mutually_exclusive_raises_usage_error
+FAILED tests/test_feature.py::test_constraints_requires_params_missing_companion
+FAILED tests/test_feature.py::test_constraints_resilient_parsing_help_skips_validation
+FAILED tests/test_feature.py::test_constraints_boundary_defaults_not_false_positive
+FAILED tests/test_feature.py::test_constraints_edge_case_envvar_and_unknown_target_error
+FAILED tests/test_feature.py::test_constraints_boundary_self_reference_ignored
+============================== 7 failed in 0.85s ===============================

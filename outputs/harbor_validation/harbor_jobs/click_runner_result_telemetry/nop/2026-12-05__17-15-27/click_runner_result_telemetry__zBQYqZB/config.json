@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\nites\\Desktop\\factory\\Innodata-AI-Hackathon\\outputs\\harbor_tasks\\click_runner_result_telemetry"
+    },
+    "trial_name": "click_runner_result_telemetry__zBQYqZB",
+    "trials_dir": "C:\\Users\\nites\\Desktop\\factory\\Innodata-AI-Hackathon\\outputs\\harbor_validation\\harbor_jobs\\click_runner_result_telemetry\\nop\\2026-12-05__17-15-27",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "06f7d6be-b822-4a43-ace2-1d426673ff4e"
+}

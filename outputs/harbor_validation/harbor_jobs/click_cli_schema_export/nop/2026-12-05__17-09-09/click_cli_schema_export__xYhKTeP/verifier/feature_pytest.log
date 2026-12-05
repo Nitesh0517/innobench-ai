@@ -1,0 +1,59 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 7 items
+
+tests/test_feature.py::test_schema_export_json_happy_path FAILED         [ 14%]
+tests/test_feature.py::test_schema_export_markdown_nested_groups FAILED  [ 28%]
+tests/test_feature.py::test_schema_export_hidden_filtering_and_include_hidden FAILED [ 42%]
+tests/test_feature.py::test_schema_export_edge_cases_unset_callable_empty_cmd FAILED [ 57%]
+tests/test_feature.py::test_schema_export_invalid_format_raises_value_error FAILED [ 71%]
+tests/test_feature.py::test_schema_export_invalid_whitespace_format FAILED [ 85%]
+tests/test_feature.py::test_schema_export_preserves_to_info_dict_and_determinism FAILED [100%]
+
+=================================== FAILURES ===================================
+______________________ test_schema_export_json_happy_path ______________________
+tests/test_feature.py:35: in test_schema_export_json_happy_path
+    raw = cli.format_schema(ctx, format="json")
+          ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'format_schema'. Did you mean: 'format_help'?
+__________________ test_schema_export_markdown_nested_groups ___________________
+tests/test_feature.py:49: in test_schema_export_markdown_nested_groups
+    md = cli.format_schema(ctx, format="markdown")
+         ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'format_schema'. Did you mean: 'format_help'?
+____________ test_schema_export_hidden_filtering_and_include_hidden ____________
+tests/test_feature.py:60: in test_schema_export_hidden_filtering_and_include_hidden
+    default_data = json.loads(cli.format_schema(ctx, format="json"))
+                              ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'format_schema'. Did you mean: 'format_help'?
+____________ test_schema_export_edge_cases_unset_callable_empty_cmd ____________
+tests/test_feature.py:84: in test_schema_export_edge_cases_unset_callable_empty_cmd
+    parsed = json.loads(old_cmd.format_schema(ctx, format="json"))
+                        ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'format_schema'. Did you mean: 'format_help'?
+_____________ test_schema_export_invalid_format_raises_value_error _____________
+tests/test_feature.py:98: in test_schema_export_invalid_format_raises_value_error
+    cli.format_schema(ctx, format="yaml")
+    ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'format_schema'. Did you mean: 'format_help'?
+_________________ test_schema_export_invalid_whitespace_format _________________
+tests/test_feature.py:105: in test_schema_export_invalid_whitespace_format
+    cli.format_schema(ctx, format="")
+    ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'format_schema'. Did you mean: 'format_help'?
+__________ test_schema_export_preserves_to_info_dict_and_determinism ___________
+tests/test_feature.py:112: in test_schema_export_preserves_to_info_dict_and_determinism
+    json_a = cli.format_schema(ctx, format="json")
+             ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'format_schema'. Did you mean: 'format_help'?
+=========================== short test summary info ============================
+FAILED tests/test_feature.py::test_schema_export_json_happy_path - AttributeE...
+FAILED tests/test_feature.py::test_schema_export_markdown_nested_groups - Att...
+FAILED tests/test_feature.py::test_schema_export_hidden_filtering_and_include_hidden
+FAILED tests/test_feature.py::test_schema_export_edge_cases_unset_callable_empty_cmd
+FAILED tests/test_feature.py::test_schema_export_invalid_format_raises_value_error
+FAILED tests/test_feature.py::test_schema_export_invalid_whitespace_format - ...
+FAILED tests/test_feature.py::test_schema_export_preserves_to_info_dict_and_determinism
+============================== 7 failed in 0.21s ===============================

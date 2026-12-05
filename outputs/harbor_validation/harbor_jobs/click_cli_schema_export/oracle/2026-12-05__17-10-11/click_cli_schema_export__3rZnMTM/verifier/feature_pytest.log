@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 7 items
+
+tests/test_feature.py::test_schema_export_json_happy_path PASSED         [ 14%]
+tests/test_feature.py::test_schema_export_markdown_nested_groups PASSED  [ 28%]
+tests/test_feature.py::test_schema_export_hidden_filtering_and_include_hidden PASSED [ 42%]
+tests/test_feature.py::test_schema_export_edge_cases_unset_callable_empty_cmd PASSED [ 57%]
+tests/test_feature.py::test_schema_export_invalid_format_raises_value_error PASSED [ 71%]
+tests/test_feature.py::test_schema_export_invalid_whitespace_format PASSED [ 85%]
+tests/test_feature.py::test_schema_export_preserves_to_info_dict_and_determinism PASSED [100%]
+
+============================== 7 passed in 0.18s ===============================

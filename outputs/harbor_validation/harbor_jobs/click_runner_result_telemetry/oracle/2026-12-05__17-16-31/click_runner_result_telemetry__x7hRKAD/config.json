@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\nites\\Desktop\\factory\\Innodata-AI-Hackathon\\outputs\\harbor_tasks\\click_runner_result_telemetry"
+    },
+    "trial_name": "click_runner_result_telemetry__x7hRKAD",
+    "trials_dir": "C:\\Users\\nites\\Desktop\\factory\\Innodata-AI-Hackathon\\outputs\\harbor_validation\\harbor_jobs\\click_runner_result_telemetry\\oracle\\2026-12-05__17-16-31",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "29818294-8e75-4c0e-84bb-473778b53019"
+}

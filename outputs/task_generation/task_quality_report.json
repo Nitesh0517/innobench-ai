@@ -1,0 +1,311 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "diversity_report": {
+    "diversity_passed": true,
+    "max_pair_overlap": 0.0421,
+    "mean_pair_overlap": 0.0254,
+    "overlap_threshold": 0.45,
+    "pairwise_comparisons": [
+      {
+        "acceptance_criteria_similarity": 0.0357,
+        "api_changes_similarity": 0.0667,
+        "architecture_similarity": 0.0,
+        "core_behavior_similarity": 0.0588,
+        "flagged_duplicate": false,
+        "overall_overlap_score": 0.0345,
+        "reason": "Distinct functional scope (overall=0.035 < 0.45; core=0.06, arch=0.00).",
+        "task_a": "click_key_value_param_type",
+        "task_b": "click_cli_schema_export",
+        "user_interaction_similarity": 0.0
+      },
+      {
+        "acceptance_criteria_similarity": 0.037,
+        "api_changes_similarity": 0.0,
+        "architecture_similarity": 0.0,
+        "core_behavior_similarity": 0.033,
+        "flagged_duplicate": false,
+        "overall_overlap_score": 0.0303,
+        "reason": "Distinct functional scope (overall=0.030 < 0.45; core=0.03, arch=0.00).",
+        "task_a": "click_key_value_param_type",
+        "task_b": "click_declarative_option_constraints",
+        "user_interaction_similarity": 0.0833
+      },
+      {
+        "acceptance_criteria_similarity": 0.0,
+        "api_changes_similarity": 0.0769,
+        "architecture_similarity": 0.0588,
+        "core_behavior_similarity": 0.05,
+        "flagged_duplicate": false,
+        "overall_overlap_score": 0.0421,
+        "reason": "Distinct functional scope (overall=0.042 < 0.45; core=0.05, arch=0.06).",
+        "task_a": "click_key_value_param_type",
+        "task_b": "click_nushell_completion_backend",
+        "user_interaction_similarity": 0.0
+      },
+      {
+        "acceptance_criteria_similarity": 0.0,
+        "api_changes_similarity": 0.0625,
+        "architecture_similarity": 0.0,
+        "core_behavior_similarity": 0.0238,
+        "flagged_duplicate": false,
+        "overall_overlap_score": 0.0196,
+        "reason": "Distinct functional scope (overall=0.020 < 0.45; core=0.02, arch=0.00).",
+        "task_a": "click_key_value_param_type",
+        "task_b": "click_runner_result_telemetry",
+        "user_interaction_similarity": 0.0
+      },
+      {
+        "acceptance_criteria_similarity": 0.0164,
+        "api_changes_similarity": 0.0,
+        "architecture_similarity": 0.1176,
+        "core_behavior_similarity": 0.037,
+        "flagged_duplicate": false,
+        "overall_overlap_score": 0.0363,
+        "reason": "Distinct functional scope (overall=0.036 < 0.45; core=0.04, arch=0.12).",
+        "task_a": "click_cli_schema_export",
+        "task_b": "click_declarative_option_constraints",
+        "user_interaction_similarity": 0.0
+      },
+      {
+        "acceptance_criteria_similarity": 0.0,
+        "api_changes_similarity": 0.0667,
+        "architecture_similarity": 0.0,
+        "core_behavior_similarity": 0.0278,
+        "flagged_duplicate": false,
+        "overall_overlap_score": 0.0217,
+        "reason": "Distinct functional scope (overall=0.022 < 0.45; core=0.03, arch=0.00).",
+        "task_a": "click_cli_schema_export",
+        "task_b": "click_nushell_completion_backend",
+        "user_interaction_similarity": 0.0
+      },
+      {
+        "acceptance_criteria_similarity": 0.0175,
+        "api_changes_similarity": 0.1176,
+        "architecture_similarity": 0.0,
+        "core_behavior_similarity": 0.0411,
+        "flagged_duplicate": false,
+        "overall_overlap_score": 0.0376,
+        "reason": "Distinct functional scope (overall=0.038 < 0.45; core=0.04, arch=0.00).",
+        "task_a": "click_cli_schema_export",
+        "task_b": "click_runner_result_telemetry",
+        "user_interaction_similarity": 0.0
+      },
+      {
+        "acceptance_criteria_similarity": 0.0172,
+        "api_changes_similarity": 0.0,
+        "architecture_similarity": 0.0,
+        "core_behavior_similarity": 0.0263,
+        "flagged_duplicate": false,
+        "overall_overlap_score": 0.0096,
+        "reason": "Distinct functional scope (overall=0.010 < 0.45; core=0.03, arch=0.00).",
+        "task_a": "click_declarative_option_constraints",
+        "task_b": "click_nushell_completion_backend",
+        "user_interaction_similarity": 0.0
+      },
+      {
+        "acceptance_criteria_similarity": 0.0182,
+        "api_changes_similarity": 0.0,
+        "architecture_similarity": 0.0,
+        "core_behavior_similarity": 0.0127,
+        "flagged_duplicate": false,
+        "overall_overlap_score": 0.0056,
+        "reason": "Distinct functional scope (overall=0.006 < 0.45; core=0.01, arch=0.00).",
+        "task_a": "click_declarative_option_constraints",
+        "task_b": "click_runner_result_telemetry",
+        "user_interaction_similarity": 0.0
+      },
+      {
+        "acceptance_criteria_similarity": 0.0377,
+        "api_changes_similarity": 0.0625,
+        "architecture_similarity": 0.0,
+        "core_behavior_similarity": 0.0,
+        "flagged_duplicate": false,
+        "overall_overlap_score": 0.0163,
+        "reason": "Distinct functional scope (overall=0.016 < 0.45; core=0.00, arch=0.00).",
+        "task_a": "click_nushell_completion_backend",
+        "task_b": "click_runner_result_telemetry",
+        "user_interaction_similarity": 0.0
+      }
+    ],
+    "rejected_candidates": [],
+    "total_pairs_evaluated": 10
+  },
+  "generation_metadata": {
+    "attempts": 1,
+    "latency_ms": 0.0,
+    "mode": "sample_fixture",
+    "model": "validated-sample-fixture-v1",
+    "provider": "fixture",
+    "response_validated": true,
+    "timeout_seconds": 10.0
+  },
+  "mean_overall_score": 9.25,
+  "repository_name": "pallets/click",
+  "task_scores": [
+    {
+      "feature_novelty": {
+        "explanation": "Opportunity 'opp_structured_param_types' validated=True; novelty evidence length=167 chars.",
+        "score": 9.0
+      },
+      "feature_title": "KeyValue Structured Parameter Type for Key-Value CLI Pairs",
+      "functional_diversity": {
+        "explanation": "Maximum pairwise overlap against peer tasks is 0.042 (threshold=0.45).",
+        "score": 9.58
+      },
+      "overall_score": 9.31,
+      "regression_safety": {
+        "explanation": "Identifies 2 regression risk(s) with localized scope across 2 module(s).",
+        "score": 8.6
+      },
+      "repository_relevance": {
+        "explanation": "2/2 referenced modules verified in Phase 2 AST inventory (click.types, click).",
+        "score": 10.0
+      },
+      "requirement_clarity": {
+        "explanation": "Specifies 5 functional requirements, 2 non-functional requirements, and 5 testable acceptance criteria.",
+        "score": 9.5
+      },
+      "task_id": "click_key_value_param_type",
+      "technical_feasibility": {
+        "explanation": "Complexity rated 'medium' across 2 module(s) with explicit API design.",
+        "score": 9.5
+      },
+      "testability": {
+        "explanation": "Defines 4 explicit edge cases and concrete unit/CliRunner testability notes.",
+        "score": 9.0
+      }
+    },
+    {
+      "feature_novelty": {
+        "explanation": "Opportunity 'opp_structured_help_and_schema' validated=True; novelty evidence length=179 chars.",
+        "score": 9.0
+      },
+      "feature_title": "Deterministic Markdown and JSON CLI Schema Formatter on Command",
+      "functional_diversity": {
+        "explanation": "Maximum pairwise overlap against peer tasks is 0.038 (threshold=0.45).",
+        "score": 9.62
+      },
+      "overall_score": 9.26,
+      "regression_safety": {
+        "explanation": "Identifies 2 regression risk(s) with localized scope across 2 module(s).",
+        "score": 8.6
+      },
+      "repository_relevance": {
+        "explanation": "2/2 referenced modules verified in Phase 2 AST inventory (click.formatting, click.core).",
+        "score": 10.0
+      },
+      "requirement_clarity": {
+        "explanation": "Specifies 5 functional requirements, 2 non-functional requirements, and 4 testable acceptance criteria.",
+        "score": 9.1
+      },
+      "task_id": "click_cli_schema_export",
+      "technical_feasibility": {
+        "explanation": "Complexity rated 'medium' across 2 module(s) with explicit API design.",
+        "score": 9.5
+      },
+      "testability": {
+        "explanation": "Defines 4 explicit edge cases and concrete unit/CliRunner testability notes.",
+        "score": 9.0
+      }
+    },
+    {
+      "feature_novelty": {
+        "explanation": "Opportunity 'opp_declarative_param_constraints' validated=True; novelty evidence length=189 chars.",
+        "score": 9.0
+      },
+      "feature_title": "Declarative Mutually Exclusive and Co-Required Option Constraints",
+      "functional_diversity": {
+        "explanation": "Maximum pairwise overlap against peer tasks is 0.036 (threshold=0.45).",
+        "score": 9.64
+      },
+      "overall_score": 9.12,
+      "regression_safety": {
+        "explanation": "Identifies 2 regression risk(s) with localized scope across 2 module(s).",
+        "score": 8.6
+      },
+      "repository_relevance": {
+        "explanation": "2/2 referenced modules verified in Phase 2 AST inventory (click.core, click.exceptions).",
+        "score": 10.0
+      },
+      "requirement_clarity": {
+        "explanation": "Specifies 5 functional requirements, 2 non-functional requirements, and 4 testable acceptance criteria.",
+        "score": 9.1
+      },
+      "task_id": "click_declarative_option_constraints",
+      "technical_feasibility": {
+        "explanation": "Complexity rated 'medium-high' across 2 module(s) with explicit API design.",
+        "score": 8.5
+      },
+      "testability": {
+        "explanation": "Defines 4 explicit edge cases and concrete unit/CliRunner testability notes.",
+        "score": 9.0
+      }
+    },
+    {
+      "feature_novelty": {
+        "explanation": "Opportunity 'opp_shell_completion_targets' validated=True; novelty evidence length=162 chars.",
+        "score": 9.0
+      },
+      "feature_title": "Nushell Completion Backend Registered via ShellComplete",
+      "functional_diversity": {
+        "explanation": "Maximum pairwise overlap against peer tasks is 0.042 (threshold=0.45).",
+        "score": 9.58
+      },
+      "overall_score": 9.18,
+      "regression_safety": {
+        "explanation": "Identifies 2 regression risk(s) with localized scope across 1 module(s).",
+        "score": 8.6
+      },
+      "repository_relevance": {
+        "explanation": "1/1 referenced modules verified in Phase 2 AST inventory (click.shell_completion).",
+        "score": 10.0
+      },
+      "requirement_clarity": {
+        "explanation": "Specifies 5 functional requirements, 2 non-functional requirements, and 4 testable acceptance criteria.",
+        "score": 9.1
+      },
+      "task_id": "click_nushell_completion_backend",
+      "technical_feasibility": {
+        "explanation": "Complexity rated 'medium' across 1 module(s) with explicit API design.",
+        "score": 9.5
+      },
+      "testability": {
+        "explanation": "Defines 3 explicit edge cases and concrete unit/CliRunner testability notes.",
+        "score": 8.5
+      }
+    },
+    {
+      "feature_novelty": {
+        "explanation": "Opportunity 'opp_cli_runner_diagnostics' validated=True; novelty evidence length=141 chars.",
+        "score": 9.0
+      },
+      "feature_title": "CliRunner Result Execution Timing and Structured Output Helpers",
+      "functional_diversity": {
+        "explanation": "Maximum pairwise overlap against peer tasks is 0.038 (threshold=0.45).",
+        "score": 9.62
+      },
+      "overall_score": 9.39,
+      "regression_safety": {
+        "explanation": "Identifies 2 regression risk(s) with localized scope across 1 module(s).",
+        "score": 8.6
+      },
+      "repository_relevance": {
+        "explanation": "1/1 referenced modules verified in Phase 2 AST inventory (click.testing).",
+        "score": 10.0
+      },
+      "requirement_clarity": {
+        "explanation": "Specifies 5 functional requirements, 2 non-functional requirements, and 5 testable acceptance criteria.",
+        "score": 9.5
+      },
+      "task_id": "click_runner_result_telemetry",
+      "technical_feasibility": {
+        "explanation": "Complexity rated 'low' across 1 module(s) with explicit API design.",
+        "score": 10.0
+      },
+      "testability": {
+        "explanation": "Defines 4 explicit edge cases and concrete unit/CliRunner testability notes.",
+        "score": 9.0
+      }
+    }
+  ]
+}

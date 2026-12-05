@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-05__17-14-24",
+    "jobs_dir": "C:\\Users\\nites\\Desktop\\factory\\Innodata-AI-Hackathon\\outputs\\harbor_validation\\harbor_jobs\\click_nushell_completion_backend\\oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "C:\\Users\\nites\\Desktop\\factory\\Innodata-AI-Hackathon\\outputs\\harbor_tasks\\click_nushell_completion_backend"
+        }
+    ]
+}

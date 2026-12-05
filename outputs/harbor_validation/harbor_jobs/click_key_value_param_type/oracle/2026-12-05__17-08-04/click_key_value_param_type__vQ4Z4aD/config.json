@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\nites\\Desktop\\factory\\Innodata-AI-Hackathon\\outputs\\harbor_tasks\\click_key_value_param_type"
+    },
+    "trial_name": "click_key_value_param_type__vQ4Z4aD",
+    "trials_dir": "C:\\Users\\nites\\Desktop\\factory\\Innodata-AI-Hackathon\\outputs\\harbor_validation\\harbor_jobs\\click_key_value_param_type\\oracle\\2026-12-05__17-08-04",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "0b5f8f7b-71ac-4055-b503-1b65df84e55e"
+}

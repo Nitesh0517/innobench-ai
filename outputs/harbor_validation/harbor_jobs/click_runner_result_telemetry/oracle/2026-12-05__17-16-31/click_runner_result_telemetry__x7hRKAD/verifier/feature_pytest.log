@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 8 items
+
+tests/test_feature.py::test_runner_result_duration_seconds_happy_path PASSED [ 12%]
+tests/test_feature.py::test_runner_result_stdout_and_stderr_lines PASSED [ 25%]
+tests/test_feature.py::test_runner_result_json_parsing_happy_and_invalid PASSED [ 37%]
+tests/test_feature.py::test_runner_result_to_dict_integration PASSED     [ 50%]
+tests/test_feature.py::test_runner_result_exception_and_system_exit_telemetry PASSED [ 62%]
+tests/test_feature.py::test_runner_result_crlf_edge_case PASSED          [ 75%]
+tests/test_feature.py::test_runner_result_boundary_empty_output PASSED   [ 87%]
+tests/test_feature.py::test_runner_result_backward_compatible_positional_init PASSED [100%]
+
+============================== 8 passed in 0.17s ===============================

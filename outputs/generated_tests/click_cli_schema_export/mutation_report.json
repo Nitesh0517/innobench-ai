@@ -1,0 +1,33 @@
+{
+  "all_mutations_detected": true,
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "detection_rate": 1.0,
+  "mutations_detected": 2,
+  "results": [
+    {
+      "actual_exit_code": 1,
+      "detected": true,
+      "expected_test_failure": "Hidden filtering test must fail.",
+      "failed_tests_detected": [
+        "tests/test_feature.py::test_schema_export_hidden_filtering_and_include_hidden"
+      ],
+      "mutation_description": "Disable hidden parameter/subcommand filtering when include_hidden=False.",
+      "mutation_id": "mut_schema_skip_hidden_filter",
+      "target_file": "src/click/core.py"
+    },
+    {
+      "actual_exit_code": 1,
+      "detected": true,
+      "expected_test_failure": "Invalid format ValueError tests must fail.",
+      "failed_tests_detected": [
+        "tests/test_feature.py::test_schema_export_invalid_format_raises_value_error",
+        "tests/test_feature.py::test_schema_export_invalid_whitespace_format"
+      ],
+      "mutation_description": "Return empty string instead of raising ValueError on unsupported format.",
+      "mutation_id": "mut_schema_ignore_bad_format",
+      "target_file": "src/click/core.py"
+    }
+  ],
+  "task_id": "click_cli_schema_export",
+  "total_mutations": 2
+}
