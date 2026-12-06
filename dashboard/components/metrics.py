@@ -1,4 +1,4 @@
-"""Stitch-aligned SVG icon helpers, KPI cards, hero banners, pipeline & reward cards."""
+"""Stitch-aligned colorful SVG icon helpers, KPI cards, hero banners, pipeline & reward cards."""
 
 from __future__ import annotations
 
@@ -8,7 +8,6 @@ import streamlit as st
 
 from dashboard.services.data_loader import ArtifactLoadResult
 
-# Clean inline SVG paths matching Stitch Material Symbols aesthetic without font-load risk
 SVG_ICONS: dict[str, str] = {
     "folder": '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>',
     "code": '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
@@ -24,13 +23,20 @@ SVG_ICONS: dict[str, str] = {
     "clock": '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
 }
 
+ACCENT_BOX_STYLES: dict[str, tuple[str, str]] = {
+    "#38BDF8": ("rgba(56, 189, 248, 0.16)", "rgba(56, 189, 248, 0.42)"),
+    "#818CF8": ("rgba(129, 140, 248, 0.16)", "rgba(129, 140, 248, 0.42)"),
+    "#22C55E": ("rgba(34, 197, 94, 0.16)", "rgba(34, 197, 94, 0.42)"),
+    "#F59E0B": ("rgba(245, 158, 11, 0.16)", "rgba(245, 158, 11, 0.42)"),
+}
+
 
 def svg_icon_html(name: str, color: str = "#38BDF8") -> str:
     """Return an inline 16x16 stroke SVG matching Stitch component iconography."""
     path = SVG_ICONS.get(name, SVG_ICONS["code"])
     return (
         f'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" '
-        f'stroke="{color}" stroke-width="1.85" stroke-linecap="round" '
+        f'stroke="{color}" stroke-width="2" stroke-linecap="round" '
         f'stroke-linejoin="round" aria-hidden="true">{path}</svg>'
     )
 
@@ -46,10 +52,10 @@ def render_page_banner(
     badge_text: str | None = None,
     badge_tone: str = "passed",
 ) -> None:
-    """Render Stitch surface-card page header banner used across Pages 2-9."""
+    """Render colorful surface-card page header banner used across Pages 2-9."""
     badge = status_badge_html(badge_text, tone=badge_tone, dot=True) if badge_text else ""
     st.markdown(
-        f'<div class="ib-surface-card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem;">'
+        f'<div class="ib-surface-card" style="border-top:2px solid #38BDF8; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem;">'
         f'<div style="min-width:240px;">'
         f'<h1 class="ib-page-title">{html.escape(title)}</h1>'
         f'<p class="ib-hero-sub">{html.escape(subtitle)}</p>'
@@ -67,21 +73,22 @@ def render_hero(
     badge_status: str = "passed",
     repo_items: list[tuple[str, str]] | None = None,
 ) -> None:
-    """Render Stitch Executive Overview hero card with inline badge and optional repo strip."""
+    """Render vibrant Stitch Executive Overview hero card with gradient title & repo strip."""
     badge_html = status_badge_html(badge_text, tone=badge_status, dot=True) if badge_text else ""
     repo_strip_html = ""
     if repo_items:
+        val_colors = ("#38BDF8", "#C7D2FE", "#4ADE80", "#FBBF24")
         pills = "".join(
             f'<div class="ib-repo-pill">'
             f'<div class="ib-repo-pill-label">{html.escape(label)}</div>'
-            f'<div class="ib-repo-pill-val" style="color:{"#38BDF8" if idx == 0 else "#F8FAFC"};">{html.escape(val)}</div>'
+            f'<div class="ib-repo-pill-val" style="color:{val_colors[idx % len(val_colors)]};">{html.escape(val)}</div>'
             f'</div>'
             for idx, (label, val) in enumerate(repo_items)
         )
         repo_strip_html = f'<div class="ib-repo-strip">{pills}</div>'
 
     st.markdown(
-        f'<section class="ib-surface-card">'
+        f'<section class="ib-hero-surface">'
         f'<div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.85rem;">'
         f'<h1 class="ib-hero-title">{html.escape(title)}</h1>'
         f'{badge_html}'
@@ -100,16 +107,19 @@ def render_kpi_card(
     icon: str = "code",
     accent: str = "#38BDF8",
 ) -> None:
-    """Render Stitch-styled dark KPI card strictly from loaded JSON values."""
+    """Render colorful Stitch-styled KPI card with accented top highlight and icon badge."""
     val_str = "Unavailable" if value is None else str(value)
     val_cls = "ib-kpi-value-compact" if len(val_str) > 12 else "ib-kpi-value"
     delta_html = f'<div class="ib-kpi-delta">{html.escape(delta)}</div>' if delta else ""
     icon_svg = svg_icon_html(icon, accent) if icon in SVG_ICONS else html.escape(icon)
+    bg_tint, border_tint = ACCENT_BOX_STYLES.get(
+        accent.upper(), ("rgba(56, 189, 248, 0.16)", "rgba(56, 189, 248, 0.42)")
+    )
     st.markdown(
-        f'<article class="ib-kpi-card">'
+        f'<article class="ib-kpi-card" style="--kpi-accent:{accent};">'
         f'<div class="ib-kpi-head">'
         f'<span class="ib-kpi-label">{html.escape(label)}</span>'
-        f'<span class="ib-kpi-icon-box">{icon_svg}</span>'
+        f'<span class="ib-kpi-icon-box" style="background:{bg_tint}; border:1px solid {border_tint};">{icon_svg}</span>'
         f'</div>'
         f'<div>'
         f'<div class="{val_cls}">{html.escape(val_str)}</div>'
@@ -121,11 +131,12 @@ def render_kpi_card(
 
 
 def render_repo_bar(items: list[tuple[str, str]]) -> None:
-    """Standalone Stitch repository strip helper for backward compatibility."""
+    """Standalone colorful repository strip helper."""
+    val_colors = ("#38BDF8", "#C7D2FE", "#4ADE80", "#FBBF24")
     pills = "".join(
         f'<div class="ib-repo-pill">'
         f'<div class="ib-repo-pill-label">{html.escape(label)}</div>'
-        f'<div class="ib-repo-pill-val" style="color:{"#38BDF8" if idx == 0 else "#F8FAFC"};">{html.escape(val)}</div>'
+        f'<div class="ib-repo-pill-val" style="color:{val_colors[idx % len(val_colors)]};">{html.escape(val)}</div>'
         f'</div>'
         for idx, (label, val) in enumerate(items)
     )
@@ -133,7 +144,7 @@ def render_repo_bar(items: list[tuple[str, str]]) -> None:
 
 
 def render_horizontal_pipeline(stages: list[dict[str, str]]) -> None:
-    """Render Stitch 4x2 pipeline panel with numbered stage cards inside a single surface card."""
+    """Render vibrant 4x2 pipeline panel with numbered stage cards."""
     passed_count = sum(1 for s in stages if s["status"] == "passed")
     pill = status_badge_html(
         f"{passed_count} / {len(stages)} STAGES PASSED",
@@ -150,21 +161,21 @@ def render_horizontal_pipeline(stages: list[dict[str, str]]) -> None:
             f'<div class="{card_cls}">'
             f'<div style="display:flex; justify-content:space-between; align-items:center;">'
             f'<span class="ib-stage-num">{idx:02d}</span>'
-            f'<span style="width:8px; height:8px; border-radius:9999px; background:{dot_color}; display:inline-block;"></span>'
+            f'<span style="width:8px; height:8px; border-radius:9999px; background:{dot_color}; box-shadow:0 0 8px {dot_color}; display:inline-block;"></span>'
             f'</div>'
             f'<div>'
             f'<div class="ib-stage-title">{html.escape(stg["title"])}</div>'
             f'<div class="ib-stage-meta">{html.escape(stg["summary"])}</div>'
             f'</div>'
-            f'<span style="font-size:0.68rem; font-weight:600; letter-spacing:0.04em; color:{txt_color}; text-transform:uppercase;">{html.escape(stg["status"])}</span>'
+            f'<span style="font-size:0.68rem; font-weight:700; letter-spacing:0.04em; color:{txt_color}; text-transform:uppercase;">{html.escape(stg["status"])}</span>'
             f'</div>'
         )
     st.markdown(
-        f'<section class="ib-surface-card">'
+        f'<section class="ib-surface-card" style="border-left:3px solid #22C55E;">'
         f'<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">'
         f'<div>'
-        f'<h2 style="font-size:1.12rem; font-weight:600; color:#F8FAFC; margin:0;">Verified Benchmark Generation Pipeline</h2>'
-        f'<p style="font-size:0.81rem; color:#94A3B8; margin:0.2rem 0 0 0;">End-to-end gated workflow from AST intelligence to containerized Harbor execution.</p>'
+        f'<h2 style="font-size:1.14rem; font-weight:700; color:#F8FAFC; margin:0;">Verified Benchmark Generation Pipeline</h2>'
+        f'<p style="font-size:0.81rem; color:#CBD5E1; margin:0.2rem 0 0 0;">End-to-end gated workflow from AST intelligence to containerized Harbor execution.</p>'
         f'</div>'
         f'{pill}'
         f'</div>'
@@ -181,42 +192,42 @@ def render_nop_vs_oracle_cards(
     nop_reward: str = "0.0",
     ora_reward: str = "1.0",
 ) -> None:
-    """Render Stitch 2-column NOP EVALUATION vs ORACLE EVALUATION spotlight cards."""
+    """Render vibrant side-by-side NOP EVALUATION (amber) vs ORACLE EVALUATION (emerald) cards."""
     tot = total_tasks if total_tasks is not None else "?"
     nop_cnt = nop_passed if nop_passed is not None else "?"
     ora_cnt = ora_passed if ora_passed is not None else "?"
-    nop_badge = status_badge_html("PASSED" if nop_cnt == tot else "CHECK", tone="passed" if nop_cnt == tot else "warning", dot=True)
-    ora_badge = status_badge_html("PASSED" if ora_cnt == tot else "CHECK", tone="passed" if ora_cnt == tot else "warning", dot=True)
+    nop_badge = status_badge_html("EXPECTED 0.0" if nop_cnt == tot else "CHECK", tone="warning", dot=True)
+    ora_badge = status_badge_html("PASSED 1.0" if ora_cnt == tot else "CHECK", tone="passed", dot=True)
 
     c_l, c_r = st.columns(2)
     with c_l:
         st.markdown(
-            f'<article class="ib-eval-card">'
+            f'<article class="ib-eval-card ib-eval-card-nop">'
             f'<div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">'
-            f'<div><div style="font-size:0.68rem; font-weight:600; letter-spacing:0.05em; color:#94A3B8; text-transform:uppercase;">BASELINE AGENT (-a nop)</div>'
-            f'<div style="font-size:1.12rem; font-weight:600; color:#F8FAFC;">NOP EVALUATION</div></div>'
+            f'<div><div style="font-size:0.68rem; font-weight:700; letter-spacing:0.06em; color:#FBBF24; text-transform:uppercase;">BASELINE AGENT (-a nop)</div>'
+            f'<div style="font-size:1.15rem; font-weight:700; color:#F8FAFC;">NOP EVALUATION</div></div>'
             f'{nop_badge}'
             f'</div>'
             f'<div class="ib-eval-footer">'
             f'<div><div style="font-size:0.72rem; color:#94A3B8;">Expected Reward</div>'
-            f'<div class="ib-eval-score" style="color:#F8FAFC;">{html.escape(nop_reward)}</div></div>'
-            f'<div style="font-size:0.8rem; color:#94A3B8; text-align:right;">{html.escape(str(nop_cnt))}/{html.escape(str(tot))} tasks fail feature tests cleanly</div>'
+            f'<div class="ib-eval-score" style="color:#FBBF24;">{html.escape(nop_reward)}</div></div>'
+            f'<div style="font-size:0.81rem; color:#CBD5E1; text-align:right;">{html.escape(str(nop_cnt))}/{html.escape(str(tot))} tasks fail feature tests cleanly</div>'
             f'</div>'
             f'</article>',
             unsafe_allow_html=True,
         )
     with c_r:
         st.markdown(
-            f'<article class="ib-eval-card">'
+            f'<article class="ib-eval-card ib-eval-card-oracle">'
             f'<div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">'
-            f'<div><div style="font-size:0.68rem; font-weight:600; letter-spacing:0.05em; color:#94A3B8; text-transform:uppercase;">REFERENCE PATCH AGENT (-a oracle)</div>'
-            f'<div style="font-size:1.12rem; font-weight:600; color:#F8FAFC;">ORACLE EVALUATION</div></div>'
+            f'<div><div style="font-size:0.68rem; font-weight:700; letter-spacing:0.06em; color:#4ADE80; text-transform:uppercase;">REFERENCE PATCH AGENT (-a oracle)</div>'
+            f'<div style="font-size:1.15rem; font-weight:700; color:#F8FAFC;">ORACLE EVALUATION</div></div>'
             f'{ora_badge}'
             f'</div>'
             f'<div class="ib-eval-footer">'
             f'<div><div style="font-size:0.72rem; color:#94A3B8;">Verified Reward</div>'
-            f'<div class="ib-eval-score" style="color:#22C55E;">{html.escape(ora_reward)}</div></div>'
-            f'<div style="font-size:0.8rem; color:#94A3B8; text-align:right;">{html.escape(str(ora_cnt))}/{html.escape(str(tot))} tasks pass feature &amp; regression suites</div>'
+            f'<div class="ib-eval-score" style="color:#4ADE80;">{html.escape(ora_reward)}</div></div>'
+            f'<div style="font-size:0.81rem; color:#CBD5E1; text-align:right;">{html.escape(str(ora_cnt))}/{html.escape(str(tot))} tasks pass feature &amp; regression suites</div>'
             f'</div>'
             f'</article>',
             unsafe_allow_html=True,
@@ -236,7 +247,7 @@ def status_badge_html(status: str, tone: str | None = None, dot: bool = False) -
         cls, dot_clr = "ib-badge-secondary", "#818CF8"
     else:
         cls, dot_clr = "ib-badge-info", "#38BDF8"
-    dot_span = f'<span style="width:6px; height:6px; border-radius:9999px; background:{dot_clr}; display:inline-block;"></span>' if dot else ""
+    dot_span = f'<span style="width:6px; height:6px; border-radius:9999px; background:{dot_clr}; box-shadow:0 0 6px {dot_clr}; display:inline-block;"></span>' if dot else ""
     return f'<span class="ib-badge {cls}">{dot_span}{html.escape(status.upper())}</span>'
 
 
