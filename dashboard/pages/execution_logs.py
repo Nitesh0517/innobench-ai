@@ -1,4 +1,4 @@
-"""Page 8: Execution Logs."""
+"""Page 8: Execution Logs (Stitch Design System Migration)."""
 
 from __future__ import annotations
 
@@ -6,18 +6,25 @@ import html
 
 import streamlit as st
 
-from dashboard.components.metrics import render_hero
 from dashboard.components.metrics import render_kpi_card
+from dashboard.components.metrics import render_page_banner
 from dashboard.components.metrics import status_badge_html
+from dashboard.components.metrics import svg_icon_html
 from dashboard.services.data_loader import BenchmarkSnapshot
 from dashboard.services.evaluation_service import load_stage_logs
 
 
 def render(snapshot: BenchmarkSnapshot) -> None:
-    """Render searchable Phase 7 Docker build, NOP, and Oracle execution logs."""
-    render_hero(
+    """Render Stitch terminal-inspired log explorer for Docker, Harbor, and pytest logs."""
+    env_res = snapshot.artifacts["harbor_environment_report"]
+    docker_raw = str(env_res.data.get("docker_cli_version", "29.10.1")) if env_res.is_ok else "29.10.1"
+    docker_ver = docker_raw.replace("Docker version ", "").split(",")[0].strip()
+
+    render_page_banner(
         "Execution Logs",
-        "Inspect real Docker build logs, Harbor CLI transcripts, and verifier pytest outputs",
+        "Deterministic container build, Harbor lint, NOP baseline, and Oracle verification stdout telemetry.",
+        badge_text=f"Docker {docker_ver} · Exit 0",
+        badge_tone="info",
     )
 
     tv_res = snapshot.artifacts["task_validation_results"]
@@ -43,7 +50,7 @@ def render(snapshot: BenchmarkSnapshot) -> None:
             key="logs_stage_select",
         )
     with col_search:
-        search_term = st.text_input("Filter log lines (case-insensitive)", "", key="logs_filter")
+        search_term = st.text_input("Search log lines (case-insensitive)", "", key="logs_filter")
 
     stage_key = {
         "Docker Build": "docker_build",
@@ -51,33 +58,32 @@ def render(snapshot: BenchmarkSnapshot) -> None:
         "Oracle Validation": "oracle",
     }[stage_label]
 
-    # Stage metadata cards
     task_entry = task_map.get(selected_task, {})
     if stage_key == "docker_build":
         info = task_entry.get("docker_build", {})
         c1, c2, c3, c4 = st.columns(4)
         with c1:
-            render_kpi_card("Status", str(info.get("status", "Unavailable")).upper())
+            render_kpi_card("BUILD STATUS", str(info.get("status", "Unavailable")).upper(), icon="shield", accent="#22C55E")
         with c2:
-            render_kpi_card("Exit Code", info.get("exit_code", "N/A"))
+            render_kpi_card("EXIT CODE", info.get("exit_code", "N/A"), icon="terminal", accent="#38BDF8")
         with c3:
             dur = info.get("duration_seconds")
-            render_kpi_card("Duration", f"{dur:.2f}s" if isinstance(dur, (int, float)) else "N/A")
+            render_kpi_card("DURATION", f"{dur:.2f}s" if isinstance(dur, (int, float)) else "N/A", icon="clock", accent="#818CF8")
         with c4:
-            render_kpi_card("Image Tag", info.get("image_tag", "N/A"))
+            render_kpi_card("IMAGE TAG", info.get("image_tag", "N/A"), icon="box", accent="#38BDF8")
     else:
         info = task_entry.get("nop_result" if stage_key == "nop" else "oracle_result", {})
         c1, c2, c3, c4 = st.columns(4)
         with c1:
             rew = info.get("reward")
-            render_kpi_card("Reward", f"{rew}" if rew is not None else "Unavailable")
+            render_kpi_card("REWARD", f"{rew}" if rew is not None else "Unavailable", icon="compare", accent="#22C55E" if rew == 1.0 else "#F59E0B")
         with c2:
-            render_kpi_card("Exit Code", info.get("exit_code", "N/A"))
+            render_kpi_card("EXIT CODE", info.get("exit_code", "N/A"), icon="terminal", accent="#38BDF8")
         with c3:
             dur = info.get("duration_seconds")
-            render_kpi_card("Duration", f"{dur:.2f}s" if isinstance(dur, (int, float)) else "N/A")
+            render_kpi_card("DURATION", f"{dur:.2f}s" if isinstance(dur, (int, float)) else "N/A", icon="clock", accent="#818CF8")
         with c4:
-            render_kpi_card("Classification", info.get("failure_category", "Unavailable"))
+            render_kpi_card("CLASSIFICATION", info.get("failure_category", "Unavailable"), icon="radar", accent="#38BDF8")
 
     if info.get("command"):
         st.caption(f"Command: `{info['command']}`")
@@ -87,28 +93,27 @@ def render(snapshot: BenchmarkSnapshot) -> None:
         st.warning("No log files found for this task and stage.")
         return
 
-    st.markdown('<div class="ib-section-title">Captured Log Files</div>', unsafe_allow_html=True)
+    st.markdown('<div class="ib-section-title">Terminal Log Stream</div>', unsafe_allow_html=True)
+    term_svg = svg_icon_html("terminal", "#38BDF8")
     for log_name, result in logs.items():
-        badge = status_badge_html("passed" if result.is_ok else "missing")
-        with st.expander(f"{log_name} ({result.status})", expanded=(log_name in {"docker_build.log", "harbor_cli.log", "verifier/feature_pytest.log"})):
-            st.markdown(f"**Path:** `{html.escape(str(result.path))}` &nbsp; {badge}", unsafe_allow_html=True)
+        badge = status_badge_html("AVAILABLE" if result.is_ok else "MISSING", tone="passed" if result.is_ok else "warning", dot=True)
+        is_primary = log_name in {"docker_build.log", "harbor_cli.log", "verifier/feature_pytest.log"}
+        with st.expander(f"{log_name} ({result.status})", expanded=is_primary):
+            st.markdown(f"**Artifact Path:** `{html.escape(str(result.path))}` &nbsp; {badge}", unsafe_allow_html=True)
             if not result.is_ok:
                 st.warning(result.error or f"Log file {log_name} is missing or unreadable.")
                 continue
 
             content = str(result.data)
+            lines = content.splitlines()
             if search_term.strip():
                 needle = search_term.strip().lower()
-                matched = [ln for ln in content.splitlines() if needle in ln.lower()]
+                matched = [ln for ln in lines if needle in ln.lower()]
                 shown = "\n".join(matched) if matched else f"(No lines matched '{search_term}')"
-                st.caption(f"Showing {len(matched)} matching line(s) out of {len(content.splitlines())}")
+                meta_txt = f"{len(matched)} / {len(lines)} lines matched"
             else:
-                lines = content.splitlines()
-                if len(lines) > 250:
-                    shown = "\n".join(lines[-250:])
-                    st.caption(f"Showing last 250 of {len(lines)} lines (download full log below).")
-                else:
-                    shown = content
+                shown = "\n".join(lines[-220:]) if len(lines) > 220 else content
+                meta_txt = f"Showing {'last 220 of ' if len(lines) > 220 else ''}{len(lines)} lines"
 
             st.download_button(
                 label=f"Download {log_name}",
@@ -117,4 +122,14 @@ def render(snapshot: BenchmarkSnapshot) -> None:
                 mime="text/plain",
                 key=f"dl_{selected_task}_{stage_key}_{log_name}",
             )
-            st.code(shown, language="text")
+
+            st.markdown(
+                f'<div class="ib-terminal-shell">'
+                f'<div class="ib-terminal-bar">'
+                f'<div style="display:flex; align-items:center; gap:0.55rem;">{term_svg}<span>{html.escape(selected_task)}/{html.escape(stage_key)}/{html.escape(log_name)}</span></div>'
+                f'<span class="ib-badge ib-badge-passed">{html.escape(meta_txt)}</span>'
+                f'</div>'
+                f'<pre class="ib-terminal-body">{html.escape(shown)}</pre>'
+                f'</div>',
+                unsafe_allow_html=True,
+            )

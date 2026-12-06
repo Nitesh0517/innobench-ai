@@ -1,4 +1,4 @@
-"""InnoBench AI — Streamlit Dashboard Entrypoint."""
+"""InnoBench AI v2.0 — Streamlit Dashboard Entrypoint."""
 
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from dashboard.components.sidebar import render_sidebar
+from dashboard.components.topbar import render_topbar
 from dashboard.pages import evaluation
 from dashboard.pages import execution_logs
 from dashboard.pages import harbor_packages
@@ -47,10 +48,10 @@ def _inject_css() -> None:
 
 
 def main() -> None:
-    """Configure Streamlit and render the selected InnoBench AI page."""
+    """Configure Streamlit and render the selected InnoBench AI v2.0 page."""
     st.set_page_config(
         page_title="InnoBench AI | Benchmark Intelligence",
-        page_icon=":bar_chart:",
+        page_icon="◈",
         layout="wide",
         initial_sidebar_state="expanded",
     )
@@ -59,6 +60,7 @@ def main() -> None:
     root = resolve_default_project_root()
     snapshot = load_benchmark_snapshot(str(root))
     selected_page = render_sidebar(snapshot)
+    render_topbar(selected_page, snapshot)
 
     renderer = PAGE_REGISTRY.get(selected_page, overview.render)
     renderer(snapshot)

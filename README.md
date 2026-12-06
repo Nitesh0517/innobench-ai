@@ -114,18 +114,31 @@ For detailed component diagrams and sequence flows, see [docs/architecture.md](d
 | Harbor Oracle Trials | **`5 / 5` reward `1.0`** (`none` failures) | [outputs/harbor_validation/reward_summary.json](outputs/harbor_validation/reward_summary.json) |
 | Repository Automated Tests | **`21 / 21` pytest tests passed** (`7` test suites) | [tests/](tests/) |
 
-## 10. Dashboard Showcase
+## 10. Dashboard Showcase (Version 2.0)
 
-Launch **InnoBench AI** (`streamlit run dashboard/app.py`) to inspect all 9 live views:
-1. **Executive Overview** — 10 pipeline KPIs, target baseline strip, 8-phase tracker, and NOP vs Oracle reward summary chart.
-2. **Repository Intelligence** — File distribution donut, top LOC modules chart, AST features, dependencies, and test inventory.
-3. **AI Task Generation** — 5-task catalog, multi-dimension quality grouped bar chart, pairwise diversity table, and requirement inspector.
-4. **Reference Implementations** *(Evaluator-Only)* — Scope, syntax, and regression audits with downloadable patches.
+Launch **InnoBench AI v2.0** (`streamlit run dashboard/app.py`) to inspect all 9 live views backed directly by Phase 1–7 artifacts:
+
+1. **Executive Overview** — Hero & repository telemetry pills, 8 pipeline KPI cards, horizontal 8-stage stepper, NOP (`0.0`) vs Oracle (`1.0`) spotlight cards, and reward chart.
+2. **Repository Intelligence** — File distribution donut, top LOC modules chart, extracted feature cards, dependency analytics, and test inventory.
+3. **AI Task Generation** — 5 benchmark task cards with complexity & quality badges, quality dimensions Plotly chart, pairwise diversity table, and task inspector.
+4. **Reference Implementations** *(Evaluator-Only)* — Security isolation banner, patch validation cards, regression audits, and downloadable `.patch` inspection.
 5. **Test Intelligence** — 41 feature tests, 7-category scenario chart, baseline-fail/reference-pass charts, and 10/10 mutation table.
-6. **Harbor Packages** — `harbor lint` validation matrix, tree layout, `instruction.md`, `task.toml`, `Dockerfile`, and `tests/test.sh`.
-7. **NOP vs Oracle Evaluation** — Grouped reward/duration Plotly charts, full container matrix, and CSV download.
-8. **Execution Logs** — Searchable Docker build, Harbor CLI, verifier pytest, and Oracle transcript viewer with log downloads.
-9. **Report Center** — Complete inventory of all 19 pipeline reports with individual downloads plus Markdown Executive Summary export.
+6. **Harbor Packages** — Package validation cards, `harbor lint` matrix, tree explorer, `instruction.md`, `task.toml`, `Dockerfile`, and `tests/test.sh`.
+7. **NOP vs Oracle Evaluation** — Side-by-side reward cards, grouped reward/duration Plotly charts, per-task execution matrix, and CSV download.
+8. **Execution Logs** — Modern terminal log viewer with task/stage filters, search, and log file downloads.
+9. **Report Center** — Categorized JSON/Markdown cards, individual downloads, and Markdown Executive Summary export.
+
+### Live Dashboard Screenshots
+
+![InnoBench AI v2.0 Executive Overview Top](docs/assets/screenshots/overview_top.png)
+
+![InnoBench AI v2.0 Pipeline and NOP vs Oracle Rewards](docs/assets/screenshots/overview_pipeline_rewards.png)
+
+![InnoBench AI v2.0 AI Task Generation](docs/assets/screenshots/task_generation.png)
+
+![InnoBench AI v2.0 NOP vs Oracle Evaluation](docs/assets/screenshots/nop_vs_oracle.png)
+
+![InnoBench AI v2.0 Execution Logs Terminal Viewer](docs/assets/screenshots/execution_logs.png)
 
 ## 11. Installation & Configuration
 

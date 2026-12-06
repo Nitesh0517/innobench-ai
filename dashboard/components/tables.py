@@ -11,7 +11,7 @@ def render_dataframe(df: pd.DataFrame, height: int | None = None) -> None:
     if df.empty:
         st.info("No records available.")
         return
-    kwargs = {"use_container_width": True, "hide_index": True}
+    kwargs = {"width": "stretch", "hide_index": True}
     if height is not None:
         kwargs["height"] = height
     st.dataframe(df, **kwargs)

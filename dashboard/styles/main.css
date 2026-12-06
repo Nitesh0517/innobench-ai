@@ -1,162 +1,629 @@
-/* InnoBench AI - Dark Engineering Dashboard Theme */
+/* InnoBench AI — Stitch Design System Stylesheet */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
-  --bg-primary: #0b1120;
-  --bg-card: #111827;
-  --bg-elevated: #172033;
-  --border-subtle: #1f2937;
-  --border-accent: #1d4ed8;
-  --text-primary: #f3f4f6;
-  --text-muted: #9ca3af;
-  --accent-blue: #3b82f6;
-  --accent-cyan: #22d3ee;
-  --status-green: #10b981;
-  --status-red: #ef4444;
-  --status-amber: #f59e0b;
+  --surface: #080d19;
+  --surface-sidebar: #0b1220;
+  --surface-card: #111c30;
+  --surface-elevated: #17243a;
+  --primary: #38bdf8;
+  --primary-container: #0c2d48;
+  --on-primary-container: #7bd0ff;
+  --secondary: #818cf8;
+  --secondary-container: #1e2252;
+  --on-secondary-container: #bdc2ff;
+  --success: #22c55e;
+  --success-container: #0b291b;
+  --on-success-container: #4ade80;
+  --warning: #f59e0b;
+  --warning-container: #2d1e07;
+  --on-warning-container: #fbbf24;
+  --error: #ef4444;
+  --error-container: #3b1219;
+  --on-error-container: #fca5a5;
+  --on-surface: #f8fafc;
+  --on-surface-muted: #94a3b8;
+  --outline: #1e293b;
+  --outline-strong: #334155;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-.stApp {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+html, body, .stApp {
+  background-color: var(--surface) !important;
+  color: var(--on-surface) !important;
+  font-family: var(--font-sans) !important;
+  -webkit-font-smoothing: antialiased;
 }
 
+/* Main canvas spacing clearing Streamlit's fixed header */
+.block-container {
+  padding-top: 3.7rem !important;
+  padding-bottom: 2.5rem !important;
+  padding-left: 2rem !important;
+  padding-right: 2rem !important;
+  max-width: 1440px !important;
+}
+
+header[data-testid="stHeader"] {
+  background: rgba(11, 18, 32, 0.92) !important;
+  border-bottom: 1px solid var(--outline) !important;
+}
+
+/* Persistent Sidebar (Stitch #0B1220 + 1px #1E293B border) */
 section[data-testid="stSidebar"] {
-  background-color: #090e1a;
-  border-right: 1px solid var(--border-subtle);
+  background-color: var(--surface-sidebar) !important;
+  border-right: 1px solid var(--outline) !important;
 }
 
-.ib-hero {
-  background: #111827;
-  border: 1px solid #1e293b;
-  border-left: 4px solid var(--accent-cyan);
-  border-radius: 10px;
-  padding: 1.1rem 1.4rem;
-  margin-bottom: 1.25rem;
+section[data-testid="stSidebar"] > div {
+  padding-top: 0.9rem;
+}
+
+.ib-brand-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.2rem 0.25rem 0.75rem 0.25rem;
+}
+
+.ib-brand-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background-color: var(--primary-container);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ib-brand-title {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--on-surface);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.ib-brand-sub {
+  font-size: 0.69rem;
+  font-weight: 500;
+  color: var(--on-surface-muted);
+  margin-top: 0.1rem;
+}
+
+.ib-suite-strip {
+  background-color: var(--surface-card);
+  border: 1px solid var(--outline);
+  border-radius: 8px;
+  padding: 0.42rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.ib-suite-ver {
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--primary);
+}
+
+.ib-suite-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--on-success-container);
+}
+
+.ib-dot-success {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--success);
+  display: inline-block;
+}
+
+/* Sectioned Sidebar Navigation inside accessible single st.radio */
+section[data-testid="stSidebar"] div[role="radiogroup"] {
+  gap: 0.2rem;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] > label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 0 !important;
+  padding: 0.48rem 0.72rem !important;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out, color 120ms ease-out;
+  cursor: pointer;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] > label > div:first-child {
+  display: none !important;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] > label p {
+  font-size: 0.81rem !important;
+  font-weight: 500 !important;
+  color: var(--on-surface-muted) !important;
+  margin: 0 !important;
+  line-height: 1.35 !important;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {
+  background-color: var(--surface-elevated) !important;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:hover p {
+  color: var(--on-surface) !important;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) {
+  background-color: var(--primary-container) !important;
+  border-color: rgba(56, 189, 248, 0.32) !important;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) p {
+  color: var(--on-primary-container) !important;
+  font-weight: 600 !important;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(1),
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(2),
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(6),
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(9) {
+  margin-top: 1.55rem !important;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(1) {
+  margin-top: 1.25rem !important;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(1)::before,
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(2)::before,
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(6)::before,
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(9)::before {
+  position: absolute;
+  top: -1.2rem;
+  left: 0.45rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-muted);
+  pointer-events: none;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(1)::before { content: "OVERVIEW"; }
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(2)::before { content: "INTELLIGENCE"; }
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(6)::before { content: "EVALUATION"; }
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-of-type(9)::before { content: "RESOURCES"; }
+
+.ib-sidebar-workspace {
+  margin-top: 1.2rem;
+  background-color: var(--surface-card);
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  padding: 0.75rem 0.85rem;
+}
+
+/* Top Header Bar (Stitch bg-surface-sidebar / border-outline) */
+.ib-breadcrumb {
+  font-size: 0.81rem;
+  color: var(--on-surface-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-top: 0.35rem;
+}
+
+.ib-breadcrumb-sep {
+  color: var(--outline-strong);
+}
+
+.ib-breadcrumb-active {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+/* Stitch Surface Card & Hero Banner */
+.ib-surface-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  padding: 1.4rem 1.5rem;
+  margin-bottom: 1.1rem;
+  transition: border-color 120ms ease-out;
 }
 
 .ib-hero-title {
-  font-size: 1.6rem;
+  font-size: 2rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--on-surface);
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+  margin: 0;
+}
+
+.ib-page-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--on-surface);
   letter-spacing: -0.02em;
+  line-height: 1.3;
   margin: 0;
 }
 
 .ib-hero-sub {
-  font-size: 0.95rem;
-  color: var(--accent-cyan);
-  margin-top: 0.25rem;
-  margin-bottom: 0;
+  font-size: 0.88rem;
+  color: var(--on-surface-muted);
+  margin: 0.35rem 0 0 0;
+  line-height: 1.48;
 }
 
+/* Stitch Repository Strip inside Hero */
+.ib-repo-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--outline);
+}
+
+.ib-repo-pill {
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--outline);
+  border-radius: 8px;
+  padding: 0.78rem 0.9rem;
+}
+
+.ib-repo-pill-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface-muted);
+  margin-bottom: 0.25rem;
+}
+
+.ib-repo-pill-val {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--on-surface);
+  word-break: break-all;
+}
+
+/* Stitch KPI Cards (tabular-nums, 1px outline, subtle 120ms hover) */
 .ib-kpi-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: 10px;
-  padding: 0.9rem 1rem;
-  margin-bottom: 0.75rem;
+  background-color: var(--surface-card);
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  padding: 1.1rem 1.2rem;
+  min-height: 132px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+  transition: border-color 120ms ease-out, background-color 120ms ease-out;
+}
+
+.ib-kpi-card:hover {
+  border-color: var(--outline-strong);
+  background-color: #132036;
+}
+
+.ib-kpi-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .ib-kpi-label {
-  font-size: 0.76rem;
+  font-size: 0.69rem;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--text-muted);
-  margin-bottom: 0.35rem;
+  color: var(--on-surface-muted);
+}
+
+.ib-kpi-icon-box {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--outline);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .ib-kpi-value {
-  font-size: 1.55rem;
+  font-size: clamp(1.32rem, 1.95vw, 1.95rem);
   font-weight: 700;
-  color: #f9fafb;
-  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-top: 0.4rem;
+  white-space: nowrap;
+}
+
+.ib-kpi-value-compact {
+  font-family: var(--font-mono);
+  font-size: 0.94rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+  line-height: 1.35;
+  word-break: break-word;
+  margin-top: 0.45rem;
 }
 
 .ib-kpi-delta {
   font-size: 0.78rem;
+  color: var(--on-surface-muted);
   margin-top: 0.25rem;
-  color: var(--accent-cyan);
 }
 
-.ib-badge {
-  display: inline-block;
-  padding: 0.18rem 0.55rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-.ib-badge-passed {
-  background-color: rgba(16, 185, 129, 0.16);
-  color: #34d399;
-  border: 1px solid rgba(16, 185, 129, 0.4);
-}
-
-.ib-badge-failed {
-  background-color: rgba(239, 68, 68, 0.16);
-  color: #f87171;
-  border: 1px solid rgba(239, 68, 68, 0.4);
-}
-
-.ib-badge-warning {
-  background-color: rgba(245, 158, 11, 0.16);
-  color: #fbbf24;
-  border: 1px solid rgba(245, 158, 11, 0.4);
-}
-
-.ib-badge-info {
-  background-color: rgba(56, 189, 248, 0.16);
-  color: #38bdf8;
-  border: 1px solid rgba(56, 189, 248, 0.4);
-}
-
-.ib-highlight-strip {
-  background-color: #0f172a;
-  border: 1px solid #1e3a5f;
-  border-radius: 10px;
-  padding: 0.85rem 1rem;
-  margin: 0.75rem 0 1.25rem 0;
-}
-
+/* Section Heading */
 .ib-section-title {
-  font-size: 1.08rem;
+  font-size: 1.12rem;
   font-weight: 600;
-  color: #e2e8f0;
-  border-bottom: 1px solid #1e293b;
-  padding-bottom: 0.35rem;
-  margin-top: 1rem;
+  color: var(--on-surface);
+  letter-spacing: -0.015em;
+  margin-top: 1.1rem;
   margin-bottom: 0.75rem;
 }
 
-.ib-evaluator-banner {
-  background-color: rgba(245, 158, 11, 0.1);
-  border: 1px solid rgba(245, 158, 11, 0.45);
+/* Semantic Status Pills */
+.ib-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.68rem;
+  border-radius: 9999px;
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ib-badge-passed {
+  background-color: var(--success-container);
+  color: var(--on-success-container);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.ib-badge-failed {
+  background-color: var(--error-container);
+  color: var(--on-error-container);
+  border: 1px solid rgba(239, 68, 68, 0.32);
+}
+
+.ib-badge-warning {
+  background-color: var(--warning-container);
+  color: var(--on-warning-container);
+  border: 1px solid rgba(245, 158, 11, 0.32);
+}
+
+.ib-badge-info {
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+}
+
+.ib-badge-secondary {
+  background-color: var(--secondary-container);
+  color: var(--on-secondary-container);
+  border: 1px solid rgba(129, 140, 248, 0.32);
+}
+
+/* Stitch 4x2 Pipeline Panel & Stage Cards */
+.ib-pipeline-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+}
+
+.ib-stage-card {
+  background-color: var(--surface-elevated);
+  border: 1px solid rgba(34, 197, 94, 0.38);
   border-radius: 8px;
-  padding: 0.75rem 1rem;
+  padding: 0.85rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45rem;
+  transition: border-color 120ms ease-out;
+}
+
+.ib-stage-card:hover {
+  border-color: var(--success);
+}
+
+.ib-stage-card-warning {
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.ib-stage-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--on-surface-muted);
+}
+
+.ib-stage-title {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--on-surface);
+  line-height: 1.3;
+}
+
+.ib-stage-meta {
+  font-size: 0.72rem;
+  color: var(--on-surface-muted);
+}
+
+/* Stitch NOP vs Oracle Summary Cards */
+.ib-eval-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  padding: 1.3rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  transition: border-color 120ms ease-out;
+}
+
+.ib-eval-card:hover {
+  border-color: var(--outline-strong);
+}
+
+.ib-eval-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--outline);
+}
+
+.ib-eval-score {
+  font-size: 2.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+/* Interactive Cards & Evaluator Banner */
+.ib-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  padding: 1.15rem 1.2rem;
+  margin-bottom: 0.85rem;
+  transition: border-color 120ms ease-out, background-color 120ms ease-out;
+}
+
+.ib-card:hover {
+  border-color: var(--outline-strong);
+  background-color: #132036;
+}
+
+.ib-card-title {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--on-surface);
+  margin-bottom: 0.3rem;
+}
+
+.ib-card-sub {
+  font-size: 0.81rem;
+  color: var(--on-surface-muted);
+  line-height: 1.48;
+}
+
+.ib-evaluator-banner {
+  background-color: var(--warning-container);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-left: 3px solid var(--warning);
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
   color: #fde68a;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   margin-bottom: 1rem;
 }
 
-.ib-phase-box {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: 8px;
-  padding: 0.65rem 0.75rem;
-  text-align: center;
-  min-height: 92px;
+/* Stitch Terminal Viewer */
+.ib-terminal-shell {
+  background-color: var(--surface-card);
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 0.85rem;
 }
 
-.ib-log-box {
-  background-color: #060a14;
-  border: 1px solid #1f2937;
-  border-radius: 8px;
-  padding: 0.75rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.8rem;
+.ib-terminal-bar {
+  background-color: var(--surface-elevated);
+  border-bottom: 1px solid var(--outline);
+  padding: 0.65rem 1.1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--on-surface);
+}
+
+.ib-terminal-body {
+  background-color: var(--surface);
+  padding: 1rem 1.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.58;
   color: #cbd5e1;
-  max-height: 460px;
+  max-height: 440px;
   overflow-y: auto;
+  overflow-x: auto;
   white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+}
+
+/* Streamlit Buttons, Tabs, Inputs */
+div.stButton > button, div.stDownloadButton > button {
+  background-color: var(--surface-elevated) !important;
+  color: var(--on-surface) !important;
+  border: 1px solid var(--outline-strong) !important;
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  font-size: 0.81rem !important;
+  white-space: nowrap !important;
+  transition: border-color 120ms ease-out, background-color 120ms ease-out !important;
+}
+
+div.stButton > button:hover, div.stDownloadButton > button:hover {
+  border-color: var(--primary) !important;
+  background-color: var(--primary-container) !important;
+  color: var(--on-primary-container) !important;
+}
+
+button[data-baseweb="tab"] {
+  font-weight: 500 !important;
+  font-size: 0.84rem !important;
+  color: var(--on-surface-muted) !important;
+}
+
+button[data-baseweb="tab"][aria-selected="true"] {
+  color: var(--primary) !important;
+}
+
+@media (max-width: 1024px) {
+  .ib-repo-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ib-pipeline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .block-container { padding-left: 1rem !important; padding-right: 1rem !important; }
+  .ib-repo-strip { grid-template-columns: 1fr; }
+  .ib-pipeline-grid { grid-template-columns: 1fr; }
+  .ib-hero-title { font-size: 1.65rem; }
 }

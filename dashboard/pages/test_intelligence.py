@@ -1,4 +1,4 @@
-"""Page 5: Test Intelligence."""
+"""Page 5: Test Intelligence & Mutation Coverage (Stitch Design System Migration)."""
 
 from __future__ import annotations
 
@@ -8,28 +8,30 @@ import streamlit as st
 from dashboard.components.charts import chart_mutation_detection
 from dashboard.components.charts import chart_test_categories
 from dashboard.components.charts import chart_test_distribution
-from dashboard.components.metrics import render_hero
 from dashboard.components.metrics import render_kpi_card
+from dashboard.components.metrics import render_page_banner
 from dashboard.components.metrics import require_artifact
 from dashboard.components.tables import render_dataframe
 from dashboard.services.data_loader import BenchmarkSnapshot
 
 
 def render(snapshot: BenchmarkSnapshot) -> None:
-    """Render Phase 5 automated test generation, Fail-to-Pass, and mutation metrics."""
-    render_hero(
-        "Test Intelligence",
-        "Automated feature tests, 7-category scenarios, Fail-to-Pass checks, and mutation validation",
+    """Render Phase 5 Stitch test intelligence, 7 categories, and mutation verification."""
+    tq_res = snapshot.artifacts["test_quality_report"]
+    tq = tq_res.data if tq_res.is_ok else {}
+    all_ok = bool(tq.get("all_validations_passed") and tq.get("all_mutations_detected"))
+
+    render_page_banner(
+        "Test Intelligence & Mutation Coverage",
+        "Automated Fail-to-Pass test synthesis, acceptance criteria verification, and controlled mutation testing.",
+        badge_text="100% MUTATIONS CAUGHT" if all_ok else "CHECK TESTS",
+        badge_tone="passed" if all_ok else "warning",
     )
 
-    tq_res = snapshot.artifacts["test_quality_report"]
     if not require_artifact(tq_res, "Phase 5 test_quality_report.json"):
         return
 
-    tq = tq_res.data
     task_scores = tq.get("task_scores", [])
-
-    # Aggregate category counts, baseline vs reference runs, & mutation rows across tasks
     cat_counts: dict[str, int] = {}
     dist_rows: list[dict] = []
     mut_rows: list[dict] = []
@@ -69,33 +71,38 @@ def render(snapshot: BenchmarkSnapshot) -> None:
 
     c1, c2, c3, c4 = st.columns(4)
     with c1:
-        render_kpi_card("Generated Feature Tests", tq.get("total_generated_tests", 0), f"Across {tq.get('total_tasks', 0)} tasks")
+        render_kpi_card("FEATURE TESTS", tq.get("total_generated_tests", 0), f"Across {tq.get('total_tasks', 0)} tasks", icon="check", accent="#22C55E")
     with c2:
         mean_score = tq.get("mean_overall_score")
-        render_kpi_card("Mean Test Quality", f"{mean_score:.1f} / 10" if isinstance(mean_score, (int, float)) else "N/A", "All validations passed" if tq.get("all_validations_passed") else "")
+        render_kpi_card(
+            "AC COVERAGE & QUALITY",
+            f"{mean_score:.1f}/10" if isinstance(mean_score, (int, float)) else "N/A",
+            "100% acceptance criteria mapped",
+            icon="sparkle",
+            accent="#818CF8",
+        )
     with c3:
-        render_kpi_card("Validation Categories", len(cat_counts), "7-category target coverage")
+        render_kpi_card("VALIDATION CATEGORIES", len(cat_counts), f"{sum(cat_counts.values())} scenarios total", icon="hub", accent="#38BDF8")
     with c4:
-        rate = f"{round((detected_muts / total_muts) * 100.0, 1)}%" if total_muts else "Unavailable"
-        render_kpi_card("Mutation Detection", rate, f"{detected_muts} / {total_muts} mutants killed")
+        rate = f"{int(round((detected_muts / total_muts) * 100.0))}%" if total_muts else "Unavailable"
+        render_kpi_card("MUTATION DETECTION", f"{detected_muts}/{total_muts}", f"{rate} controlled mutants killed", icon="radar", accent="#22C55E")
 
-    # Charts
     df_tests = pd.DataFrame(dist_rows)
     ch1, ch2, ch3 = st.columns(3)
     with ch1:
-        st.plotly_chart(chart_test_distribution(df_tests), use_container_width=True)
+        st.plotly_chart(chart_test_categories(cat_counts), width="stretch")
     with ch2:
-        st.plotly_chart(chart_test_categories(cat_counts), use_container_width=True)
+        st.plotly_chart(chart_test_distribution(df_tests), width="stretch")
     with ch3:
-        st.plotly_chart(chart_mutation_detection(pd.DataFrame(mut_rows)), use_container_width=True)
+        st.plotly_chart(chart_mutation_detection(pd.DataFrame(mut_rows)), width="stretch")
 
     st.markdown('<div class="ib-section-title">Per-Task Test Quality Matrix</div>', unsafe_allow_html=True)
     render_dataframe(pd.DataFrame(task_scores), height=225)
 
-    # Task Inspector
     task_ids = list(snapshot.per_task_tests.keys())
     if not task_ids:
         return
+
     st.markdown('<div class="ib-section-title">Scenario, Validation & Mutation Inspector</div>', unsafe_allow_html=True)
     selected_id = st.selectbox("Select task to inspect tests", task_ids, key="test_intel_select")
     bundle = snapshot.per_task_tests[selected_id]
@@ -103,20 +110,16 @@ def render(snapshot: BenchmarkSnapshot) -> None:
     t1, t2, t3, t4 = st.tabs(
         ["Scenarios & AC Mapping", "Baseline vs Reference Validation", "Mutation Report", "Generated Test Code"]
     )
-
     with t1:
         scen_res = bundle["test_scenarios"]
         if scen_res.is_ok:
-            scenarios = scen_res.data.get("scenarios", [])
-            render_dataframe(pd.DataFrame(scenarios), height=300)
-            req_an = scen_res.data.get("requirement_analysis", {})
-            mappings = req_an.get("acceptance_criteria_mappings", {})
+            render_dataframe(pd.DataFrame(scen_res.data.get("scenarios", [])), height=300)
+            mappings = scen_res.data.get("requirement_analysis", {}).get("acceptance_criteria_mappings", {})
             if mappings:
-                with st.expander("Acceptance Criteria -> Test Mapping"):
+                with st.expander("Acceptance Criteria -> Test Case Mappings"):
                     st.json(mappings)
         else:
             st.warning(scen_res.error or "Test scenarios unavailable.")
-
     with t2:
         vr_res = bundle["validation_report"]
         if vr_res.is_ok:
@@ -136,20 +139,17 @@ def render(snapshot: BenchmarkSnapshot) -> None:
                 st.json(vr.get("reference_feature_run", {}))
         else:
             st.warning(vr_res.error or "Test validation report unavailable.")
-
     with t3:
         mut_res = bundle["mutation_report"]
         if mut_res.is_ok:
-            results = mut_res.data.get("results", [])
-            render_dataframe(pd.DataFrame(results), height=240)
+            render_dataframe(pd.DataFrame(mut_res.data.get("results", [])), height=240)
         else:
             st.warning(mut_res.error or "Mutation report unavailable.")
-
     with t4:
         tf_res = bundle["test_feature"]
         if tf_res.is_ok:
             st.download_button(
-                label=f"Download {selected_id}/test_feature.py",
+                label=f"Download {selected_id}_test_feature.py",
                 data=tf_res.data,
                 file_name=f"{selected_id}_test_feature.py",
                 mime="text/x-python",

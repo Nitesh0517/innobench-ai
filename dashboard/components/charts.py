@@ -1,4 +1,4 @@
-"""Dark-themed Plotly visualizations for InnoBench AI."""
+"""Stitch-aligned dark Plotly charts for InnoBench AI."""
 
 from __future__ import annotations
 
@@ -7,13 +7,15 @@ import plotly.express as px
 import plotly.graph_objects as go
 
 COLORS = {
-    "bg": "#0B1120",
-    "card": "#111827",
-    "grid": "#1F2937",
-    "text": "#E5E7EB",
-    "blue": "#3B82F6",
-    "cyan": "#22D3EE",
-    "green": "#10B981",
+    "bg": "#080D19",
+    "surface": "#111C30",
+    "elevated": "#17243A",
+    "grid": "#1E293B",
+    "text": "#F8FAFC",
+    "muted": "#94A3B8",
+    "primary": "#38BDF8",
+    "secondary": "#818CF8",
+    "green": "#22C55E",
     "red": "#EF4444",
     "amber": "#F59E0B",
     "slate": "#64748B",
@@ -21,16 +23,16 @@ COLORS = {
 
 
 def _apply_dark_layout(fig: go.Figure, title: str, height: int = 340) -> go.Figure:
-    """Apply consistent dark navy styling to all Plotly figures."""
+    """Apply consistent transparent-dark Stitch design tokens to Plotly visualizations."""
     fig.update_layout(
-        title=dict(text=title, y=0.96, yanchor="top", font=dict(size=15, color="#F8FAFC")),
-        paper_bgcolor=COLORS["card"],
-        plot_bgcolor=COLORS["card"],
-        font=dict(color=COLORS["text"], size=12),
+        title=dict(text=title, y=0.96, yanchor="top", font=dict(size=14, color=COLORS["text"])),
+        paper_bgcolor="rgba(17,28,48,0.0)",
+        plot_bgcolor="rgba(17,28,48,0.55)",
+        font=dict(family="Inter, sans-serif", color=COLORS["muted"], size=12),
         height=height,
-        margin=dict(l=40, r=24, t=78, b=44),
-        xaxis=dict(gridcolor=COLORS["grid"], zerolinecolor=COLORS["grid"]),
-        yaxis=dict(gridcolor=COLORS["grid"], zerolinecolor=COLORS["grid"]),
+        margin=dict(l=40, r=20, t=72, b=42),
+        xaxis=dict(gridcolor="rgba(30,41,59,0.45)", zerolinecolor=COLORS["grid"], showgrid=False),
+        yaxis=dict(gridcolor="rgba(30,41,59,0.65)", griddash="dot", zerolinecolor=COLORS["grid"]),
         legend=dict(
             bgcolor="rgba(0,0,0,0)",
             orientation="h",
@@ -38,6 +40,12 @@ def _apply_dark_layout(fig: go.Figure, title: str, height: int = 340) -> go.Figu
             y=1.02,
             x=0,
             xanchor="left",
+            font=dict(size=11, color=COLORS["text"]),
+        ),
+        hoverlabel=dict(
+            bgcolor=COLORS["elevated"],
+            bordercolor=COLORS["primary"],
+            font=dict(family="Inter, sans-serif", size=12, color=COLORS["text"]),
         ),
     )
     return fig
@@ -68,7 +76,7 @@ def chart_nop_vs_oracle_rewards(df: pd.DataFrame) -> go.Figure:
         )
     )
     fig.update_layout(barmode="group", yaxis_range=[0, 1.25])
-    return _apply_dark_layout(fig, "NOP vs Oracle Harbor Rewards by Task", height=360)
+    return _apply_dark_layout(fig, "NOP vs Oracle Harbor Rewards by Task", height=350)
 
 
 def chart_nop_vs_oracle_durations(df: pd.DataFrame) -> go.Figure:
@@ -76,23 +84,21 @@ def chart_nop_vs_oracle_durations(df: pd.DataFrame) -> go.Figure:
     fig = go.Figure()
     labels = df["task_id"].tolist()
     fig.add_trace(go.Bar(name="Docker Build (s)", x=labels, y=df["docker_build_sec"], marker_color=COLORS["slate"]))
-    fig.add_trace(go.Bar(name="NOP Trial (s)", x=labels, y=df["nop_duration_sec"], marker_color=COLORS["blue"]))
-    fig.add_trace(go.Bar(name="Oracle Trial (s)", x=labels, y=df["oracle_duration_sec"], marker_color=COLORS["cyan"]))
+    fig.add_trace(go.Bar(name="NOP Trial (s)", x=labels, y=df["nop_duration_sec"], marker_color=COLORS["secondary"]))
+    fig.add_trace(go.Bar(name="Oracle Trial (s)", x=labels, y=df["oracle_duration_sec"], marker_color=COLORS["primary"]))
     fig.update_layout(barmode="group")
-    return _apply_dark_layout(fig, "Container Execution Duration Comparison (Seconds)", height=340)
+    return _apply_dark_layout(fig, "Container Build & Trial Execution Time (s)", height=350)
 
 
 def chart_file_categories(category_counts: dict[str, int]) -> go.Figure:
     """Donut chart of repository file distribution by category."""
-    df = pd.DataFrame(
-        [{"category": k, "count": v} for k, v in sorted(category_counts.items())]
-    )
+    df = pd.DataFrame([{"category": k, "count": v} for k, v in sorted(category_counts.items())])
     fig = px.pie(
         df,
         names="category",
         values="count",
-        hole=0.52,
-        color_discrete_sequence=["#3B82F6", "#22D3EE", "#10B981", "#F59E0B", "#6366F1", "#64748B", "#0EA5E9"],
+        hole=0.58,
+        color_discrete_sequence=["#38BDF8", "#818CF8", "#22C55E", "#F59E0B", "#0EA5E9", "#64748B", "#A78BFA"],
     )
     return _apply_dark_layout(fig, "Repository File Distribution", height=340)
 
@@ -112,69 +118,52 @@ def chart_source_modules_loc(modules: list[dict]) -> go.Figure:
         y="module",
         orientation="h",
         color="classes",
-        color_continuous_scale=["#1E3A8A", "#22D3EE"],
+        color_continuous_scale=["#1E3A8A", "#38BDF8"],
     )
-    return _apply_dark_layout(fig, "Source Modules by Lines of Code (Top 12)", height=360)
+    return _apply_dark_layout(fig, "Core Module Density by LOC (Top 12)", height=350)
 
 
 def chart_task_quality_scores(task_scores: list[dict]) -> go.Figure:
-    """Bar chart of Task Quality scores across the 5 generated tasks."""
-    rows = []
-    for item in task_scores:
-        rows.append(
-            {
-                "task_id": item["task_id"],
-                "Overall": item["overall_score"],
-                "Clarity": item["requirement_clarity"]["score"],
-                "Feasibility": item["technical_feasibility"]["score"],
-                "Novelty": item["feature_novelty"]["score"],
-                "Diversity": item["functional_diversity"]["score"],
-            }
-        )
+    """Bar chart of Task Quality scores across the generated tasks."""
+    rows = [
+        {
+            "task_id": item["task_id"],
+            "Overall": item["overall_score"],
+            "Clarity": item["requirement_clarity"]["score"],
+            "Feasibility": item["technical_feasibility"]["score"],
+            "Novelty": item["feature_novelty"]["score"],
+            "Diversity": item["functional_diversity"]["score"],
+        }
+        for item in task_scores
+    ]
     df = pd.DataFrame(rows)
     fig = go.Figure()
     for metric, color in [
-        ("Overall", COLORS["cyan"]),
-        ("Clarity", COLORS["blue"]),
+        ("Overall", COLORS["primary"]),
+        ("Clarity", COLORS["secondary"]),
         ("Feasibility", COLORS["green"]),
-        ("Novelty", "#6366F1"),
+        ("Novelty", "#0EA5E9"),
         ("Diversity", COLORS["amber"]),
     ]:
         fig.add_trace(go.Bar(name=metric, x=df["task_id"], y=df[metric], marker_color=color))
     fig.update_layout(barmode="group", yaxis_range=[0, 10.8])
-    return _apply_dark_layout(fig, "Task Quality Dimensions (0 - 10 Scale)", height=360)
+    return _apply_dark_layout(fig, "Task Quality Dimensions (0 - 10 Scale)", height=350)
 
 
 def chart_test_distribution(df_tests: pd.DataFrame) -> go.Figure:
-    """Stacked bar chart showing Baseline vs Reference feature test pass/fail counts."""
+    """Bar chart showing Baseline Fail vs Reference Pass counts."""
     fig = go.Figure()
-    fig.add_trace(
-        go.Bar(
-            name="Baseline Failed (Expected)",
-            x=df_tests["task_id"],
-            y=df_tests["baseline_failed"],
-            marker_color=COLORS["red"],
-        )
-    )
-    fig.add_trace(
-        go.Bar(
-            name="Reference Passed (Expected)",
-            x=df_tests["task_id"],
-            y=df_tests["reference_passed"],
-            marker_color=COLORS["green"],
-        )
-    )
+    fig.add_trace(go.Bar(name="Baseline Failed (Expected)", x=df_tests["task_id"], y=df_tests["baseline_failed"], marker_color=COLORS["amber"]))
+    fig.add_trace(go.Bar(name="Reference Passed (Expected)", x=df_tests["task_id"], y=df_tests["reference_passed"], marker_color=COLORS["green"]))
     fig.update_layout(barmode="group")
-    return _apply_dark_layout(fig, "Feature Test Outcomes: Baseline Fail vs Reference Pass", height=340)
+    return _apply_dark_layout(fig, "Baseline vs Reference Results", height=340)
 
 
 def chart_test_categories(category_counts: dict[str, int]) -> go.Figure:
     """Bar chart of generated test scenarios across the 7 validation categories."""
-    df = pd.DataFrame(
-        [{"category": k, "count": v} for k, v in sorted(category_counts.items())]
-    )
-    fig = px.bar(df, x="category", y="count", color_discrete_sequence=[COLORS["cyan"]])
-    return _apply_dark_layout(fig, "Test Scenario Distribution Across 7 Categories", height=320)
+    df = pd.DataFrame([{"category": k, "count": v} for k, v in sorted(category_counts.items())])
+    fig = px.bar(df, x="category", y="count", color_discrete_sequence=[COLORS["primary"]])
+    return _apply_dark_layout(fig, "Seven Validation Categories", height=340)
 
 
 def chart_mutation_detection(df_mut: pd.DataFrame) -> go.Figure:
@@ -183,4 +172,4 @@ def chart_mutation_detection(df_mut: pd.DataFrame) -> go.Figure:
     fig.add_trace(go.Bar(name="Total Mutations", x=df_mut["task_id"], y=df_mut["total"], marker_color=COLORS["slate"]))
     fig.add_trace(go.Bar(name="Detected Mutations", x=df_mut["task_id"], y=df_mut["detected"], marker_color=COLORS["green"]))
     fig.update_layout(barmode="group")
-    return _apply_dark_layout(fig, "Mutation Testing Detection by Task", height=320)
+    return _apply_dark_layout(fig, "Controlled Mutation Detection", height=340)

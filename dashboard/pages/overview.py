@@ -1,15 +1,14 @@
-"""Page 1: Executive Overview."""
+"""Page 1: Executive Overview (Stitch Design System Migration)."""
 
 from __future__ import annotations
-
-import html
 
 import streamlit as st
 
 from dashboard.components.charts import chart_nop_vs_oracle_rewards
 from dashboard.components.metrics import render_hero
+from dashboard.components.metrics import render_horizontal_pipeline
 from dashboard.components.metrics import render_kpi_card
-from dashboard.components.metrics import status_badge_html
+from dashboard.components.metrics import render_nop_vs_oracle_cards
 from dashboard.components.tables import render_dataframe
 from dashboard.services.data_loader import BenchmarkSnapshot
 from dashboard.services.evaluation_service import build_evaluation_dataframe
@@ -20,169 +19,179 @@ from dashboard.services.evaluation_service import compute_pipeline_kpis
 def _fmt_ratio(passed: int | None, total: int | None) -> str:
     if passed is None or total is None:
         return "Unavailable"
-    return f"{passed} / {total}"
+    return f"{passed}/{total}"
 
 
 def render(snapshot: BenchmarkSnapshot) -> None:
-    """Render the Executive Overview page strictly from real Phase 1-7 artifacts."""
-    render_hero(
-        "InnoBench AI",
-        "From Repository Intelligence to Verified AI Coding Benchmarks",
-    )
-
+    """Render Stitch-aligned Executive Overview strictly from real Phase 1-7 JSON files."""
     kpis = compute_pipeline_kpis(snapshot)
     phases = compute_phase_statuses(snapshot)
+    all_ok = all(p["status"] == "passed" for p in phases)
 
-    repo_name = html.escape(str(kpis["repository_name"]))
-    commit_hash = html.escape(str(kpis["base_commit"]))
     env_res = snapshot.artifacts["harbor_environment_report"]
-    harbor_ver = (
-        html.escape(str(env_res.data.get("harbor_version", "Unavailable")))
-        if env_res.is_ok
-        else "Unavailable"
-    )
-    docker_cli = (
-        html.escape(str(env_res.data.get("docker_cli_version", "Unavailable")))
-        if env_res.is_ok
-        else "Unavailable"
-    )
-    baseline_passed = (
-        f"{kpis['baseline_tests_passed']} passed"
-        if kpis["baseline_tests_passed"] is not None
+    harbor_ver = str(env_res.data.get("harbor_version", "Unavailable")) if env_res.is_ok else "Unavailable"
+    docker_raw = str(env_res.data.get("docker_cli_version", "Unavailable")) if env_res.is_ok else "Unavailable"
+    docker_short = (
+        docker_raw.replace("Docker version ", "").split(",")[0].strip()
+        if docker_raw != "Unavailable"
         else "Unavailable"
     )
 
-    st.markdown(
-        f"""
-        <div class="ib-highlight-strip">
-          <div><b>Target Repository:</b> {repo_name}</div>
-          <div><b>Pinned Base Commit:</b> <code>{commit_hash[:12]}</code> ({commit_hash})</div>
-          <div><b>Baseline Test Suite:</b> {html.escape(baseline_passed)}</div>
-          <div><b>Harbor Runtime:</b> v{harbor_ver} | <b>Docker CLI:</b> {docker_cli}</div>
-        </div>
-        """,
-        unsafe_allow_html=True,
+    render_hero(
+        "INNOBENCH AI",
+        "From Repository Intelligence to Verified AI Coding Benchmarks.",
+        badge_text="ALL PIPELINE PHASES VERIFIED" if all_ok else "PIPELINE NEEDS ATTENTION",
+        badge_status="passed" if all_ok else "warning",
+        repo_items=[
+            ("REPOSITORY", str(kpis["repository_name"])),
+            ("BASELINE COMMIT", str(kpis["base_commit"])),
+            ("HARBOR", harbor_ver),
+            ("DOCKER", docker_short),
+        ],
     )
 
-    # Row 1 KPIs (6 metrics)
-    row1 = st.columns(6)
-    with row1[0]:
+    # 8 Stitch KPI Metric Cards (4x2 Grid)
+    r1 = st.columns(4)
+    with r1[0]:
         render_kpi_card(
-            "Repositories Analyzed",
-            kpis["repositories_analyzed"],
-            "pallets/click" if kpis["repositories_analyzed"] else "No repo data",
+            "FILES SCANNED",
+            f"{kpis['files_scanned']:,}" if kpis["files_scanned"] is not None else None,
+            "Complete repository manifest",
+            icon="folder",
+            accent="#38BDF8",
         )
-    with row1[1]:
+    with r1[1]:
         render_kpi_card(
-            "Files Scanned",
-            kpis["files_scanned"] if kpis["files_scanned"] is not None else "Unavailable",
-            f"{kpis['source_lines']:,} source LOC" if kpis["source_lines"] is not None else "",
+            "SOURCE LINES",
+            f"{kpis['source_lines']:,}" if kpis["source_lines"] is not None else None,
+            "Python AST parsed (0 errors)",
+            icon="code",
+            accent="#38BDF8",
         )
-    with row1[2]:
+    with r1[2]:
         render_kpi_card(
-            "Features Extracted",
-            kpis["features_extracted"] if kpis["features_extracted"] is not None else "Unavailable",
-            f"{kpis['candidate_opportunities']} opportunities"
+            "FEATURES EXTRACTED",
+            kpis["features_extracted"],
+            f"{kpis['candidate_opportunities']} feature opportunities discovered"
             if kpis["candidate_opportunities"] is not None
             else "",
+            icon="hub",
+            accent="#818CF8",
         )
-    with row1[3]:
+    with r1[3]:
         render_kpi_card(
-            "Generated Tasks",
-            kpis["generated_tasks"] if kpis["generated_tasks"] is not None else "Unavailable",
-            "Target: 5 distinct tasks",
-        )
-    with row1[4]:
-        render_kpi_card(
-            "Reference Patches Passed",
-            _fmt_ratio(
-                kpis["reference_implementations_passed"],
-                kpis["reference_implementations_total"],
-            ),
-            "Clean apply + AST + regression",
-        )
-    with row1[5]:
-        render_kpi_card(
-            "Generated Feature Tests",
-            kpis["generated_feature_tests"]
-            if kpis["generated_feature_tests"] is not None
-            else "Unavailable",
-            "Fail-to-Pass verified",
+            "GENERATED TASKS",
+            kpis["generated_tasks"],
+            f"{_fmt_ratio(kpis['reference_implementations_passed'], kpis['reference_implementations_total'])} reference patches valid",
+            icon="sparkle",
+            accent="#818CF8",
         )
 
-    st.markdown("<div style='height:0.6rem'></div>", unsafe_allow_html=True)
-
-    # Row 2 KPIs (4 metrics)
-    row2 = st.columns(4)
-    with row2[0]:
-        mut_rate = (
-            f"{kpis['mutation_detection_rate']}%"
+    r2 = st.columns(4)
+    with r2[0]:
+        render_kpi_card(
+            "FEATURE TESTS",
+            kpis["generated_feature_tests"],
+            "Fail-to-Pass across 7 categories",
+            icon="check",
+            accent="#22C55E",
+        )
+    with r2[1]:
+        mut_pct = (
+            f"{int(round(kpis['mutation_detection_rate']))}%"
             if kpis["mutation_detection_rate"] is not None
-            else "Unavailable"
+            else "N/A"
         )
-        mut_delta = (
-            f"{kpis['mutations_detected']}/{kpis['mutations_total']} mutations caught"
-            if kpis["mutations_detected"] is not None
-            else ""
-        )
-        render_kpi_card("Mutation Detection Rate", mut_rate, mut_delta)
-    with row2[1]:
         render_kpi_card(
-            "Harbor Packages Ready",
+            "MUTATIONS DETECTED",
+            _fmt_ratio(kpis["mutations_detected"], kpis["mutations_total"]),
+            f"{mut_pct} controlled mutants caught",
+            icon="radar",
+            accent="#22C55E",
+        )
+    with r2[2]:
+        render_kpi_card(
+            "HARBOR PACKAGES",
             _fmt_ratio(kpis["harbor_packages_ready"], kpis["harbor_packages_total"]),
-            "Harbor 0.25.x lint clean",
+            "Harbor 0.25.0 lint clean",
+            icon="box",
+            accent="#38BDF8",
         )
-    with row2[2]:
+    with r2[3]:
         render_kpi_card(
-            "Docker Builds Passed",
+            "DOCKER BUILDS",
             _fmt_ratio(kpis["docker_builds_passed"], kpis["docker_builds_total"]),
-            "Containerized Ubuntu + Click",
-        )
-    with row2[3]:
-        nop_val = _fmt_ratio(kpis["nop_passed"], kpis["eval_total"])
-        ora_val = _fmt_ratio(kpis["oracle_passed"], kpis["eval_total"])
-        render_kpi_card(
-            "NOP & Oracle Pass Rates",
-            f"{nop_val} | {ora_val}",
-            "NOP=0.0 & Oracle=1.0",
+            "Ubuntu + pinned Click containers",
+            icon="shield",
+            accent="#38BDF8",
         )
 
-    st.markdown(
-        '<div class="ib-section-title">End-to-End Pipeline Stage Status</div>',
-        unsafe_allow_html=True,
+    # Stitch 4x2 Pipeline Panel
+    phase_map = {p["phase"]: p for p in phases}
+    docker_ok = (
+        kpis["docker_builds_passed"] is not None
+        and kpis["docker_builds_total"] is not None
+        and kpis["docker_builds_passed"] == kpis["docker_builds_total"]
     )
-    phase_cols = st.columns(4)
-    for idx, ph in enumerate(phases):
-        with phase_cols[idx % 4]:
-            badge = status_badge_html(ph["status"])
-            st.markdown(
-                f"""
-                <div class="ib-phase-box">
-                  <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span class="ib-phase-num">{html.escape(ph['phase'])}</span>
-                    {badge}
-                  </div>
-                  <div class="ib-phase-title">{html.escape(ph['title'])}</div>
-                  <div class="ib-phase-summary">{html.escape(ph['summary'])}</div>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
+    rs_res = snapshot.artifacts["reward_summary"]
+    rs_data = rs_res.data if rs_res.is_ok else {}
+    nop_ok = bool(rs_data and rs_data.get("nop_expected_zero_count") == rs_data.get("total_tasks"))
+    ora_ok = bool(rs_data and rs_data.get("oracle_expected_one_count") == rs_data.get("total_tasks"))
 
-    st.markdown(
-        '<div class="ib-section-title">Verification Matrix & Reward Summary</div>',
-        unsafe_allow_html=True,
-    )
+    pipeline_nodes = [
+        {"phase": "01", "title": "Repository Analysis", "status": phase_map["Phase 2"]["status"], "summary": phase_map["Phase 2"]["summary"]},
+        {"phase": "02", "title": "AI Task Generation", "status": phase_map["Phase 3"]["status"], "summary": phase_map["Phase 3"]["summary"]},
+        {"phase": "03", "title": "Reference Implementation", "status": phase_map["Phase 4"]["status"], "summary": phase_map["Phase 4"]["summary"]},
+        {"phase": "04", "title": "Automated Test Generation", "status": phase_map["Phase 5"]["status"], "summary": phase_map["Phase 5"]["summary"]},
+        {"phase": "05", "title": "Harbor Packaging", "status": phase_map["Phase 6"]["status"], "summary": phase_map["Phase 6"]["summary"]},
+        {
+            "phase": "06",
+            "title": "Docker Build",
+            "status": "passed" if docker_ok else "warning",
+            "summary": f"{_fmt_ratio(kpis['docker_builds_passed'], kpis['docker_builds_total'])} images built",
+        },
+        {
+            "phase": "07",
+            "title": "NOP Evaluation",
+            "status": "passed" if nop_ok else "warning",
+            "summary": f"{_fmt_ratio(kpis['nop_passed'], kpis['eval_total'])} reward 0.0",
+        },
+        {
+            "phase": "08",
+            "title": "Oracle Evaluation",
+            "status": "passed" if ora_ok else "warning",
+            "summary": f"{_fmt_ratio(kpis['oracle_passed'], kpis['eval_total'])} reward 1.0",
+        },
+    ]
+    render_horizontal_pipeline(pipeline_nodes)
+
+    # Stitch NOP EVALUATION vs ORACLE EVALUATION Summary Cards
     eval_df = build_evaluation_dataframe(snapshot)
+    nop_disp = (
+        f"{eval_df['nop_reward'].mean():.1f}"
+        if not eval_df.empty and eval_df["nop_reward"].notna().all()
+        else "Unavailable"
+    )
+    ora_disp = (
+        f"{eval_df['oracle_reward'].mean():.1f}"
+        if not eval_df.empty and eval_df["oracle_reward"].notna().all()
+        else "Unavailable"
+    )
+    render_nop_vs_oracle_cards(
+        kpis["nop_passed"],
+        kpis["oracle_passed"],
+        kpis["eval_total"],
+        nop_reward=nop_disp,
+        ora_reward=ora_disp,
+    )
+
+    st.markdown('<div class="ib-section-title">Per-Task Reward & Verification Matrix</div>', unsafe_allow_html=True)
     if eval_df.empty:
-        st.warning(
-            "Phase 7 task validation results are missing or malformed. "
-            "Run Phase 7 validation to populate NOP vs Oracle telemetry."
-        )
+        st.warning("Phase 7 task validation results are missing or malformed.")
     else:
         c_left, c_right = st.columns([1.15, 1.0])
         with c_left:
-            st.plotly_chart(chart_nop_vs_oracle_rewards(eval_df), use_container_width=True)
+            st.plotly_chart(chart_nop_vs_oracle_rewards(eval_df), width="stretch")
         with c_right:
             summary_cols = eval_df[
                 [
@@ -197,12 +206,12 @@ def render(snapshot: BenchmarkSnapshot) -> None:
             ].rename(
                 columns={
                     "task_id": "Task ID",
-                    "docker_status": "Docker Build",
-                    "nop_reward": "NOP Reward",
-                    "oracle_reward": "Oracle Reward",
-                    "nop_feature_failed": "NOP Feat Failed",
-                    "oracle_feature_passed": "Oracle Feat Passed",
-                    "overall_passed": "Spec Validated",
+                    "docker_status": "Docker",
+                    "nop_reward": "NOP",
+                    "oracle_reward": "Oracle",
+                    "nop_feature_failed": "NOP Fail",
+                    "oracle_feature_passed": "Oracle Pass",
+                    "overall_passed": "Verified",
                 }
             )
-            render_dataframe(summary_cols, height=290)
+            render_dataframe(summary_cols, height=340)

@@ -24,6 +24,7 @@ baselines/click/
 Thumbs.db
 *.tmp
 *.bak
+dashboard/stitch_source/
 
 # Note on Evaluator-Only Solutions (uncomment below for blind agent evaluation releases):
 # outputs/reference_implementations/
